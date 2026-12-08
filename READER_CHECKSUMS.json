@@ -30,7 +30,7 @@
       "path": "README.md",
       "source_sha256": "2f829f7076134bae5b22dbb544ddf9e7b93ed45f90b2e3d3f570fe17f860e86b",
       "source_lines": 82,
-      "reader_sha256": "74bffad470b743efd95e64043e47d942f1ae78942603df88ff9cae834923cca8",
+      "reader_sha256": "f192881cb08a7a17285dc8f1f8dfed8cc1b3884ddcf299deb09cf543a8e3906d",
       "reader_lines": 125,
       "summary": "standalone reader metadata export; reader checksum note added"
     }
