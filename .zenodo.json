@@ -1,0 +1,222 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures",
+  "description": "Lean 4 + Mathlib formalization of four-moment martingale option pricing beyond Black-Scholes (51 Lean-verified declarations: 11 main theorems and 40 supporting lemmas, propositions, and corollaries across 353 Lean files — 351 receipt-tracked library sources plus Challenge.lean and Solution.lean; 11 of 13 main results and 51/53 = 96.2% total claims exact in Lean, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Pillar 1 proves exact risk-neutral martingale laws, central moments, within-family identifiability, SV-Jump disjointness, arbitrage-free lower-envelope calculus (MomentBands.surface), and pure-kernel cross-family interval-jet certificates (36 SV-MS and 8,189 Jump-MS accept leaves), settling existence of a globally arbitrage-free operator achieving at most 3/4 worst-case pricing error vs Black-Scholes uniformly across svMeasure, jumpMeasure, and multiScaleMeasure on their closed parameter boxes (InMarketClass) via a noncomputable envelope witness falling back to Black-Scholes when m_3 = 0 or the InMarketClass moment fiber is empty. Pillar 2 proves positive-root existence for depressed cubics (Classical.choose across the cone; Cardano radicals formally identified in Lean where discriminant >= 0, while on discriminant < 0 the companion Python implementation evaluates the classical Cardano-Viete cosine/arccosine formula with floating-point Newton root polish) and constructs 2-component martingale Gaussian-mixture operators (M2GM-Jump, M2GM-SVShift, and coupled-cubic M2GM-Reg) proving exact Black-Scholes reduction, universal martingale normalization E[e^X] = 1, exact matching of the three central moments (v, m_3, m_4), global static no-arbitrage over 100% of the Hamburger cone, exact zero error on SV/Jump families, strict-interior positive component variances (m2gmRegMeasure_strictInterior_pos), and for M2GM-Reg negative-skew component-2 exponent bound mu_2 + v_2/2 <= v/2 and positive-skew linear-shift bound 0 < mu_2 <= m_3 * (3/v + 1/sqrt k_4), plus the arbitrage-free martingale convex blend M2GM-Blend of M2GM-SVShift and M2GM-Jump (mixture of up to four Gaussians). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "option pricing",
+    "Black-Scholes",
+    "Gaussian mixture",
+    "Hamburger moment problem",
+    "static no-arbitrage"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/four-moment-martingale-option-pricing",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1098/rsta.1894.0003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1093/biomet/39.3-4.425",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1956.6.405",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1086/260062",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00401706.1967.10490438",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0304-405X(82)90007-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/1913610",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0167-7152(89)90035-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/j.1475-6803.1990.tb00633.x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/07350015.1995.10524599",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/j.1475-6803.1996.tb00592.x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2139/ssrn.77429",
+      "relation": "references",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/713665549",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0165-1889(99)00082-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1287/opre.50.2.358.424",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/S0219024902001511",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/1475-6803.t01-1-00008",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1093/rfs/16.1.0101",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jbankfin.2003.10.017",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/14697680400000032",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jbankfin.2006.11.011",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1198/jbes.2009.0013",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jaerosci.2012.04.003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/14697688.2013.861075",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/16M109209X",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.ejor.2025.09.027",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s11147-025-09224-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.48550/arXiv.2601.11209",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24639235",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24615960",
+      "relation": "references",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://doi.org/10.2139/ssrn.6677278",
+      "relation": "references",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.21498",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00591-026-00417-z",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.18910551",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2607.27188",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.2139/ssrn.7028238",
+      "relation": "references",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.21600941",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.48550/arXiv.2606.12717",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

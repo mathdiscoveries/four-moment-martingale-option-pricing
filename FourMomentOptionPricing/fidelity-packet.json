@@ -1,0 +1,1447 @@
+{
+  "definitions": [
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.InMarketClass.eq_1",
+          "statement": "∀ (μ : MeasureTheory.Measure ℝ), FourMomentOptionPricing.InMarketClass μ = ((∃ (v : ℝ) (η : ℝ), 1 / 25 ≤ v ∧ v ≤ 1 ∧ 1 / 5 ≤ η ∧ η ≤ 4 / 5 ∧ μ = FourMomentOptionPricing.svMeasure v η) ∨ (∃ (v0 : ℝ) (p : ℝ) (J : ℝ), 1 / 25 ≤ v0 ∧ v0 ≤ 1 ∧ 1 / 20 ≤ p ∧ p ≤ 1 / 5 ∧ -1 / 2 ≤ J ∧ J ≤ -1 / 10 ∧ μ = FourMomentOptionPricing.jumpMeasure v0 p J) ∨ ∃ (v : ℝ) (η : ℝ) (J : ℝ), 1 / 25 ≤ v ∧ v ≤ 1 ∧ 1 / 5 ≤ η ∧ η ≤ 4 / 5 ∧ -1 / 2 ≤ J ∧ J ≤ -1 / 10 ∧ μ = FourMomentOptionPricing.multiScaleMeasure v η J)"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.InMarketClass",
+      "type": "MeasureTheory.Measure ℝ → Prop",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) =>\n  (∃ (v : ℝ) (η : ℝ), 1 / 25 ≤ v ∧ v ≤ 1 ∧ 1 / 5 ≤ η ∧ η ≤ 4 / 5 ∧ μ = FourMomentOptionPricing.svMeasure v η) ∨\n    (∃ (v0 : ℝ) (p : ℝ) (J : ℝ),\n        1 / 25 ≤ v0 ∧\n          v0 ≤ 1 ∧ 1 / 20 ≤ p ∧ p ≤ 1 / 5 ∧ -1 / 2 ≤ J ∧ J ≤ -1 / 10 ∧ μ = FourMomentOptionPricing.jumpMeasure v0 p J) ∨\n      ∃ (v : ℝ) (η : ℝ) (J : ℝ),\n        1 / 25 ≤ v ∧\n          v ≤ 1 ∧ 1 / 5 ≤ η ∧ η ≤ 4 / 5 ∧ -1 / 2 ≤ J ∧ J ≤ -1 / 10 ∧ μ = FourMomentOptionPricing.multiScaleMeasure v η J"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.IsArbitrageFreeCall",
+      "type": "(ℝ → ℝ → ℝ) → Prop",
+      "value": "fun (C : ℝ → ℝ → ℝ) =>\n  (∀ (S K : ℝ), 0 < S → 0 < K → max (S - K) 0 ≤ C S K ∧ C S K ≤ S) ∧\n    (∀ (lam S K : ℝ), 0 < lam → 0 < S → 0 < K → C (lam * S) (lam * K) = lam * C S K) ∧\n      (∀ (S K₁ K₂ : ℝ), 0 < S → 0 < K₁ → K₁ ≤ K₂ → C S K₂ ≤ C S K₁) ∧\n        ∀ (S : ℝ), 0 < S → ConvexOn ℝ (Set.Ioi 0) fun (K : ℝ) => C S K"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "integrable_exp",
+              "type": "MeasureTheory.Integrable (fun (x : ℝ) => Real.exp x) μ"
+            },
+            {
+              "binder": "explicit",
+              "name": "integral_exp",
+              "type": "∫ (x : ℝ), Real.exp x ∂μ = 1"
+            }
+          ],
+          "name": "FourMomentOptionPricing.IsMartingaleLaw.mk",
+          "type": "∀ {μ : MeasureTheory.Measure ℝ},\n  MeasureTheory.IsProbabilityMeasure μ →\n    MeasureTheory.Integrable (fun (x : ℝ) => Real.exp x) μ →\n      ∫ (x : ℝ), Real.exp x ∂μ = 1 → FourMomentOptionPricing.IsMartingaleLaw μ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "prob",
+          "projection": "FourMomentOptionPricing.IsMartingaleLaw.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "integrable_exp",
+          "projection": "FourMomentOptionPricing.IsMartingaleLaw.integrable_exp",
+          "type": "MeasureTheory.Integrable (fun (x : ℝ) => Real.exp x) μ"
+        },
+        {
+          "binder": "explicit",
+          "name": "integral_exp",
+          "projection": "FourMomentOptionPricing.IsMartingaleLaw.integral_exp",
+          "type": "∫ (x : ℝ), Real.exp x ∂μ = 1"
+        }
+      ],
+      "kind": "structure",
+      "name": "FourMomentOptionPricing.IsMartingaleLaw",
+      "type": "MeasureTheory.Measure ℝ → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.JumpParam",
+      "type": "Set ℝ",
+      "value": "Set.Icc (-1 / 2) (-1 / 10)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "↑FourMomentOptionPricing.VarianceParam",
+              "type_typed": "(↑FourMomentOptionPricing.VarianceParam : Type)"
+            },
+            {
+              "binder": "explicit",
+              "name": "p",
+              "type": "↑FourMomentOptionPricing.WeightParam",
+              "type_typed": "(↑FourMomentOptionPricing.WeightParam : Type)"
+            },
+            {
+              "binder": "explicit",
+              "name": "J",
+              "type": "↑FourMomentOptionPricing.JumpParam",
+              "type_typed": "(↑FourMomentOptionPricing.JumpParam : Type)"
+            }
+          ],
+          "name": "FourMomentOptionPricing.JumpParams.mk",
+          "type": "↑FourMomentOptionPricing.VarianceParam →\n  ↑FourMomentOptionPricing.WeightParam → ↑FourMomentOptionPricing.JumpParam → FourMomentOptionPricing.JumpParams"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "v",
+          "projection": "FourMomentOptionPricing.JumpParams.v",
+          "type": "↑FourMomentOptionPricing.VarianceParam",
+          "type_typed": "(↑FourMomentOptionPricing.VarianceParam : Type)"
+        },
+        {
+          "binder": "explicit",
+          "name": "p",
+          "projection": "FourMomentOptionPricing.JumpParams.p",
+          "type": "↑FourMomentOptionPricing.WeightParam",
+          "type_typed": "(↑FourMomentOptionPricing.WeightParam : Type)"
+        },
+        {
+          "binder": "explicit",
+          "name": "J",
+          "projection": "FourMomentOptionPricing.JumpParams.J",
+          "type": "↑FourMomentOptionPricing.JumpParam",
+          "type_typed": "(↑FourMomentOptionPricing.JumpParam : Type)"
+        }
+      ],
+      "kind": "structure",
+      "name": "FourMomentOptionPricing.JumpParams",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.JumpParams.law",
+      "type": "FourMomentOptionPricing.JumpParams → MeasureTheory.Measure ℝ",
+      "value": "fun (a : FourMomentOptionPricing.JumpParams) => FourMomentOptionPricing.jumpMeasure ↑a.v ↑a.p ↑a.J",
+      "value_typed": "fun (a : FourMomentOptionPricing.JumpParams) => FourMomentOptionPricing.jumpMeasure (↑a.v : ℝ) (↑a.p : ℝ) (↑a.J : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.MomentBands.lowerPrice",
+      "type": "{ι : Type u_1} → (ι → ℝ → ℝ → ℝ) → (ι → ℝ) → ℝ → ℝ",
+      "value": "fun {ι : Type u_1} (C : ι → ℝ → ℝ → ℝ) (r : ι → ℝ) (k : ℝ) =>\n  sSup (FourMomentOptionPricing.MomentBands.lowerPrices C r k)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.MomentBands.lowerPrices",
+      "type": "{ι : Type u_1} → (ι → ℝ → ℝ → ℝ) → (ι → ℝ) → ℝ → Set ℝ",
+      "value": "fun {ι : Type u_1} (C : ι → ℝ → ℝ → ℝ) (r : ι → ℝ) (k : ℝ) =>\n  insert (max (1 - k) 0) (Set.range fun (i : ι) => C i 1 k - r i)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.MomentBands.surface",
+      "type": "{ι : Type u_1} → (ι → ℝ → ℝ → ℝ) → (ι → ℝ) → ℝ → ℝ → ℝ",
+      "value": "fun {ι : Type u_1} (C : ι → ℝ → ℝ → ℝ) (r : ι → ℝ) (S K : ℝ) =>\n  S * FourMomentOptionPricing.MomentBands.lowerPrice C r (K / S)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "↑FourMomentOptionPricing.VarianceParam",
+              "type_typed": "(↑FourMomentOptionPricing.VarianceParam : Type)"
+            },
+            {
+              "binder": "explicit",
+              "name": "η",
+              "type": "↑FourMomentOptionPricing.SpreadParam",
+              "type_typed": "(↑FourMomentOptionPricing.SpreadParam : Type)"
+            },
+            {
+              "binder": "explicit",
+              "name": "J",
+              "type": "↑FourMomentOptionPricing.JumpParam",
+              "type_typed": "(↑FourMomentOptionPricing.JumpParam : Type)"
+            }
+          ],
+          "name": "FourMomentOptionPricing.MultiParams.mk",
+          "type": "↑FourMomentOptionPricing.VarianceParam →\n  ↑FourMomentOptionPricing.SpreadParam → ↑FourMomentOptionPricing.JumpParam → FourMomentOptionPricing.MultiParams"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "v",
+          "projection": "FourMomentOptionPricing.MultiParams.v",
+          "type": "↑FourMomentOptionPricing.VarianceParam",
+          "type_typed": "(↑FourMomentOptionPricing.VarianceParam : Type)"
+        },
+        {
+          "binder": "explicit",
+          "name": "η",
+          "projection": "FourMomentOptionPricing.MultiParams.η",
+          "type": "↑FourMomentOptionPricing.SpreadParam",
+          "type_typed": "(↑FourMomentOptionPricing.SpreadParam : Type)"
+        },
+        {
+          "binder": "explicit",
+          "name": "J",
+          "projection": "FourMomentOptionPricing.MultiParams.J",
+          "type": "↑FourMomentOptionPricing.JumpParam",
+          "type_typed": "(↑FourMomentOptionPricing.JumpParam : Type)"
+        }
+      ],
+      "kind": "structure",
+      "name": "FourMomentOptionPricing.MultiParams",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.MultiParams.law",
+      "type": "FourMomentOptionPricing.MultiParams → MeasureTheory.Measure ℝ",
+      "value": "fun (a : FourMomentOptionPricing.MultiParams) => FourMomentOptionPricing.multiScaleMeasure ↑a.v ↑a.η ↑a.J",
+      "value_typed": "fun (a : FourMomentOptionPricing.MultiParams) =>\n  FourMomentOptionPricing.multiScaleMeasure (↑a.v : ℝ) (↑a.η : ℝ) (↑a.J : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.SpreadParam",
+      "type": "Set ℝ",
+      "value": "Set.Icc (1 / 5) (4 / 5)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.VarianceParam",
+      "type": "Set ℝ",
+      "value": "Set.Icc (1 / 25) 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "↑FourMomentOptionPricing.VarianceParam",
+              "type_typed": "(↑FourMomentOptionPricing.VarianceParam : Type)"
+            },
+            {
+              "binder": "explicit",
+              "name": "η",
+              "type": "↑FourMomentOptionPricing.SpreadParam",
+              "type_typed": "(↑FourMomentOptionPricing.SpreadParam : Type)"
+            }
+          ],
+          "name": "FourMomentOptionPricing.VolatilityParams.mk",
+          "type": "↑FourMomentOptionPricing.VarianceParam → ↑FourMomentOptionPricing.SpreadParam → FourMomentOptionPricing.VolatilityParams"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "v",
+          "projection": "FourMomentOptionPricing.VolatilityParams.v",
+          "type": "↑FourMomentOptionPricing.VarianceParam",
+          "type_typed": "(↑FourMomentOptionPricing.VarianceParam : Type)"
+        },
+        {
+          "binder": "explicit",
+          "name": "η",
+          "projection": "FourMomentOptionPricing.VolatilityParams.η",
+          "type": "↑FourMomentOptionPricing.SpreadParam",
+          "type_typed": "(↑FourMomentOptionPricing.SpreadParam : Type)"
+        }
+      ],
+      "kind": "structure",
+      "name": "FourMomentOptionPricing.VolatilityParams",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.VolatilityParams.law",
+      "type": "FourMomentOptionPricing.VolatilityParams → MeasureTheory.Measure ℝ",
+      "value": "fun (a : FourMomentOptionPricing.VolatilityParams) => FourMomentOptionPricing.svMeasure ↑a.v ↑a.η",
+      "value_typed": "fun (a : FourMomentOptionPricing.VolatilityParams) => FourMomentOptionPricing.svMeasure (↑a.v : ℝ) (↑a.η : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.WeightParam",
+      "type": "Set ℝ",
+      "value": "Set.Icc (1 / 20) (1 / 5)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.bsCall",
+      "type": "ℝ → ℝ → NNReal → ℝ",
+      "value": "fun (S K : ℝ) (v : NNReal) => FourMomentOptionPricing.callPrice (FourMomentOptionPricing.bsMeasure v) S K"
+    },
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.bsMeasure.eq_1",
+          "statement": "∀ (v : NNReal), FourMomentOptionPricing.bsMeasure v = ProbabilityTheory.gaussianReal (-(↑v : ℝ) / 2) v"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.bsMeasure",
+      "type": "NNReal → MeasureTheory.Measure ℝ",
+      "value": "fun (v : NNReal) => ProbabilityTheory.gaussianReal (-↑v / 2) v",
+      "value_typed": "fun (v : NNReal) => ProbabilityTheory.gaussianReal (-(↑v : ℝ) / 2) v"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.callPrice",
+      "type": "MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) (S K : ℝ) => ∫ (x : ℝ), max (S * Real.exp x - K) 0 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.compatible",
+      "type": "MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → Prop",
+      "value": "fun (μ ν : MeasureTheory.Measure ℝ) =>\n  ∀ (K : ℝ),\n    0 < K →\n      |FourMomentOptionPricing.callPrice μ 1 K - FourMomentOptionPricing.callPrice ν 1 K| ≤\n        FourMomentOptionPricing.radius μ + FourMomentOptionPricing.radius ν"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.depressedCubic",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a b c u : ℝ) => a * u ^ 3 + b * u - c"
+    },
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.depressedCubicRoot.eq_1",
+          "statement": "∀ (a b c : ℝ), FourMomentOptionPricing.depressedCubicRoot a b c = if h : 0 < a ∧ 0 < c then Classical.choose ⋯ else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.depressedCubicRoot",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (a b c : ℝ) => if h : 0 < a ∧ 0 < c then Classical.choose ⋯ else 0"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.jumpDrift",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v0 p J : ℝ) => -(v0 / 2) - Real.log (1 - p + p * Real.exp J)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.jumpMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v0 p J : ℝ) =>\n  have c := FourMomentOptionPricing.jumpDrift v0 p J;\n  ENNReal.ofReal (1 - p) • ProbabilityTheory.gaussianReal c v0.toNNReal +\n    ENNReal.ofReal p • ProbabilityTheory.gaussianReal (c + J) v0.toNNReal"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.logM3",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) => ∫ (x : ℝ), (x - FourMomentOptionPricing.logMean μ) ^ 3 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.logM4",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) => ∫ (x : ℝ), (x - FourMomentOptionPricing.logMean μ) ^ 4 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.logMean",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) => ∫ (x : ℝ), x ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.logVar",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) => ∫ (x : ℝ), (x - FourMomentOptionPricing.logMean μ) ^ 2 ∂μ"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmBlendCall",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (lam S K v m3 m4 : ℝ) =>\n  lam * FourMomentOptionPricing.m2gmCall S K v m3 m4 + (1 - lam) * FourMomentOptionPricing.m2gmJumpCall S K v m3 m4"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmBlendMeasure",
+      "type": "ℝ → ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (lam v m3 m4 : ℝ) =>\n  ENNReal.ofReal lam • FourMomentOptionPricing.m2gmMeasure v m3 m4 +\n    ENNReal.ofReal (1 - lam) • FourMomentOptionPricing.m2gmJumpMeasure v m3 m4"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmCall",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (S K v m3 m4 : ℝ) => FourMomentOptionPricing.callPrice (FourMomentOptionPricing.m2gmMeasure v m3 m4) S K"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmJumpCall",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (S K v m3 m4 : ℝ) => FourMomentOptionPricing.callPrice (FourMomentOptionPricing.m2gmJumpMeasure v m3 m4) S K"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmJumpMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v m3 m4 : ℝ) =>\n  have k4 := m4 - 3 * v ^ 2;\n  if m3 ≠ 0 then FourMomentOptionPricing.skewJumpMeasure v k4 m3\n  else\n    if k4 = 0 then FourMomentOptionPricing.bsMeasure v.toNNReal\n    else\n      if 0 < k4 then FourMomentOptionPricing.symLeptoMeasure v k4 (3 * v ^ 2 / (3 * v ^ 2 + 2 * k4))\n      else FourMomentOptionPricing.symPlatyMeasure v k4"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v m3 m4 : ℝ) =>\n  have k4 := m4 - 3 * v ^ 2;\n  if m3 ≠ 0 then\n    have u := FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2);\n    have h := m3 / (3 * √u);\n    if u + |h| ≤ v then FourMomentOptionPricing.skewSVMeasure v k4 m3\n    else FourMomentOptionPricing.m2gmJumpMeasure v m3 m4\n  else\n    if 0 < k4 ∧ k4 ≤ 3 * v ^ 2 then FourMomentOptionPricing.symLeptoMeasure v k4 (1 / 2)\n    else FourMomentOptionPricing.m2gmJumpMeasure v m3 m4"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmRegCall",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (S K v m3 m4 : ℝ) => FourMomentOptionPricing.callPrice (FourMomentOptionPricing.m2gmRegMeasure v m3 m4) S K"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.m2gmRegMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v m3 m4 : ℝ) =>\n  have k4 := m4 - 3 * v ^ 2;\n  if m3 ≠ 0 then FourMomentOptionPricing.skewRegMeasure v k4 m3\n  else\n    if k4 = 0 then FourMomentOptionPricing.bsMeasure v.toNNReal\n    else\n      if 0 < k4 then\n        have r := √(3 * k4) / v;\n        have s2 := FourMomentOptionPricing.regS2 r;\n        have s1 := 1 / s2;\n        have p := s1 / (s1 + s2);\n        FourMomentOptionPricing.symLeptoMeasure v k4 p\n      else FourMomentOptionPricing.symPlatyMeasure v k4"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.mix2Drift",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (p μ₁ μ₂ v₁ v₂ : ℝ) => -Real.log ((1 - p) * Real.exp (μ₁ + ↑v₁.toNNReal / 2) + p * Real.exp (μ₂ + ↑v₂.toNNReal / 2))",
+      "value_typed": "fun (p μ₁ μ₂ v₁ v₂ : ℝ) =>\n  -Real.log ((1 - p) * Real.exp (μ₁ + (↑v₁.toNNReal : ℝ) / 2) + p * Real.exp (μ₂ + (↑v₂.toNNReal : ℝ) / 2))"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.mix2Martingale",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (p μ₁ μ₂ v₁ v₂ : ℝ) =>\n  have c := FourMomentOptionPricing.mix2Drift p μ₁ μ₂ v₁ v₂;\n  ENNReal.ofReal (1 - p) • ProbabilityTheory.gaussianReal (c + μ₁) v₁.toNNReal +\n    ENNReal.ofReal p • ProbabilityTheory.gaussianReal (c + μ₂) v₂.toNNReal"
+    },
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.multiScaleDrift.eq_1",
+          "statement": "∀ (v η J : ℝ), FourMomentOptionPricing.multiScaleDrift v η J = -Real.log (1 / 2 * Real.exp (v / 2) + 1 / 4 * Real.exp (J + v * (1 + η) / 2) + 1 / 4 * Real.exp (-(J / 2) + v * (1 - η / 2) / 2))"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.multiScaleDrift",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v η J : ℝ) =>\n  -Real.log\n      (1 / 2 * Real.exp (v / 2) + 1 / 4 * Real.exp (J + v * (1 + η) / 2) +\n        1 / 4 * Real.exp (-(J / 2) + v * (1 - η / 2) / 2))"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.multiScaleMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v η J : ℝ) =>\n  have c := FourMomentOptionPricing.multiScaleDrift v η J;\n  ENNReal.ofReal (1 / 2) • ProbabilityTheory.gaussianReal c v.toNNReal +\n      ENNReal.ofReal (1 / 4) • ProbabilityTheory.gaussianReal (c + J) (v * (1 + η)).toNNReal +\n    ENNReal.ofReal (1 / 4) • ProbabilityTheory.gaussianReal (c - J / 2) (v * (1 - η / 2)).toNNReal"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.radius",
+      "type": "MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) =>\n  3 / 4 *\n    FourMomentOptionPricing.supPricingError\n      (fun (S K : ℝ) => FourMomentOptionPricing.bsCall S K (FourMomentOptionPricing.logVar μ).toNNReal) μ"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.realCbrt",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => if x < 0 then -(-x) ^ (1 / 3) else x ^ (1 / 3)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.regLam",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have uStar := FourMomentOptionPricing.depressedCubicRoot 2 k4 (m3 ^ 2);\n  have lamMin := uStar / (3 * v - 2 * uStar);\n  if m3 < 0 then max lamMin (max 0 (1 - 2 * uStar / |m3|)) else lamMin"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.regMu2",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have u := FourMomentOptionPricing.regU v k4 m3;\n  have r := FourMomentOptionPricing.regR v k4 m3;\n  have sgn := if m3 < 0 then -1 else 1;\n  FourMomentOptionPricing.regS2 r * (sgn * √u)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.regR",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have lam := FourMomentOptionPricing.regLam v k4 m3;\n  have u := FourMomentOptionPricing.regU v k4 m3;\n  lam * (|m3| / √u) / u"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.regS2",
+      "type": "ℝ → ℝ",
+      "value": "fun (r : ℝ) => (√(r ^ 2 + 4) + r) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.regU",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have lam := FourMomentOptionPricing.regLam v k4 m3;\n  FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) ((1 + 4 * lam - 2 * lam ^ 2) * m3 ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.regV2",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have lam := FourMomentOptionPricing.regLam v k4 m3;\n  have u := FourMomentOptionPricing.regU v k4 m3;\n  have r := FourMomentOptionPricing.regR v k4 m3;\n  have y := (1 - lam) * (|m3| / √u) / 3;\n  v - u + FourMomentOptionPricing.regS2 r * y"
+    },
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.signature.eq_1",
+          "statement": "∀ (μ : MeasureTheory.Measure ℝ), FourMomentOptionPricing.signature μ = (FourMomentOptionPricing.logVar μ, FourMomentOptionPricing.logM3 μ, FourMomentOptionPricing.logM4 μ - 3 * FourMomentOptionPricing.logVar μ ^ 2)"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.signature",
+      "type": "MeasureTheory.Measure ℝ → ℝ × ℝ × ℝ",
+      "value": "fun (μ : MeasureTheory.Measure ℝ) =>\n  (FourMomentOptionPricing.logVar μ, FourMomentOptionPricing.logM3 μ,\n    FourMomentOptionPricing.logM4 μ - 3 * FourMomentOptionPricing.logVar μ ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.skewJumpMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have u := FourMomentOptionPricing.depressedCubicRoot 2 k4 (m3 ^ 2);\n  have v0 := v - u;\n  have q := u ^ 3 / (4 * u ^ 3 + m3 ^ 2);\n  have p := (1 - √(1 - 4 * q)) / 2;\n  have sgn := if m3 < 0 then -1 else 1;\n  have d := sgn * √(u / q);\n  FourMomentOptionPricing.mix2Martingale p (-p * d) ((1 - p) * d) v0 v0"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.skewRegMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have lam := FourMomentOptionPricing.regLam v k4 m3;\n  have u := FourMomentOptionPricing.regU v k4 m3;\n  have r := FourMomentOptionPricing.regR v k4 m3;\n  have s2 := FourMomentOptionPricing.regS2 r;\n  have s1 := 1 / s2;\n  have p := s1 / (s1 + s2);\n  have sgn := if m3 < 0 then -1 else 1;\n  have x := sgn * √u;\n  have y := (1 - lam) * (|m3| / √u) / 3;\n  FourMomentOptionPricing.mix2Martingale p (-s1 * x) (FourMomentOptionPricing.regMu2 v k4 m3) (v - u - s1 * y)\n    (FourMomentOptionPricing.regV2 v k4 m3)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.skewSVMeasure.eq_1",
+          "statement": "∀ (v k4 m3 : ℝ), FourMomentOptionPricing.skewSVMeasure v k4 m3 = FourMomentOptionPricing.mix2Martingale (1 / 2) (-√(FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2))) (√(FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2))) (v - FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2) - m3 / (3 * √(FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2)))) (v - FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2) + m3 / (3 * √(FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2))))"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.skewSVMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v k4 m3 : ℝ) =>\n  have u := FourMomentOptionPricing.depressedCubicRoot 6 (3 * k4) (m3 ^ 2);\n  have s := √u;\n  have h := m3 / (3 * s);\n  FourMomentOptionPricing.mix2Martingale (1 / 2) (-s) s (v - u - h) (v - u + h)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.supPricingError",
+      "type": "(ℝ → ℝ → ℝ) → MeasureTheory.Measure ℝ → ℝ",
+      "value": "fun (C : ℝ → ℝ → ℝ) (μ : MeasureTheory.Measure ℝ) =>\n  sSup {e : ℝ | ∃ (K : ℝ), 0 < K ∧ e = |C 1 K - FourMomentOptionPricing.callPrice μ 1 K|}"
+    },
+    {
+      "equations": [
+        {
+          "name": "FourMomentOptionPricing.svMeasure.eq_1",
+          "statement": "∀ (v η : ℝ), FourMomentOptionPricing.svMeasure v η = ENNReal.ofReal (1 / 2) • FourMomentOptionPricing.bsMeasure (v * (1 - η)).toNNReal + ENNReal.ofReal (1 / 2) • FourMomentOptionPricing.bsMeasure (v * (1 + η)).toNNReal"
+        }
+      ],
+      "kind": "def",
+      "name": "FourMomentOptionPricing.svMeasure",
+      "type": "ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v η : ℝ) =>\n  ENNReal.ofReal (1 / 2) • FourMomentOptionPricing.bsMeasure (v * (1 - η)).toNNReal +\n    ENNReal.ofReal (1 / 2) • FourMomentOptionPricing.bsMeasure (v * (1 + η)).toNNReal"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.symLeptoMeasure",
+      "type": "ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v k4 p : ℝ) =>\n  have Δ := √(k4 / (3 * p * (1 - p)));\n  FourMomentOptionPricing.mix2Martingale p 0 0 (v - p * Δ) (v + (1 - p) * Δ)"
+    },
+    {
+      "kind": "def",
+      "name": "FourMomentOptionPricing.symPlatyMeasure",
+      "type": "ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (v k4 : ℝ) =>\n  have u := √(-k4 / 2);\n  have s := √u;\n  FourMomentOptionPricing.mix2Martingale (1 / 2) (-s) s (v - u) (v - u)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "FourMomentOptionPricing.InMarketClass",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.IsMartingaleLaw.mk",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.IsMartingaleLaw.rec",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.JumpParam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.MomentBands.lowerPrice",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.MomentBands.surface",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.SpreadParam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.VarianceParam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.WeightParam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.better_than_black_scholes_first_principles",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.bsMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.callPrice",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.depressedCubicRoot",
+      "details": [
+        "Classical.choose"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.jumpDrift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.jumpDrift",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.jumpMeasure",
+      "details": [
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.logM3",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.logM4",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.logMean",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.logVar",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmCall_arbitrageFree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure",
+      "details": [
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_moments",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmMeasure",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_moments",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmRegCall_arbitrageFree",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure",
+      "details": [
+        "Real.sqrt",
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure_moments",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.mix2Drift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.mix2Drift",
+      "details": [
+        "Real.log",
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.mix2Martingale",
+      "details": [
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.multiScaleDrift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.multiScaleDrift",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure",
+      "details": [
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure_moments",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.radius",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.radius",
+      "details": [
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.realCbrt",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regLam",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regMu2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regR",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regR",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regS2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regS2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regV2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.regV2",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.skewJumpMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.skewJumpMeasure",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.skewRegMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.skewRegMeasure",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.skewSVMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.skewSVMeasure",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.supPricingError",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.svMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.svMeasure",
+      "details": [
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.svMeasure_moments",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.symLeptoMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.symLeptoMeasure",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.symPlatyMeasure",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FourMomentOptionPricing.symPlatyMeasure",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "FourMomentOptionPricing.CertJump.jump_ms_compatible",
+      "statement": "∀ (a : FourMomentOptionPricing.JumpParams) (b : FourMomentOptionPricing.MultiParams), FourMomentOptionPricing.signature a.law = FourMomentOptionPricing.signature b.law → FourMomentOptionPricing.compatible a.law b.law",
+      "statement_sha256": "09738f9ec3706c0b551097f105a74efa4a305a6221a47ab3a0a8e333c7d6ca93"
+    },
+    {
+      "name": "FourMomentOptionPricing.CertSV.sv_ms_compatible",
+      "statement": "∀ (a : FourMomentOptionPricing.VolatilityParams) (b : FourMomentOptionPricing.MultiParams), FourMomentOptionPricing.signature a.law = FourMomentOptionPricing.signature b.law → FourMomentOptionPricing.compatible a.law b.law",
+      "statement_sha256": "fc14c044670bb55b20b19fdffc7736849da396a149aa0b58b3e8d0fcf19d8b0d"
+    },
+    {
+      "name": "FourMomentOptionPricing.MomentBands.common_surface_iff",
+      "statement": "∀ {ι : Type u_1} {C : ι → ℝ → ℝ → ℝ} {r : ι → ℝ}, (∀ (i : ι), FourMomentOptionPricing.IsArbitrageFreeCall (C i)) → (∀ (i : ι), 0 ≤ r i) → ((∃ (P : ℝ → ℝ → ℝ), FourMomentOptionPricing.IsArbitrageFreeCall P ∧ ∀ (i : ι) (k : ℝ), 0 < k → |P 1 k - C i 1 k| ≤ r i) ↔ ∀ (i j : ι) (k : ℝ), 0 < k → C i 1 k - C j 1 k ≤ r i + r j)",
+      "statement_sha256": "18c4d7988816e954f7fd4685780893803bf5db87d5b7a71571972e3ce5ed947f"
+    },
+    {
+      "name": "FourMomentOptionPricing.MomentBands.surface_fits",
+      "statement": "∀ {ι : Type u_1} {C : ι → ℝ → ℝ → ℝ} {r : ι → ℝ}, (∀ (i : ι), FourMomentOptionPricing.IsArbitrageFreeCall (C i)) → (∀ (i : ι), 0 ≤ r i) → (∀ (i j : ι) (k : ℝ), 0 < k → C i 1 k - C j 1 k ≤ r i + r j) → ∀ (i : ι) (k : ℝ), 0 < k → |FourMomentOptionPricing.MomentBands.surface C r 1 k - C i 1 k| ≤ r i",
+      "statement_sha256": "fc64b8f4eca4b5aa97f2c5167fa2ec171b832f4b0b9a8f550fd1e280bd3d70da"
+    },
+    {
+      "name": "FourMomentOptionPricing.MomentBands.surface_free",
+      "statement": "∀ {ι : Type u_1} {C : ι → ℝ → ℝ → ℝ} {r : ι → ℝ}, (∀ (i : ι), FourMomentOptionPricing.IsArbitrageFreeCall (C i)) → (∀ (i : ι), 0 ≤ r i) → FourMomentOptionPricing.IsArbitrageFreeCall (FourMomentOptionPricing.MomentBands.surface C r)",
+      "statement_sha256": "9a0059854109c84413d9376b67f86dfc7765fe5699377352f4e989849d4ef278"
+    },
+    {
+      "name": "FourMomentOptionPricing.better_than_black_scholes_first_principles",
+      "statement": "∃ (P : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ),\n  (∀ (S K v : ℝ) (hv : 0 < v), 0 < S → 0 < K → P S K v 0 (3 * v ^ 2) = FourMomentOptionPricing.bsCall S K ⟨v, ⋯⟩) ∧\n    (∀ (v m3 m4 : ℝ), 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsArbitrageFreeCall fun (S K : ℝ) => P S K v m3 m4) ∧\n      ∀ (μ : MeasureTheory.Measure ℝ),\n        FourMomentOptionPricing.InMarketClass μ →\n          have v := FourMomentOptionPricing.logVar μ;\n          have m3 := FourMomentOptionPricing.logM3 μ;\n          have m4 := FourMomentOptionPricing.logM4 μ;\n          ∃ (hv : 0 ≤ v), FourMomentOptionPricing.supPricingError (fun (S K : ℝ) => P S K v m3 m4) μ ≤ 3 / 4 * FourMomentOptionPricing.supPricingError (fun (S K : ℝ) => FourMomentOptionPricing.bsCall S K ⟨v, hv⟩) μ",
+      "statement_sha256": "1151fa5f8197a8b2cc8b5a03c85b10fd7bc1b8593a7ddf25c8b5f8981425965b"
+    },
+    {
+      "name": "FourMomentOptionPricing.bsCall_homog",
+      "statement": "∀ (v : NNReal) {lam S K : ℝ}, 0 < lam → FourMomentOptionPricing.bsCall (lam * S) (lam * K) v = lam * FourMomentOptionPricing.bsCall S K v",
+      "statement_sha256": "5c0787194092b569b3d0ecca149b3176a241386d37a62ccd3ae636198d857ad1"
+    },
+    {
+      "name": "FourMomentOptionPricing.bsMeasure_isMartingaleLaw",
+      "statement": "∀ (v : NNReal), FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.bsMeasure v)",
+      "statement_sha256": "46c3e5c31398aee4b977995e41b07420a088575e117862ff87266ac58b7f5f58"
+    },
+    {
+      "name": "FourMomentOptionPricing.bsMeasure_mgf_one",
+      "statement": "∀ (v : NNReal), ProbabilityTheory.mgf id (FourMomentOptionPricing.bsMeasure v) 1 = 1",
+      "statement_sha256": "8b00834ab714ef1de517eb004f43cdafc4aca29aab9b1de54886208024af4cc2"
+    },
+    {
+      "name": "FourMomentOptionPricing.callPrice_arbitrageFree",
+      "statement": "∀ {μ : MeasureTheory.Measure ℝ}, FourMomentOptionPricing.IsMartingaleLaw μ → FourMomentOptionPricing.IsArbitrageFreeCall fun (S K : ℝ) => FourMomentOptionPricing.callPrice μ S K",
+      "statement_sha256": "2d9be8a34cf7ed25149965db408917bd912b9862d9bea1f700ab79701abb9998"
+    },
+    {
+      "name": "FourMomentOptionPricing.callPrice_homog",
+      "statement": "∀ (μ : MeasureTheory.Measure ℝ) {lam S K : ℝ}, 0 < lam → FourMomentOptionPricing.callPrice μ (lam * S) (lam * K) = lam * FourMomentOptionPricing.callPrice μ S K",
+      "statement_sha256": "98b5851dddb0b5d1a9b591b91d05af67609575e1a8a3b4cd9543f32bfec1866f"
+    },
+    {
+      "name": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "statement": "∀ {a b c : ℝ},\n  0 < a →\n    0 < c →\n      0 ≤ (c / (2 * a)) ^ 2 + (b / (3 * a)) ^ 3 →\n        have A := c / (2 * a);\n        have B := b / (3 * a);\n        have Δ := A ^ 2 + B ^ 3;\n        FourMomentOptionPricing.depressedCubicRoot a b c = FourMomentOptionPricing.realCbrt (A + √Δ) + FourMomentOptionPricing.realCbrt (A - √Δ)",
+      "statement_sha256": "cc52c0a63bd5226b3944591d1e706806ae63a111178604e797232f85a82bf4ee"
+    },
+    {
+      "name": "FourMomentOptionPricing.depressedCubic_exists_pos",
+      "statement": "∀ {a : ℝ}, 0 < a → ∀ (b : ℝ) {c : ℝ}, 0 < c → ∃ (u : ℝ), 0 < u ∧ FourMomentOptionPricing.depressedCubic a b c u = 0",
+      "statement_sha256": "9991e1cddfe7a402adce1de974fe70088b67c330bdd6e22cf6dba0eb2798b4e1"
+    },
+    {
+      "name": "FourMomentOptionPricing.jumpMeasure_isMartingaleLaw",
+      "statement": "∀ {v0 p J : ℝ}, 0 ≤ v0 → 0 ≤ p → p < 1 → FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.jumpMeasure v0 p J)",
+      "statement_sha256": "25434b1d009cb180cb84322397477942db8d21cbbfcd0fdc757aeb0524e0153c"
+    },
+    {
+      "name": "FourMomentOptionPricing.jumpMeasure_moments",
+      "statement": "∀ {v0 p J : ℝ}, 0 ≤ v0 → 0 ≤ p → p ≤ 1 → FourMomentOptionPricing.logMean (FourMomentOptionPricing.jumpMeasure v0 p J) = FourMomentOptionPricing.jumpDrift v0 p J + p * J ∧ FourMomentOptionPricing.logVar (FourMomentOptionPricing.jumpMeasure v0 p J) = v0 + p * (1 - p) * (-J) ^ 2 ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.jumpMeasure v0 p J) = -(p * (1 - p)) * (1 - 2 * p) * (-J) ^ 3 ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.jumpMeasure v0 p J) = 3 * (v0 + p * (1 - p) * (-J) ^ 2) ^ 2 + p * (1 - p) * (1 - 6 * (p * (1 - p))) * (-J) ^ 4",
+      "statement_sha256": "fcfea2bf89c05fb41c053a7f11beca07278cb57c059e532e6079215cc3c58cb6"
+    },
+    {
+      "name": "FourMomentOptionPricing.jumpParams_identified",
+      "statement": "∀ {a b : FourMomentOptionPricing.JumpParams}, FourMomentOptionPricing.signature a.law = FourMomentOptionPricing.signature b.law → a.law = b.law",
+      "statement_sha256": "3902639415751e68702c6f48cd546c35fb170519ad830050864c6d4c8852a0d5"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice",
+      "statement": "∀ {lam S K v m3 m4 : ℝ}, 0 ≤ lam → lam ≤ 1 → 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.m2gmBlendCall lam S K v m3 m4 = FourMomentOptionPricing.callPrice (FourMomentOptionPricing.m2gmBlendMeasure lam v m3 m4) S K",
+      "statement_sha256": "6372055366b11b28c07525bba2d5d99397d0b32e0ae71071fa48c4b2e03ccbbb"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmBlendCall_gaussian",
+      "statement": "∀ {lam : ℝ} (S K : ℝ) {v : ℝ} (hv : 0 < v), lam * FourMomentOptionPricing.m2gmCall S K v 0 (3 * v ^ 2) + (1 - lam) * FourMomentOptionPricing.m2gmJumpCall S K v 0 (3 * v ^ 2) = FourMomentOptionPricing.bsCall S K ⟨v, ⋯⟩",
+      "statement_sha256": "0c4138fcf2144ae4c8a18ea9ffb8160b300b1182a27e039a1ab218053fd9db7b"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw",
+      "statement": "∀ {lam v m3 m4 : ℝ}, 0 ≤ lam → lam ≤ 1 → 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.m2gmBlendMeasure lam v m3 m4)",
+      "statement_sha256": "b6e7afed5f264378525bd0740dfbbfa6646838bbad2f31d22e988929e1a7aae2"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmCall_arbitrageFree",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsArbitrageFreeCall fun (S K : ℝ) => FourMomentOptionPricing.m2gmCall S K v m3 m4",
+      "statement_sha256": "5bfca6fbed85ba1869b82c9b517ad9b3dfe0d9f2925b7cae0857d535caaa45bf"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree",
+      "statement": "∀ {lam v m3 m4 : ℝ}, 0 ≤ lam → lam ≤ 1 → 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsArbitrageFreeCall fun (S K : ℝ) => lam * FourMomentOptionPricing.m2gmCall S K v m3 m4 + (1 - lam) * FourMomentOptionPricing.m2gmJumpCall S K v m3 m4",
+      "statement_sha256": "668f70f1668e5dfa29078ef3f6cb7bad13b6c266dd3aa1c7c07f4f25a8513df7"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmCall_exact_svMeasure",
+      "statement": "∀ (S K : ℝ) {v η : ℝ}, 0 < v → 0 < η → η < 1 → FourMomentOptionPricing.m2gmCall S K (FourMomentOptionPricing.logVar (FourMomentOptionPricing.svMeasure v η)) (FourMomentOptionPricing.logM3 (FourMomentOptionPricing.svMeasure v η)) (FourMomentOptionPricing.logM4 (FourMomentOptionPricing.svMeasure v η)) = FourMomentOptionPricing.callPrice (FourMomentOptionPricing.svMeasure v η) S K",
+      "statement_sha256": "db6e62a1400b1b969c93f220c843a7c35011558168dda8c8e52d330bb694d5b9"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmCall_gaussian",
+      "statement": "∀ (S K : ℝ) {v : ℝ} (hv : 0 < v), FourMomentOptionPricing.m2gmCall S K v 0 (3 * v ^ 2) = FourMomentOptionPricing.bsCall S K ⟨v, ⋯⟩",
+      "statement_sha256": "04b50a72a74b8e4baadc920df53bb5e67f4d07daed4e94c3cf25eef4e0f8ec10"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmCall_supPricingError_svMeasure",
+      "statement": "∀ {v η : ℝ}, 0 < v → 0 < η → η < 1 → FourMomentOptionPricing.supPricingError (fun (S K : ℝ) => FourMomentOptionPricing.m2gmCall S K (FourMomentOptionPricing.logVar (FourMomentOptionPricing.svMeasure v η)) (FourMomentOptionPricing.logM3 (FourMomentOptionPricing.svMeasure v η)) (FourMomentOptionPricing.logM4 (FourMomentOptionPricing.svMeasure v η))) (FourMomentOptionPricing.svMeasure v η) = 0",
+      "statement_sha256": "77c89dd0f272efdbd02c11b96e7f933703d800360c7baaa15545bbfdb1530521"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsArbitrageFreeCall fun (S K : ℝ) => FourMomentOptionPricing.m2gmJumpCall S K v m3 m4",
+      "statement_sha256": "758c79c39a131aaeaf29be575135a0c1308237b8c40fba8f5590066e771eff7e"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure",
+      "statement": "∀ (S K : ℝ) {v0 p J : ℝ}, 0 < v0 → 0 < p → p < 1 / 2 → J < 0 → FourMomentOptionPricing.m2gmJumpCall S K (FourMomentOptionPricing.logVar (FourMomentOptionPricing.jumpMeasure v0 p J)) (FourMomentOptionPricing.logM3 (FourMomentOptionPricing.jumpMeasure v0 p J)) (FourMomentOptionPricing.logM4 (FourMomentOptionPricing.jumpMeasure v0 p J)) = FourMomentOptionPricing.callPrice (FourMomentOptionPricing.jumpMeasure v0 p J) S K",
+      "statement_sha256": "cb05b241c0c7919a3d1975ed66a7322ad897f8832f9e67967f5d792048a60ab9"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpCall_gaussian",
+      "statement": "∀ (S K : ℝ) {v : ℝ} (hv : 0 < v), FourMomentOptionPricing.m2gmJumpCall S K v 0 (3 * v ^ 2) = FourMomentOptionPricing.bsCall S K ⟨v, ⋯⟩",
+      "statement_sha256": "dbbc32e59ecb83cbae480671d05be068e25df5d20d587cea49260c2efb751be8"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure",
+      "statement": "∀ {v0 p J : ℝ}, 0 < v0 → 0 < p → p < 1 / 2 → J < 0 → FourMomentOptionPricing.supPricingError (fun (S K : ℝ) => FourMomentOptionPricing.m2gmJumpCall S K (FourMomentOptionPricing.logVar (FourMomentOptionPricing.jumpMeasure v0 p J)) (FourMomentOptionPricing.logM3 (FourMomentOptionPricing.jumpMeasure v0 p J)) (FourMomentOptionPricing.logM4 (FourMomentOptionPricing.jumpMeasure v0 p J))) (FourMomentOptionPricing.jumpMeasure v0 p J) = 0",
+      "statement_sha256": "d35c2cfbee91f0206269b54793f2c1065d8273286406beb5e9bab9976589dcee"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure",
+      "statement": "∀ {v0 p J : ℝ}, 0 < v0 → 0 < p → p < 1 / 2 → J < 0 → FourMomentOptionPricing.m2gmJumpMeasure (FourMomentOptionPricing.logVar (FourMomentOptionPricing.jumpMeasure v0 p J)) (FourMomentOptionPricing.logM3 (FourMomentOptionPricing.jumpMeasure v0 p J)) (FourMomentOptionPricing.logM4 (FourMomentOptionPricing.jumpMeasure v0 p J)) = FourMomentOptionPricing.jumpMeasure v0 p J",
+      "statement_sha256": "7a7829c838f2d812d773599a13a19a577610b52fe8531ef8ab7cadba67817c8a"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.m2gmJumpMeasure v m3 m4)",
+      "statement_sha256": "7d2c817dc3d60de8387a6335ea806d936cfd31338cc20a1a95dbcbc55a0769cc"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmJumpMeasure_moments",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.logVar (FourMomentOptionPricing.m2gmJumpMeasure v m3 m4) = v ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.m2gmJumpMeasure v m3 m4) = m3 ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.m2gmJumpMeasure v m3 m4) = m4",
+      "statement_sha256": "a8148a8bed3f6c4007ff5bb2633b33032e7feaae88e3eac57ae46111b32e62e5"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmMeasure_exact_svMeasure",
+      "statement": "∀ {v η : ℝ}, 0 < v → 0 < η → η < 1 → FourMomentOptionPricing.m2gmMeasure (FourMomentOptionPricing.logVar (FourMomentOptionPricing.svMeasure v η)) (FourMomentOptionPricing.logM3 (FourMomentOptionPricing.svMeasure v η)) (FourMomentOptionPricing.logM4 (FourMomentOptionPricing.svMeasure v η)) = FourMomentOptionPricing.svMeasure v η",
+      "statement_sha256": "276a055b10c5798882ce9227ae26165453af7209c5467927ab414c470c98f436"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.m2gmMeasure v m3 m4)",
+      "statement_sha256": "ad24a40a3b29f1eadcfa4dc72e692e0021880e74f387b5e7a547d2962aaf56a9"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmMeasure_moments",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.logVar (FourMomentOptionPricing.m2gmMeasure v m3 m4) = v ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.m2gmMeasure v m3 m4) = m3 ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.m2gmMeasure v m3 m4) = m4",
+      "statement_sha256": "31376d7395baf2d32fb7cb70e73e85f9fbd5579474e9878871c573699c82bb37"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "statement": "∀ {v k4 : ℝ}, 0 < k4 → k4 ≤ 3 * v ^ 2 → FourMomentOptionPricing.m2gmMeasure v 0 (3 * v ^ 2 + k4) = FourMomentOptionPricing.mix2Martingale (1 / 2) 0 0 (v - √(k4 / 3)) (v + √(k4 / 3))",
+      "statement_sha256": "7d49f8707c3cf18dd22686ec1e87b5c986ae122e007c007e481ebe2e4e0b9b0f"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmRegCall_arbitrageFree",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsArbitrageFreeCall fun (S K : ℝ) => FourMomentOptionPricing.m2gmRegCall S K v m3 m4",
+      "statement_sha256": "d629181c70c1c4aef4004dfedca542ff3f6cdcfbdbf78b70731bb70daff356fe"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmRegCall_gaussian",
+      "statement": "∀ (S K : ℝ) {v : ℝ} (hv : 0 < v), FourMomentOptionPricing.m2gmRegCall S K v 0 (3 * v ^ 2) = FourMomentOptionPricing.bsCall S K ⟨v, ⋯⟩",
+      "statement_sha256": "5df10bd138410c0dbe2bb06bca89f2c83c68de3790cc2d5ecd61ec7569bc350b"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.m2gmRegMeasure v m3 m4)",
+      "statement_sha256": "2f7db357dce44d4ce8b51bfa8b4e622ab5a7d1ba012e5b8da07f232a52dc05c0"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmRegMeasure_moments",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 → FourMomentOptionPricing.logVar (FourMomentOptionPricing.m2gmRegMeasure v m3 m4) = v ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.m2gmRegMeasure v m3 m4) = m3 ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.m2gmRegMeasure v m3 m4) = m4",
+      "statement_sha256": "2ab6c7fc503b55fbc5c043cacb8ff8a76a3532abe77849f78ada064e8d817689"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
+      "statement": "∀ {v m3 m4 : ℝ}, 0 < v → m3 ^ 2 / v + v ^ 2 < m4 → ∃ (p : ℝ) (μ₁ : ℝ) (μ₂ : ℝ) (v₁ : ℝ) (v₂ : ℝ), 0 < p ∧ p < 1 ∧ 0 < v₁ ∧ 0 < v₂ ∧ FourMomentOptionPricing.m2gmRegMeasure v m3 m4 = FourMomentOptionPricing.mix2Martingale p μ₁ μ₂ v₁ v₂",
+      "statement_sha256": "c8879a01b73e9dcb7e58501d3a16dbc3da1d61e54a5c44b723a599cc023167d5"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound",
+      "statement": "∀ {v m3 m4 : ℝ},\n  0 < v →\n    m3 < 0 →\n      m3 ^ 2 / v + v ^ 2 ≤ m4 →\n        have k4 := m4 - 3 * v ^ 2;\n        FourMomentOptionPricing.regMu2 v k4 m3 + FourMomentOptionPricing.regV2 v k4 m3 / 2 ≤ v / 2",
+      "statement_sha256": "43f1be0968511b58c5afd3616fcab2b83b05f6c9c4c37c3084cd32b3b400a666"
+    },
+    {
+      "name": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "statement": "∀ {v m3 m4 : ℝ},\n  0 < v →\n    0 < m3 →\n      0 < m4 - 3 * v ^ 2 →\n        m3 ^ 2 / v + v ^ 2 ≤ m4 →\n          have k4 := m4 - 3 * v ^ 2;\n          0 < FourMomentOptionPricing.regMu2 v k4 m3 ∧ FourMomentOptionPricing.regMu2 v k4 m3 ≤ m3 * (3 / v + 1 / √k4)",
+      "statement_sha256": "252dea9f4a5c86dcb3eb531adbd64e822e19b8d3314629cab9f6a4e710c85703"
+    },
+    {
+      "name": "FourMomentOptionPricing.mix2Martingale_isMartingaleLaw",
+      "statement": "∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∀ (μ₁ μ₂ v₁ v₂ : ℝ), FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.mix2Martingale p μ₁ μ₂ v₁ v₂)",
+      "statement_sha256": "0a5931ab800093fc375a949a7af79b36401d480b0c0ada4bfa0b99098ad956eb"
+    },
+    {
+      "name": "FourMomentOptionPricing.mix2Martingale_moments",
+      "statement": "∀ {p μ₁ μ₂ v₁ v₂ : ℝ}, 0 ≤ p → p ≤ 1 → 0 ≤ v₁ → 0 ≤ v₂ → (1 - p) * μ₁ + p * μ₂ = 0 → FourMomentOptionPricing.logMean (FourMomentOptionPricing.mix2Martingale p μ₁ μ₂ v₁ v₂) = FourMomentOptionPricing.mix2Drift p μ₁ μ₂ v₁ v₂ ∧ FourMomentOptionPricing.logVar (FourMomentOptionPricing.mix2Martingale p μ₁ μ₂ v₁ v₂) = (1 - p) * (μ₁ ^ 2 + v₁) + p * (μ₂ ^ 2 + v₂) ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.mix2Martingale p μ₁ μ₂ v₁ v₂) = (1 - p) * (μ₁ ^ 3 + 3 * μ₁ * v₁) + p * (μ₂ ^ 3 + 3 * μ₂ * v₂) ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.mix2Martingale p μ₁ μ₂ v₁ v₂) = (1 - p) * (μ₁ ^ 4 + 6 * μ₁ ^ 2 * v₁ + 3 * v₁ ^ 2) + p * (μ₂ ^ 4 + 6 * μ₂ ^ 2 * v₂ + 3 * v₂ ^ 2)",
+      "statement_sha256": "9773b6303bd5c43906480d37e0a2212ed3b167426c6da2a503e2a70629a72c76"
+    },
+    {
+      "name": "FourMomentOptionPricing.multiParams_identified",
+      "statement": "∀ {a b : FourMomentOptionPricing.MultiParams}, FourMomentOptionPricing.signature a.law = FourMomentOptionPricing.signature b.law → a.law = b.law",
+      "statement_sha256": "193ec5e9ee593b4b68ca2012a49c06045e0af1cd65c6222cab6eda6a878997ec"
+    },
+    {
+      "name": "FourMomentOptionPricing.multiScaleMeasure_isMartingaleLaw",
+      "statement": "∀ {v η J : ℝ}, 0 ≤ v → 0 ≤ η → η ≤ 1 → FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.multiScaleMeasure v η J)",
+      "statement_sha256": "8aad0c52aeda5fa1f0d67178252b5036d997b2713b757e58bcfd1038df813ab7"
+    },
+    {
+      "name": "FourMomentOptionPricing.multiScaleMeasure_moments",
+      "statement": "∀ {v η J : ℝ}, 0 ≤ v → -1 ≤ η → η ≤ 2 → FourMomentOptionPricing.logMean (FourMomentOptionPricing.multiScaleMeasure v η J) = FourMomentOptionPricing.multiScaleDrift v η J + J / 8 ∧ FourMomentOptionPricing.logVar (FourMomentOptionPricing.multiScaleMeasure v η J) = v + v * η / 8 + 19 * (-J) ^ 2 / 64 ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.multiScaleMeasure v η J) = -(27 * (-J) ^ 3 + 228 * -J * (v * η)) / 256 ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.multiScaleMeasure v η J) = 3 * (v + v * η / 8 + 19 * (-J) ^ 2 / 64) ^ 2 + (-163 * (-J) ^ 4 + 1296 * (-J) ^ 2 * (v * η) + 1824 * (v * η) ^ 2) / 2048",
+      "statement_sha256": "f644853eaaf3a8c423cd8636a3e6475ff74d4329f8cd57f53cce20f71bfaa037"
+    },
+    {
+      "name": "FourMomentOptionPricing.svMeasure_isMartingaleLaw",
+      "statement": "∀ (v η : ℝ), FourMomentOptionPricing.IsMartingaleLaw (FourMomentOptionPricing.svMeasure v η)",
+      "statement_sha256": "e435f73982d32afbb8f490b9a6c1653fab8d57cbccc6edf9a51e51923dfe78ec"
+    },
+    {
+      "name": "FourMomentOptionPricing.svMeasure_moments",
+      "statement": "∀ {v η : ℝ}, 0 ≤ v → -1 ≤ η → η ≤ 1 → FourMomentOptionPricing.logMean (FourMomentOptionPricing.svMeasure v η) = -v / 2 ∧ FourMomentOptionPricing.logVar (FourMomentOptionPricing.svMeasure v η) = v + (v * η) ^ 2 / 4 ∧ FourMomentOptionPricing.logM3 (FourMomentOptionPricing.svMeasure v η) = -(3 / 2) * (v * η) ^ 2 ∧ FourMomentOptionPricing.logM4 (FourMomentOptionPricing.svMeasure v η) = 3 * (v + (v * η) ^ 2 / 4) ^ 2 + 3 * (v * η) ^ 2 - (v * η) ^ 4 / 8",
+      "statement_sha256": "fd6013bed73987873e8bb11831eedc73c19d563607a6c70585a4077e1061a95d"
+    },
+    {
+      "name": "FourMomentOptionPricing.volatilityParams_identified",
+      "statement": "∀ {a b : FourMomentOptionPricing.VolatilityParams}, FourMomentOptionPricing.signature a.law = FourMomentOptionPricing.signature b.law → a.law = b.law",
+      "statement_sha256": "bc20dcac1307e142d8e315529659a26056a29baad7acb57256a47a176a900677"
+    },
+    {
+      "name": "FourMomentOptionPricing.volatility_jump_disjoint",
+      "statement": "∀ (a : FourMomentOptionPricing.VolatilityParams) (b : FourMomentOptionPricing.JumpParams), FourMomentOptionPricing.signature a.law ≠ FourMomentOptionPricing.signature b.law",
+      "statement_sha256": "f75490627f638ad85f4ae10ac4d138f884fd1a4f066ff8763bdcf3d42fbefd09"
+    }
+  ]
+}

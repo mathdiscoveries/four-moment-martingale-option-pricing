@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "980ac8ca8c2370c517e77bdf310012ad96b050bb4974541d918678a119ee399a",
+      "source_lines": 10,
+      "reader_sha256": "a2d23ef8944bed1ae6d19588cff48ee3944ce08623d34d10017dedfd59b292be",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "FourMomentOptionPricing/fidelity.json",
+      "source_sha256": "09e3b36700575579d8dc74ad4f4035a658ea47b5ef3381b4222dbbc1d4a7239a",
+      "source_lines": 1057,
+      "reader_sha256": "0ce6ba222ceb218aedf46f2e2e6b753505a560ed1c5c35a5a781a92d2dd90e6e",
+      "reader_lines": 979,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "FourMomentOptionPricing/receipt.json",
+      "source_sha256": "9c08acf870b1f32164e959503cb76984b5926f172b140487e3e5d3c05dced05c",
+      "source_lines": 11808,
+      "reader_sha256": "33460fe648b3161e588c46c5968f44815b8b8a7f71ce1dc1ed198ab6062cb82e",
+      "reader_lines": 11788,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "2f829f7076134bae5b22dbb544ddf9e7b93ed45f90b2e3d3f570fe17f860e86b",
+      "source_lines": 82,
+      "reader_sha256": "f192881cb08a7a17285dc8f1f8dfed8cc1b3884ddcf299deb09cf543a8e3906d",
+      "reader_lines": 125,
+      "summary": "standalone reader metadata export; reader checksum note added"
+    }
+  ]
+}

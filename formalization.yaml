@@ -1,0 +1,649 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures"
+  description: "This Lean 4 + Mathlib formalization establishes two complementary pure-kernel results in four-moment option pricing beyond Black-Scholes (51 Lean-verified declarations: 11 main theorems and 40 supporting lemmas, propositions, and corollaries across 353 Lean files; zero sorry in proofs, zero native_decide, standard axioms only). First, across three non-Gaussian martingale families over closed boxes (stochastic volatility, Bernoulli jump, and three-component multi-scale laws), it proves martingale laws, central moments, identifiability, SV-jump disjointness, arbitrage-free lower-envelope calculus, and pure-kernel cross-family certificates (36 SV-MS and 8,189 Jump-MS accept leaves), establishing existence of a globally arbitrage-free operator matching Black-Scholes on Gaussians with at most 3/4 worst-case error uniformly across InMarketClass via a noncomputable envelope witness. Second, it constructs 2-Gaussian martingale mixtures (M2GM-Jump, M2GM-SVShift, and coupled-cubic M2GM-Reg; Cardano radicals verified on discriminant >= 0) matching the three central moments (v, m_3, m_4) with E[e^X] = 1 and zero static arbitrage across 100% of the Hamburger cone, proving SV/Jump zero-error recovery, M2GM-Reg tail-shift bounds, and strict-interior positive component variances, plus an arbitrage-free convex blend M2GM-Blend. Archive: https://mathdiscoveries.org/results/four-moment-martingale-option-pricing"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["q-fin.PR", "math.PR"]
+  msc2020: ["91G20", "60E05", "60G42", "65G40"]
+
+sources:
+  - title: "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/four-moment-martingale-option-pricing"
+    type: paper
+    location: "https://mathdiscoveries.org/results/four-moment-martingale-option-pricing"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "III. Contributions to the Mathematical Theory of Evolution"
+    authors:
+      - "Karl Pearson"
+    id: "doi:10.1098/rsta.1894.0003"
+    type: paper
+    location: "Philosophical Transactions of the Royal Society of London A 185 (1894), 71-110"
+    relationship: background
+    author_endorsement: n/a
+    note: "Classical five-moment two-normal mixture inversion via a ninth-degree polynomial; compared in Section 1 against Cohen's equal-variance four-moment cubic and our exact-moment coupled-cubic M2GM-Reg construction (not formalized in Lean)."
+  - title: "The Conditions Under Which Gram-Charlier and Edgeworth Curves Are Positive Definite and Unimodal"
+    authors:
+      - "D. E. Barton"
+      - "K. E. Dennis"
+    id: "doi:10.1093/biomet/39.3-4.425"
+    type: paper
+    location: "Biometrika 39 (1952), no. 3-4, 425-427"
+    relationship: background
+    author_endorsement: n/a
+    note: "Non-Lean comparison antecedent characterizing the bounded quartic Gram-Charlier density positivity region (and distinct higher-order Edgeworth domains) compared against the full Hamburger cone in the companion paper's Section 1 and Figure 1 (not formalized in Lean)."
+  - title: "Extension of Uniformly Continuous Transformations and Hyperconvex Metric Spaces"
+    authors:
+      - "N. Aronszajn"
+      - "P. Panitchpakdi"
+    id: "doi:10.2140/pjm.1956.6.405"
+    type: paper
+    location: "Pacific Journal of Mathematics 6 (1956), no. 3, 405-439"
+    relationship: background
+    author_endorsement: n/a
+    note: "Classical hyperconvex metric-space ball-intersection criterion; MomentBands.common_surface_iff (C14) specializes this criterion to the static-arbitrage-free call-price cone (preserving monotonicity, convexity, positive homogeneity, and payoff bounds via the anchored lower envelope MomentBands.surface), while the cross-family overlap estimates earning the uniform 3/4 factor (C19-C21) are separate original contributions."
+  - title: "The Pricing of Options and Corporate Liabilities"
+    authors:
+      - "Fischer Black"
+      - "Myron Scholes"
+    id: "doi:10.1086/260062"
+    type: paper
+    location: "Journal of Political Economy 81 (1973), no. 3, 637-654"
+    relationship: background
+    author_endorsement: n/a
+    note: "Defines the classical Gaussian Black-Scholes call pricing baseline against which the four-moment martingale operators and dominance bounds are measured."
+  - title: "Estimation in Mixtures of Two Normal Distributions"
+    authors:
+      - "A. Clifford Cohen"
+    id: "doi:10.1080/00401706.1967.10490438"
+    type: paper
+    location: "Technometrics 9 (1967), no. 1, 15-28"
+    relationship: background
+    author_endorsement: n/a
+    note: "Classical equal-variance two-normal moment-matching depressed cubic 2 u^3 + k_4 u = m_3^2; M2GMCore and M2GMTheorem generalize this to coupled-cubic unequal-variance martingale mixtures (m2gmRegMeasure) with proved negative-skew exponent and positive-skew linear-shift bounds."
+  - title: "Approximate Option Valuation for Arbitrary Stochastic Processes"
+    authors:
+      - "Robert Jarrow"
+      - "Andrew Rudd"
+    id: "doi:10.1016/0304-405X(82)90007-1"
+    type: paper
+    location: "Journal of Financial Economics 10 (1982), no. 3, 347-369"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent: Edgeworth-series approximate option valuation, cited in Section 1 for higher-order Edgeworth truncations whose positivity domains differ from the quartic Gram-Charlier domain (not formalized in Lean)."
+  - title: "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix"
+    authors:
+      - "Whitney K. Newey"
+      - "Kenneth D. West"
+    id: "doi:10.2307/1913610"
+    type: paper
+    location: "Econometrica 55 (1987), no. 3, 703-708"
+    relationship: background
+    author_endorsement: n/a
+    note: "Non-Lean empirical inference method supplying the Bartlett lag-5 HAC long-run variance estimator used in the Protocol 1 Diebold-Mariano test across 127 trading days in outside-Lean Proposition 52 (not formalized in Lean)."
+  - title: "Sharp Inequalities Between Skewness and Kurtosis"
+    authors:
+      - "Vijay K. Rohatgi"
+      - "Gabor J. Szekely"
+    id: "doi:10.1016/0167-7152(89)90035-7"
+    type: paper
+    location: "Statistics & Probability Letters 8 (1989), no. 4, 297-299"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sharp Hamburger moment-cone realizability inequality m_4 >= m_3^2 / v + v^2 defining the universal domain of M2GM-Jump, M2GM-SVShift, and M2GM-Reg."
+  - title: "Call Option Valuation for Discrete Normal Mixtures"
+    authors:
+      - "Robert J. Ritchey"
+    id: "doi:10.1111/j.1475-6803.1990.tb00633.x"
+    type: paper
+    location: "Journal of Financial Research 13 (1990), no. 4, 285-296"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces finite Gaussian-mixture European call pricing; mix2Martingale_isMartingaleLaw and callPrice_arbitrageFree prove exact risk-neutral normalization and global static no-arbitrage for two-component mixtures."
+  - title: "Comparing Predictive Accuracy"
+    authors:
+      - "Francis X. Diebold"
+      - "Roberto S. Mariano"
+    id: "doi:10.1080/07350015.1995.10524599"
+    type: paper
+    location: "Journal of Business & Economic Statistics 13 (1995), no. 3, 253-263"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean empirical inference method supplying the predictive-accuracy test on daily pooled-RMSE loss differentials across 127 trading days (t = 31.31 for M2GM-Reg vs BS-ATM) in outside-Lean Proposition 52 (not formalized in Lean)."
+  - title: "Skewness and Kurtosis in S&P 500 Index Returns Implied by Option Prices"
+    authors:
+      - "Charles J. Corrado"
+      - "Tie Su"
+    id: "doi:10.1111/j.1475-6803.1996.tb00592.x"
+    type: paper
+    location: "Journal of Financial Research 19 (1996), no. 2, 175-192"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Gram-Charlier four-moment option pricing expansion, which can violate static no-arbitrage in tail regimes; M2GM operators guarantee global static no-arbitrage over 100% of the Hamburger cone."
+  - title: "Implied Risk-Neutral Probability Density Functions from Option Prices: Theory and Application"
+    authors:
+      - "Bhupinder Bahra"
+    id: "doi:10.2139/ssrn.77429"
+    type: paper
+    location: "Bank of England Working Paper No. 66 (1997); SSRN record"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent: implied risk-neutral densities from lognormal mixtures, cited in Section 1 among mixture models that guarantee static no-arbitrage but normally rely on iterative calibration to option quotes (not formalized in Lean)."
+  - title: "Optimal Positioning in Derivative Securities"
+    authors:
+      - "Peter Carr"
+      - "Dilip B. Madan"
+    id: "doi:10.1080/713665549"
+    type: paper
+    location: "Quantitative Finance 1 (2001), no. 1, 19-37"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Static second-derivative option replication formula used in DomWork/BumpWitness.lean and DomWork/lemmas_06.lean to construct pure-kernel smooth log-Gaussian lower-bound witnesses for Black-Scholes pricing error."
+  - title: "Gram-Charlier Densities"
+    authors:
+      - "Eric Jondeau"
+      - "Michael Rockinger"
+    id: "doi:10.1016/S0165-1889(99)00082-2"
+    type: paper
+    location: "Journal of Economic Dynamics and Control 25 (2001), no. 10, 1457-1483"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Characterizes the exact Gram-Charlier positivity envelope plotted against the Hamburger cone and empirical chains in the companion paper's page-1 cone figure."
+  - title: "On the Relation Between Option and Stock Prices: A Convex Optimization Approach"
+    authors:
+      - "Dimitris Bertsimas"
+      - "Ioana Popescu"
+    id: "doi:10.1287/opre.50.2.358.424"
+    type: paper
+    location: "Operations Research 50 (2002), no. 2, 358-374"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent deriving convex-optimization option-price bounds over all distributions matching asset-price moments; contrasted in Section 1 against Theorem 21 (better_than_black_scholes_first_principles), which selects an arbitrage-free surface with uniform <= 3/4 relative error guarantees on fibers of log-return moments in InMarketClass."
+  - title: "Lognormal-Mixture Dynamics and Calibration to Market Volatility Smiles"
+    authors:
+      - "Damiano Brigo"
+      - "Fabio Mercurio"
+    id: "doi:10.1142/S0219024902001511"
+    type: paper
+    location: "International Journal of Theoretical and Applied Finance 5 (2002), no. 4, 427-446"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Develops arbitrage-free lognormal-mixture smile models; M2GM-Reg, M2GM-SVShift, and M2GM-Jump match the three central moments (v, m_3, m_4) alongside E[e^X] = 1 in closed form (no market-quote optimization; Python applies floating-point Newton root polish to the cubic root) across the full Hamburger cone."
+  - title: "Skewness and Kurtosis Implied by Option Prices: A Correction"
+    authors:
+      - "Christine A. Brown"
+      - "David M. Robinson"
+    id: "doi:10.1111/1475-6803.t01-1-00008"
+    type: paper
+    location: "Journal of Financial Research 25 (2002), no. 2, 279-282"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent providing the Gram-Charlier skewness-correction comparator whose arbitrage violations are counted against M2GM-Reg in outside-Lean Proposition 52 (not formalized in Lean)."
+  - title: "Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options"
+    authors:
+      - "Gurdip Bakshi"
+      - "Nikhil Kapadia"
+      - "Dilip B. Madan"
+    id: "doi:10.1093/rfs/16.1.0101"
+    type: paper
+    location: "Review of Financial Studies 16 (2003), no. 1, 101-143"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Strike-quadrature risk-neutral moment extraction feeding the outside-Lean empirical benchmark E1 (model-free on European index chains SPX/SPXW; European-formula moment proxies without de-Americanization on American equity/ETF chains SPY/TSLA/KO)."
+  - title: "Normal Mixture Diffusion with Uncertain Volatility: Modelling Short- and Long-Term Smile Effects"
+    authors:
+      - "Carol Alexander"
+    id: "doi:10.1016/j.jbankfin.2003.10.017"
+    type: paper
+    location: "Journal of Banking & Finance 28 (2004), no. 12, 2957-2980"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent: normal mixture diffusion with uncertain volatility, cited in Section 1 among mixture models that guarantee static no-arbitrage but normally rely on iterative calibration to option quotes (not formalized in Lean)."
+  - title: "A Note on Skewness and Kurtosis Adjusted Option Pricing Models Under the Martingale Restriction"
+    authors:
+      - "Emmanuel Jurczenko"
+      - "Bertrand Maillet"
+      - "Bogdan Negrea"
+    id: "doi:10.1080/14697680400000032"
+    type: paper
+    location: "Quantitative Finance 4 (2004), no. 5, 479-488"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Martingale-restricted Gram-Charlier option pricing comparator (raw JMN and arbitrage-repaired JMN-Rep) evaluated against M2GM-Reg in outside-Lean benchmarks E1 and E2."
+  - title: "Model-Free Hedge Ratios and Scale-Invariant Models"
+    authors:
+      - "Carol Alexander"
+      - "Leonardo M. Nogueira"
+    id: "doi:10.1016/j.jbankfin.2006.11.011"
+    type: paper
+    location: "Journal of Banking & Finance 31 (2007), no. 6, 1839-1861"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean empirical hedging antecedent analyzing scale-invariant option hedge ratios; credited in outside-Lean Proposition 52 (Protocol 4) alongside our 2022 H2 sample comparison of sticky-strike vs scale-invariant M2GM-Reg delta hedging (not formalized in Lean)."
+  - title: "Parametric Properties of Semi-Nonparametric Distributions, with Applications to Option Valuation"
+    authors:
+      - "Ángel León"
+      - "Javier Mencía"
+      - "Enrique Sentana"
+    id: "doi:10.1198/jbes.2009.0013"
+    type: paper
+    location: "Journal of Business & Economic Statistics 27 (2009), no. 2, 176-192"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent: squared-Hermite semi-nonparametric densities, positive by construction, applied to option valuation; cited in Section 1 among mixture models that guarantee static no-arbitrage but normally rely on iterative calibration to option quotes (not formalized in Lean)."
+  - title: "An Extended Quadrature Method of Moments for Population Balance Equations"
+    authors:
+      - "C. Yuan"
+      - "F. Laurent"
+      - "R. O. Fox"
+    id: "doi:10.1016/j.jaerosci.2012.04.003"
+    type: paper
+    location: "Journal of Aerosol Science 51 (2012), 1-23"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical two-node equal-variance Gaussian EQMOM four-moment realizability framework (related to equal-variance m2gmJumpMeasure); distinct from our coupled-cubic unequal-variance regularization m2gmRegMeasure, which preserves strictly positive component variances across the strict interior of the Hamburger cone (proved in Lean as supporting regularity theorem m2gmRegMeasure_strictInterior_pos, C51; unequal on leptokurtic and skewed branches with lambda < 1) and proves the negative-skew exponent and positive-skew linear-shift bounds."
+  - title: "A Mixture of Gaussians Approach to Mathematical Portfolio Oversight: The EF3M Algorithm"
+    authors:
+      - "Marcos López de Prado"
+      - "Matthew D. Foreman"
+    id: "doi:10.1080/14697688.2013.861075"
+    type: paper
+    location: "Quantitative Finance 14 (2014), no. 5, 913-930"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean comparison antecedent for choosing two-component Gaussian-mixture parameters from moments: the EF3M algorithm (Exact Fit of the first 3 Moments) matches the first three moments and iterates numerically over the mixing weight guided by higher moments; cited in Section 1 for iterative three-moment mixture fitting. It supplies neither the coupled-cubic four-moment selector of m2gmRegMeasure nor the uniform 3/4 dominance result (not formalized in Lean)."
+  - title: "Multivariate Gaussian Extended Quadrature Method of Moments for Turbulent Disperse Multiphase Flow"
+    authors:
+      - "C. Chalons"
+      - "R. O. Fox"
+      - "F. Laurent"
+      - "M. Massot"
+      - "A. Vie"
+    id: "doi:10.1137/16M109209X"
+    type: paper
+    location: "Multiscale Modeling & Simulation 15 (2017), no. 4, 1553-1583 (arXiv:1609.00139)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proposition 3.1 derives the identical equal-variance depressed cubic 2 u^3 + k_4 u = m_3^2 (e = v, q = m_3, eta = m_4, sigma_0 = -u), and Section 3.3 notes high-velocity negligible-weight nodes near coincident velocity abscissas (singular denominator e - sigma^2 in the velocity difference; both Gaussian components share one common variance sigma^2 throughout) and introduces a sigma^2 limiter that sacrifices exact fourth-moment matching, contrasting directly with exact-moment coupled-cubic m2gmRegMeasure."
+  - title: "Efficient and Accurate Simulation of the Stochastic-Alpha-Beta-Rho Model"
+    authors:
+      - "Jaehyuk Choi"
+      - "Lilian Hu"
+      - "Yue Kuen Kwok"
+    id: "doi:10.1016/j.ejor.2025.09.027"
+    type: paper
+    location: "European Journal of Operational Research (2025), arXiv:2408.01898"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Non-Lean simulation reference providing absorbing-zero-boundary context for SABR beta = 0.5 in outside-Lean Proposition 53 (contrasting exact absorbed-model sampling against this paper's own finite-sample floored-forward Milstein benchmark rule, whose 105-attempt boundary counts are deposited in the checksummed SABR diagnostics sidecar of the companion verification archive; not formalized in Lean)."
+  - title: "Option-Pricing Formulas with Skewness and Kurtosis"
+    authors:
+      - "Pakorn Aschakulporn"
+      - "Jin E. Zhang"
+    id: "doi:10.1007/s11147-025-09224-5"
+    type: paper
+    location: "Review of Derivatives Research 29 (2026), no. 1, article 2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for saddlepoint and cumulant option-pricing formulas with skewness and kurtosis (not formalized in Lean)."
+  - title: "SANOS Smooth strictly Arbitrage-free Non-parametric Option Surfaces"
+    authors:
+      - "Hans Buehler"
+      - "Blanka Horvath"
+      - "Anastasis Kratsios"
+      - "Yannick Limmer"
+      - "Raeid Saqur"
+    id: "doi:10.48550/arXiv.2601.11209"
+    type: paper
+    location: "arXiv:2601.11209 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for nonparametric arbitrage-free option surfaces (not formalized in Lean)."
+  - title: "A Formally Verified Library of Mathematical Finance in Lean 4"
+    authors:
+      - "Raphael Coelho"
+    id: "doi:10.5281/zenodo.24639235"
+    type: paper
+    location: "arXiv:2606.01356 (2026); Zenodo software record"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for Lean 4 finance libraries formalizing classical Black-Scholes; no declaration from it is imported by this package."
+  - title: "Formal Verification and Counterexamples for Signature Volatility Models in Lean 4"
+    authors:
+      - "Lars Ericson"
+    id: "doi:10.5281/zenodo.24615960"
+    type: paper
+    location: "Zenodo (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for Lean 4 formalization of signature volatility models; no declaration from it is imported by this package."
+  - title: "A Saddlepoint-Corrected Corrado-Su Model for European Option Pricing with Skewness and Kurtosis"
+    authors:
+      - "Espen Gaarder Haug"
+    id: "doi:10.2139/ssrn.6677278"
+    type: paper
+    location: "SSRN Working Paper No. 6677278 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for saddlepoint and cumulant option-pricing formulas (not formalized in Lean)."
+  - title: "Beyond Lognormal Sums: A Four-Moment Probability Framework for Basket and Spread Option Pricing"
+    authors:
+      - "Dongdong Hu"
+      - "Hasanjan Sayit"
+      - "Steve Tchoneteck"
+      - "Frederi Viens"
+    id: "arXiv:2608.21498"
+    type: paper
+    location: "arXiv:2608.21498 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for shifted-lognormal basket and spread moment matching (not formalized in Lean)."
+  - title: "Some New Applications of Gaussian Mixture Models for Applications in Quantitative Finance"
+    authors:
+      - "Jörg Kienitz"
+    id: "doi:10.1007/s00591-026-00417-z"
+    type: paper
+    location: "Mathematische Semesterberichte 73 (2026), no. 2, 125-147"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for Gaussian-mixture and arbitrage-free surface applications in quantitative finance (not formalized in Lean)."
+  - title: "From Itô to Black-Scholes: A Machine-Verified Derivation in Lean 4"
+    authors:
+      - "Tamás Nagy"
+    id: "doi:10.5281/zenodo.18910551"
+    type: paper
+    location: "Zenodo (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for Lean 4 formalization of Itô calculus and Black-Scholes; no declaration from it is imported by this package."
+  - title: "Inverse Learning of Latent Risk-Neutral Densities from Irregular Option Quotes"
+    authors:
+      - "Lennon J. Shikhman"
+      - "Michael Galarnyk"
+      - "Aadi Dash"
+      - "Nicholas A. Welsh"
+    id: "arXiv:2607.27188"
+    type: paper
+    location: "arXiv:2607.27188 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for neural and inverse learning of arbitrage-free risk-neutral densities (not formalized in Lean)."
+  - title: "Pricing and Hedging Options with Higher Moments"
+    authors:
+      - "Karamfil Todorov"
+      - "Steven L. Heston"
+    id: "doi:10.2139/ssrn.7028238"
+    type: paper
+    location: "SSRN Working Paper No. 7028238 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for higher-moment option pricing and hedging formulas (not formalized in Lean)."
+  - title: "Henstock-Kurzweil Path Integral in Financial Mathematics: A Machine-Verified Pricing of European and Barrier Options"
+    authors:
+      - "Alexander S. Ushakov"
+      - "Yuri N. Berdinsky"
+    id: "doi:10.5281/zenodo.21600941"
+    type: paper
+    location: "Zenodo (2026); arXiv:2608.19223"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for machine-verified pricing of European and barrier options; no declaration from it is imported by this package."
+  - title: "Mixture-Preserving, Arbitrage-Free Interpolation for Volatility-Surface Models"
+    authors:
+      - "Thijs van den Berg"
+    id: "doi:10.48550/arXiv.2606.12717"
+    type: paper
+    location: "arXiv:2606.12717 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contemporary context cited in Section 1 for mixture-preserving arbitrage-free volatility-surface interpolation (not formalized in Lean)."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (899 declarations in FourMomentOptionPricing/Verify.lean across 353 .lean files — 351 receipt-tracked library sources plus Challenge.lean and Solution.lean — 51 Lean-verified declarations: 11 main theorems and 40 supporting lemmas, propositions, and corollaries; 11 of 13 main results and 51/53 = 96.2% total claims exact in Lean, zero sorry outside Challenge.lean, zero native_decide, standard axioms only). Proves 100% of both theoretical pillars: (1) Pillar 1 first-principles uniform <= 3/4 dominance across svMeasure, jumpMeasure, and multiScaleMeasure on their closed parameter boxes (InMarketClass) via a noncomputable MomentBands.surface envelope witness (falling back to bsCall when m_3 = 0 or when the InMarketClass moment fiber is empty) backed by 345 transitive pure-kernel modules (36 SV-MS and 8,189 Jump-MS decide +kernel accept leaves); and (2) Pillar 2 depressed-cubic positive-root existence (Classical.choose across the cone; Cardano radicals formally identified where discriminant >= 0, while on discriminant < 0 the companion Python implementation evaluates the classical Cardano-Viete cosine/arccosine formula with floating-point Newton root polish) and 2-component martingale Gaussian-mixture operators (M2GM-Jump, M2GM-SVShift, and coupled-cubic M2GM-Reg matching the three central moments (v, m_3, m_4) alongside the martingale constraint E[e^X] = 1 with global static no-arbitrage across 100% of the Hamburger cone, exact SV/Jump zero-error recovery, strict-interior positive component variances m2gmRegMeasure_strictInterior_pos, and for M2GM-Reg negative-skew component-2 exponent bound and positive-skew linear-shift bound; plus the convex blend M2GM-Blend of M2GM-SVShift and M2GM-Jump as an exact martingale law with global static no-arbitrage and Gaussian reduction). Two empirical/numerical benchmark items (127-day real options evaluation E1 and 10-group 61-strike synthetic benchmark E2) lie outside the Lean kernel and are documented in FourMomentOptionPricing/BARRIERS.md."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+  spend_usd: "not tracked"
+  notes: "Human author (Tyler B. Hughes) handled problem selection, workflow operation, and release curation; AI systems assisted mathematical discovery, Lean 4 formalization, and drafting (specific AI model identities and versions are unrecorded in this metadata file). Mechanical proof and axiom checking was performed by the Lean 4 kernel (`lake build`, `FourMomentOptionPricing/Verify.lean`, and Palomar Comparator). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "All 51 Lean-verified declarations (11 main theorems and 40 supporting lemmas, propositions, and corollaries) match their formal statements in Challenge.lean and the companion claim ledger at https://mathdiscoveries.org/results/four-moment-martingale-option-pricing. Strict Pillar 1 vs. Pillar 2 separation is maintained: better_than_black_scholes_first_principles uses a noncomputable MomentBands.surface envelope witness on InMarketClass (falling back to bsCall when m_3 = 0 or when the InMarketClass moment fiber is empty), whereas M2GM-Reg, M2GM-SVShift, and M2GM-Jump are 2-Gaussian mixtures matching the three central moments (v, m_3, m_4) alongside the martingale constraint E[e^X] = 1 across the Hamburger cone (Lean proves positive-root existence across the cone via Classical.choose, identifies the root with real Cardano radicals on discriminant >= 0, and proves strict-interior positive component variances m2gmRegMeasure_strictInterior_pos while exact boundary collapse yields zero variances; on the three-real-root region discriminant < 0, the companion Python code evaluates the classical Cardano-Viete cosine/arccosine formula with floating-point Newton root polish rather than a separate Lean identity), and M2GM-Blend is the martingale arbitrage-free convex blend of M2GM-SVShift and M2GM-Jump (mixture of up to four Gaussians; exact matching of (v, m_3, m_4) is neither proved nor claimed for M2GM-Blend). Weak-law, call-price, and small-m_3 asymptotic limit theorems as m_3 -> 0+- lie outside the formal theorem inventory (which proves the one-sided parameter bounds C49 and C50). Only the two empirical/numerical evaluation suites (E1 127-day real equity/index options benchmark using finite-strike BKM estimates on European index chains and European-formula moment proxies without de-Americanization on American equity/ETF chains; E2 10-group 61-strike synthetic benchmark and live 68-case exact-binary64-lift 60-digit mpmath high-precision parity audit (46 float64 component constructions, 13 internal mpmath dispatches, and 9 two-atom boundary dispatches; separating 6 exact binary64 boundary triples from 6 near-boundary/projection triples)) lie outside the Lean kernel (documented in FourMomentOptionPricing/BARRIERS.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Beyond mechanical Lean and axiom checking (FourMomentOptionPricing/Verify.lean: 899 declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), an automated statement-fidelity review examined all 51 theorem statements in Challenge.lean, all shared definitions in Defs.lean, all 163 Sanity.lean non-vacuity/behavioral witnesses, and all division/sqrt/log domain guards via comparison against the informal mathematical statements and blind back-translation (recorded in FourMomentOptionPricing/fidelity.json). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "FourMomentOptionPricing"
+  statements:
+    - source: "C01: Unit moment-generating function mgf id (bsMeasure v) 1 = 1 for all v : NNReal."
+      lean: "FourMomentOptionPricing.bsMeasure_mgf_one"
+      module: "Challenge"
+      status: proved
+    - source: "C02: Positive homogeneity callPrice mu (lam * S) (lam * K) = lam * callPrice mu S K for all lam > 0."
+      lean: "FourMomentOptionPricing.callPrice_homog"
+      module: "Challenge"
+      status: proved
+    - source: "C03: Positive homogeneity bsCall (lam * S) (lam * K) v = lam * bsCall S K v for all v : NNReal and lam > 0."
+      lean: "FourMomentOptionPricing.bsCall_homog"
+      module: "Challenge"
+      status: proved
+    - source: "C04: Every risk-neutral martingale log-return law induces a globally static-arbitrage-free European call surface."
+      lean: "FourMomentOptionPricing.callPrice_arbitrageFree"
+      module: "Challenge"
+      status: proved
+    - source: "C05: Black-Scholes law bsMeasure v satisfies IsMartingaleLaw for all v : NNReal."
+      lean: "FourMomentOptionPricing.bsMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C06: Two-state stochastic-volatility law svMeasure v eta satisfies IsMartingaleLaw for all real v, eta."
+      lean: "FourMomentOptionPricing.svMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C07: Bernoulli-jump law jumpMeasure v0 p J satisfies IsMartingaleLaw for v0 >= 0, 0 <= p < 1."
+      lean: "FourMomentOptionPricing.jumpMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C08: Three-component multi-scale law multiScaleMeasure v eta J satisfies IsMartingaleLaw for v >= 0, 0 <= eta <= 1."
+      lean: "FourMomentOptionPricing.multiScaleMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C09: Exact mean, variance, third central moment, and fourth central moment of svMeasure v eta (v >= 0, -1 <= eta <= 1)."
+      lean: "FourMomentOptionPricing.svMeasure_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C10: Exact mean, variance, third central moment, and fourth central moment of jumpMeasure v0 p J (v0 >= 0, 0 <= p <= 1)."
+      lean: "FourMomentOptionPricing.jumpMeasure_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C11: Exact mean, variance, third central moment, and fourth central moment of multiScaleMeasure v eta J (v >= 0, -1 <= eta <= 2)."
+      lean: "FourMomentOptionPricing.multiScaleMeasure_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C12: MomentBands.surface C r satisfies IsArbitrageFreeCall whenever each C i is arbitrage-free and r i >= 0."
+      lean: "FourMomentOptionPricing.MomentBands.surface_free"
+      module: "Challenge"
+      status: proved
+    - source: "C13: For arbitrage-free call surfaces C i and r i >= 0, pairwise band compatibility C i 1 k - C j 1 k <= r i + r j (for all k > 0) implies |MomentBands.surface C r 1 k - C i 1 k| <= r i for all k > 0."
+      lean: "FourMomentOptionPricing.MomentBands.surface_fits"
+      module: "Challenge"
+      status: proved
+    - source: "C14: For arbitrage-free call surfaces C i and r i >= 0, pairwise band compatibility (for all k > 0) is necessary and sufficient for a common arbitrage-free call surface within radii r i for all k > 0."
+      lean: "FourMomentOptionPricing.MomentBands.common_surface_iff"
+      module: "Challenge"
+      status: proved
+    - source: "C15: Four-moment signature uniquely identifies VolatilityParams.law on [1/25, 1] x [1/5, 4/5]."
+      lean: "FourMomentOptionPricing.volatilityParams_identified"
+      module: "Challenge"
+      status: proved
+    - source: "C16: Four-moment signature uniquely identifies JumpParams.law on [1/25, 1] x [1/20, 1/5] x [-1/2, -1/10]."
+      lean: "FourMomentOptionPricing.jumpParams_identified"
+      module: "Challenge"
+      status: proved
+    - source: "C17: Four-moment signature uniquely identifies MultiParams.law on [1/25, 1] x [1/5, 4/5] x [-1/2, -1/10]."
+      lean: "FourMomentOptionPricing.multiParams_identified"
+      module: "Challenge"
+      status: proved
+    - source: "C18: Stochastic-volatility and Bernoulli-jump parameter boxes have strictly disjoint four-moment signatures."
+      lean: "FourMomentOptionPricing.volatility_jump_disjoint"
+      module: "Challenge"
+      status: proved
+    - source: "C19: Pure-kernel certified compatibility (36 accept / 60 exclude leaves) on all SV-MultiScale moment overlaps."
+      lean: "FourMomentOptionPricing.CertSV.sv_ms_compatible"
+      module: "Challenge"
+      status: proved
+    - source: "C20: Pure-kernel certified compatibility (32 shards, 8,189 accept / 4,444 exclude leaves) on all Jump-MultiScale moment overlaps."
+      lean: "FourMomentOptionPricing.CertJump.jump_ms_compatible"
+      module: "Challenge"
+      status: proved
+    - source: "C21: Existence of a 4-moment operator matching Black-Scholes on Gaussians (S > 0, K > 0, v > 0), globally arbitrage-free on the Hamburger cone (v > 0, m3^2/v + v^2 <= m4), and achieving <= 3/4 worst-case error uniformly across InMarketClass (via noncomputable envelope witness)."
+      lean: "FourMomentOptionPricing.better_than_black_scholes_first_principles"
+      module: "Challenge"
+      status: proved
+    - source: "C22: Existence of a positive real root u > 0 solving depressedCubic a b c u = 0 for every a > 0, c > 0."
+      lean: "FourMomentOptionPricing.depressedCubic_exists_pos"
+      module: "Challenge"
+      status: proved
+    - source: "C23: Explicit Cardano radical formula for depressedCubicRoot a b c for all a > 0, c > 0 with discriminant (c/(2a))^2 + (b/(3a))^3 >= 0."
+      lean: "FourMomentOptionPricing.depressedCubicRoot_eq_cardano"
+      module: "Challenge"
+      status: proved
+    - source: "C24: General 2-component martingale Gaussian mixture mix2Martingale p mu1 mu2 v1 v2 satisfies IsMartingaleLaw for all 0 <= p <= 1 and real mu1, mu2, v1, v2."
+      lean: "FourMomentOptionPricing.mix2Martingale_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C25: Exact closed-form log-mean and second through fourth central moments of mix2Martingale p mu1 mu2 v1 v2 for all 0 <= p <= 1, v1 >= 0, v2 >= 0, and (1 - p) * mu1 + p * mu2 = 0."
+      lean: "FourMomentOptionPricing.mix2Martingale_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C26: Universal Jump-Skew M2GM law m2gmJumpMeasure v m3 m4 satisfies IsMartingaleLaw for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C27: Universal Jump-Skew M2GM law m2gmJumpMeasure v m3 m4 matches (v, m3, m4) identically for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmJumpMeasure_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C28: Unified SV+Shift M2GM law m2gmMeasure v m3 m4 satisfies IsMartingaleLaw for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C29: Unified SV+Shift M2GM law m2gmMeasure v m3 m4 matches (v, m3, m4) identically for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmMeasure_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C30: m2gmJumpCall S K v 0 (3*v^2) reduces identically to bsCall S K v for all v > 0."
+      lean: "FourMomentOptionPricing.m2gmJumpCall_gaussian"
+      module: "Challenge"
+      status: proved
+    - source: "C31: m2gmCall S K v 0 (3*v^2) reduces identically to bsCall S K v for all v > 0."
+      lean: "FourMomentOptionPricing.m2gmCall_gaussian"
+      module: "Challenge"
+      status: proved
+    - source: "C32: On symmetric leptokurtic states 0 < k4 <= 3*v^2, m2gmMeasure v 0 (3*v^2 + k4) equals the equal-weight variance mixture mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3))."
+      lean: "FourMomentOptionPricing.m2gmMeasure_symSV"
+      module: "Challenge"
+      status: proved
+    - source: "C33: m2gmJumpCall satisfies global static no-arbitrage for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree"
+      module: "Challenge"
+      status: proved
+    - source: "C34: m2gmCall satisfies global static no-arbitrage for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmCall_arbitrageFree"
+      module: "Challenge"
+      status: proved
+    - source: "C35: m2gmMeasure recovers svMeasure v eta identically from its moments for all v > 0, 0 < eta < 1."
+      lean: "FourMomentOptionPricing.m2gmMeasure_exact_svMeasure"
+      module: "Challenge"
+      status: proved
+    - source: "C36: m2gmCall recovers callPrice (svMeasure v eta) identically for all v > 0, 0 < eta < 1."
+      lean: "FourMomentOptionPricing.m2gmCall_exact_svMeasure"
+      module: "Challenge"
+      status: proved
+    - source: "C37: m2gmCall achieves exact zero sup-norm pricing error on svMeasure v eta for all v > 0, 0 < eta < 1."
+      lean: "FourMomentOptionPricing.m2gmCall_supPricingError_svMeasure"
+      module: "Challenge"
+      status: proved
+    - source: "C38: m2gmJumpMeasure recovers jumpMeasure v0 p J identically for all v0 > 0, 0 < p < 1/2, J < 0."
+      lean: "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure"
+      module: "Challenge"
+      status: proved
+    - source: "C39: m2gmJumpCall recovers callPrice (jumpMeasure v0 p J) identically for all v0 > 0, 0 < p < 1/2, J < 0."
+      lean: "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure"
+      module: "Challenge"
+      status: proved
+    - source: "C40: m2gmJumpCall achieves exact zero sup-norm pricing error on jumpMeasure v0 p J for all v0 > 0, 0 < p < 1/2, J < 0."
+      lean: "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure"
+      module: "Challenge"
+      status: proved
+    - source: "C41: Convex blend m2gmBlendMeasure lam v m3 m4 satisfies IsMartingaleLaw for all 0 <= lam <= 1, v > 0, and m3^2/v + v^2 <= m4 (Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C42: Convex blend call price m2gmBlendCall lam S K v m3 m4 equals callPrice (m2gmBlendMeasure lam v m3 m4) S K for all 0 <= lam <= 1, v > 0, and m3^2/v + v^2 <= m4."
+      lean: "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice"
+      module: "Challenge"
+      status: proved
+    - source: "C43: Convex blend lam * m2gmCall + (1 - lam) * m2gmJumpCall satisfies global static no-arbitrage for all 0 <= lam <= 1, v > 0, and m3^2/v + v^2 <= m4."
+      lean: "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree"
+      module: "Challenge"
+      status: proved
+    - source: "C44: Convex blend lam * m2gmCall + (1 - lam) * m2gmJumpCall reduces identically to bsCall at Gaussian moments (v, 0, 3*v^2) for all real lam and v > 0."
+      lean: "FourMomentOptionPricing.m2gmBlendCall_gaussian"
+      module: "Challenge"
+      status: proved
+    - source: "C45: Globally regularized coupled-cubic m2gmRegCall reduces identically to bsCall at Gaussian moments (v, 0, 3*v^2) for all v > 0."
+      lean: "FourMomentOptionPricing.m2gmRegCall_gaussian"
+      module: "Challenge"
+      status: proved
+    - source: "C46: Globally regularized coupled-cubic m2gmRegMeasure v m3 m4 satisfies IsMartingaleLaw for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw"
+      module: "Challenge"
+      status: proved
+    - source: "C47: Globally regularized coupled-cubic m2gmRegCall satisfies global static no-arbitrage for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmRegCall_arbitrageFree"
+      module: "Challenge"
+      status: proved
+    - source: "C48: Globally regularized coupled-cubic m2gmRegMeasure v m3 m4 matches (v, m3, m4) identically for all v > 0 and m3^2/v + v^2 <= m4 (full Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmRegMeasure_moments"
+      module: "Challenge"
+      status: proved
+    - source: "C49: Negative-skew exponent bound regMu2 + regV2 / 2 <= v / 2 for all v > 0, m3 < 0, and m3^2/v + v^2 <= m4 (Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound"
+      module: "Challenge"
+      status: proved
+    - source: "C50: Linear positive-skew shift bound 0 < regMu2 <= m3 * (3 / v + 1 / sqrt k4) for all v > 0, m3 > 0, k4 = m4 - 3*v^2 > 0, and m3^2/v + v^2 <= m4 (Hamburger cone)."
+      lean: "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound"
+      module: "Challenge"
+      status: proved
+    - source: "C51: Strict-interior positive component variances: for all v > 0 and m3^2/v + v^2 < m4, m2gmRegMeasure v m3 m4 equals mix2Martingale p mu1 mu2 v1 v2 with p in (0, 1) and v1, v2 > 0."
+      lean: "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos"
+      module: "Challenge"
+      status: proved

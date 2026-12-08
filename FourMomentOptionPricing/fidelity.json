@@ -1,0 +1,979 @@
+{
+  "schema_version": 2,
+  "target": "FourMomentOptionPricing",
+  "spec_module": "Challenge",
+  "sources_sha256": "10c9f4be705d5d4bc43776bebb4a1941264eee781e1cbb83dc4acb2f26a33247",
+  "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
+  "external_hypotheses": [],
+  "out_of_scope_note": "E1 and E2 are not formalized. E1 is an empirical benchmark on 127 trading days of HistoricalData.net equity option quotes. E2 is a synthetic stress suite over 10 stochastic-process families priced by Fourier quadrature and Monte Carlo simulation, plus a 60-digit mpmath parity audit. Both are floating-point or data results outside the proof kernel.",
+  "open_problems": [],
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "For every nonnegative variance `v : NNReal`, the Black-Scholes log-return law `bsMeasure v = N(-v/2, v)` has unit moment-generating function at 1: `mgf id (bsMeasure v) 1 = 1`.",
+      "lean_theorem": "FourMomentOptionPricing.bsMeasure_mgf_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "8b00834ab714ef1de517eb004f43cdafc4aca29aab9b1de54886208024af4cc2",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.bsMeasure_mgf_one_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For every measure `mu`, `lam > 0`, and `S, K : R`, `callPrice mu (lam * S) (lam * K) = lam * callPrice mu S K`.",
+      "lean_theorem": "FourMomentOptionPricing.callPrice_homog",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "98b5851dddb0b5d1a9b591b91d05af67609575e1a8a3b4cd9543f32bfec1866f",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.callPrice_homog_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "informal_statement": "For every `v : NNReal`, `lam > 0`, and `S, K : R`, `bsCall (lam * S) (lam * K) v = lam * bsCall S K v`.",
+      "lean_theorem": "FourMomentOptionPricing.bsCall_homog",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "5c0787194092b569b3d0ecca149b3176a241386d37a62ccd3ae636198d857ad1",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.bsCall_homog_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "informal_statement": "Every risk-neutral martingale log-return law (`IsMartingaleLaw mu`) induces a globally static-arbitrage-free European call surface `callPrice mu` (bounds `max(S-K, 0) <= C(S, K) <= S`, positive homogeneity, strike antitonicity, and strike convexity on `(0, infinity)`).",
+      "lean_theorem": "FourMomentOptionPricing.callPrice_arbitrageFree",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "2d9be8a34cf7ed25149965db408917bd912b9862d9bea1f700ab79701abb9998",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.callPrice_arbitrageFree_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "informal_statement": "For every `v : NNReal`, `bsMeasure v` is a martingale law (`IsMartingaleLaw`).",
+      "lean_theorem": "FourMomentOptionPricing.bsMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "46c3e5c31398aee4b977995e41b07420a088575e117862ff87266ac58b7f5f58",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.bsMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For all real `v, eta`, the two-state stochastic-volatility law `svMeasure v eta` is a martingale law (`IsMartingaleLaw`).",
+      "lean_theorem": "FourMomentOptionPricing.svMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "e435f73982d32afbb8f490b9a6c1653fab8d57cbccc6edf9a51e51923dfe78ec",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.svMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "informal_statement": "For all `v0 >= 0`, `0 <= p < 1`, and `J : R`, the Bernoulli-jump law `jumpMeasure v0 p J` is a martingale law (`IsMartingaleLaw`).",
+      "lean_theorem": "FourMomentOptionPricing.jumpMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "25434b1d009cb180cb84322397477942db8d21cbbfcd0fdc757aeb0524e0153c",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.jumpMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "informal_statement": "For all `v >= 0`, `0 <= eta <= 1`, and `J : R`, the three-component multi-scale law `multiScaleMeasure v eta J` is a martingale law (`IsMartingaleLaw`).",
+      "lean_theorem": "FourMomentOptionPricing.multiScaleMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "8aad0c52aeda5fa1f0d67178252b5036d997b2713b757e58bcfd1038df813ab7",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.multiScaleMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "informal_statement": "For all `v >= 0` and `-1 <= eta <= 1`, `svMeasure v eta` has exact log-mean `-v/2`, variance `v + (v*eta)^2 / 4`, third central moment `-(3/2)*(v*eta)^2`, and fourth central moment `3*(v + (v*eta)^2/4)^2 + 3*(v*eta)^2 - (v*eta)^4/8`.",
+      "lean_theorem": "FourMomentOptionPricing.svMeasure_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "fd6013bed73987873e8bb11831eedc73c19d563607a6c70585a4077e1061a95d",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.svMeasure_moments_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "informal_statement": "For all `v0 >= 0`, `0 <= p <= 1`, and `J : R`, `jumpMeasure v0 p J` has exact log-mean `jumpDrift v0 p J + p*J`, variance `v0 + p*(1-p)*(-J)^2`, third central moment `-p*(1-p)*(1-2*p)*(-J)^3`, and fourth central moment `3*(v0 + p*(1-p)*(-J)^2)^2 + p*(1-p)*(1 - 6*p*(1-p))*(-J)^4`.",
+      "lean_theorem": "FourMomentOptionPricing.jumpMeasure_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "fcfea2bf89c05fb41c053a7f11beca07278cb57c059e532e6079215cc3c58cb6",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.jumpMeasure_moments_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "informal_statement": "For all `v >= 0`, `-1 <= eta <= 2`, and `J : R`, `multiScaleMeasure v eta J` has exact log-mean `multiScaleDrift v eta J + J/8`, variance `v + v*eta/8 + 19*(-J)^2/64`, third central moment `-(27*(-J)^3 + 228*(-J)*(v*eta))/256`, and fourth central moment `3*(v + v*eta/8 + 19*(-J)^2/64)^2 + (-163*(-J)^4 + 1296*(-J)^2*(v*eta) + 1824*(v*eta)^2)/2048`.",
+      "lean_theorem": "FourMomentOptionPricing.multiScaleMeasure_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "f644853eaaf3a8c423cd8636a3e6475ff74d4329f8cd57f53cce20f71bfaa037",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.multiScaleMeasure_moments_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "informal_statement": "For any family of static-arbitrage-free call surfaces `C i` and nonnegative error radii `r i >= 0`, the lower-envelope surface `MomentBands.surface C r` satisfies `IsArbitrageFreeCall`.",
+      "lean_theorem": "FourMomentOptionPricing.MomentBands.surface_free",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "9a0059854109c84413d9376b67f86dfc7765fe5699377352f4e989849d4ef278",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.surface_free_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "informal_statement": "If every pair `(i, j)` of arbitrage-free call surfaces satisfies `C i 1 k - C j 1 k <= r i + r j` for all `k > 0`, then `|MomentBands.surface C r 1 k - C i 1 k| <= r i` for all `i` and `k > 0`.",
+      "lean_theorem": "FourMomentOptionPricing.MomentBands.surface_fits",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "fc64b8f4eca4b5aa97f2c5167fa2ec171b832f4b0b9a8f550fd1e280bd3d70da",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.surface_fits_nonvacuous"
+    },
+    {
+      "id": "C14",
+      "informal_statement": "For any family of static-arbitrage-free call surfaces `C i` and nonnegative error radii `r i >= 0`, pairwise band compatibility (`forall i j k > 0, C i 1 k - C j 1 k <= r i + r j`) is necessary and sufficient for the existence of a common static-arbitrage-free call surface within radius `r i` of every `C i`.",
+      "lean_theorem": "FourMomentOptionPricing.MomentBands.common_surface_iff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "18c4d7988816e954f7fd4685780893803bf5db87d5b7a71571972e3ce5ed947f",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.common_surface_iff_nonvacuous"
+    },
+    {
+      "id": "C15",
+      "informal_statement": "Within the stochastic-volatility parameter box `[1/25, 1] x [1/5, 4/5]`, the four-moment cumulant signature `(logVar, logM3, logM4 - 3*logVar^2)` uniquely determines the law `a.law`.",
+      "lean_theorem": "FourMomentOptionPricing.volatilityParams_identified",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "bc20dcac1307e142d8e315529659a26056a29baad7acb57256a47a176a900677",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.VolatilityParams_identified_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "informal_statement": "Within the Bernoulli-jump parameter box `[1/25, 1] x [1/20, 1/5] x [-1/2, -1/10]`, the four-moment signature uniquely determines `a.law`.",
+      "lean_theorem": "FourMomentOptionPricing.jumpParams_identified",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "3902639415751e68702c6f48cd546c35fb170519ad830050864c6d4c8852a0d5",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.JumpParams_identified_nonvacuous"
+    },
+    {
+      "id": "C17",
+      "informal_statement": "Within the multi-scale parameter box `[1/25, 1] x [1/5, 4/5] x [-1/2, -1/10]`, the four-moment signature uniquely determines `a.law`.",
+      "lean_theorem": "FourMomentOptionPricing.multiParams_identified",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "193ec5e9ee593b4b68ca2012a49c06045e0af1cd65c6222cab6eda6a878997ec",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.MultiParams_identified_nonvacuous"
+    },
+    {
+      "id": "C18",
+      "informal_statement": "No stochastic-volatility law `a : VolatilityParams` and Bernoulli-jump law `b : JumpParams` share the same four-moment signature: `signature a.law != signature b.law`.",
+      "lean_theorem": "FourMomentOptionPricing.volatility_jump_disjoint",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "f75490627f638ad85f4ae10ac4d138f884fd1a4f066ff8763bdcf3d42fbefd09",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.volatility_jump_disjoint_nonvacuous"
+    },
+    {
+      "id": "C19",
+      "informal_statement": "For every `a : VolatilityParams` and `b : MultiParams` sharing the same four-moment signature, `compatible a.law b.law` holds (`|callPrice a.law 1 K - callPrice b.law 1 K| <= radius a.law + radius b.law` for all `K > 0`, certified via a pure-kernel 36-Accept / 60-Exclude `decide +kernel` interval-jet + Hermite + Gaussian-bump certificate tree).",
+      "lean_theorem": "FourMomentOptionPricing.CertSV.sv_ms_compatible",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "fc14c044670bb55b20b19fdffc7736849da396a149aa0b58b3e8d0fcf19d8b0d",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.sv_ms_compatible_nonvacuous"
+    },
+    {
+      "id": "C20",
+      "informal_statement": "For every `a : JumpParams` and `b : MultiParams` sharing the same four-moment signature, `compatible a.law b.law` holds (certified via 32 contiguous pure-kernel `t`-shards across `[7/25, 7/10] x [1/10, 1/2] x [1/25, 1]` totaling 8,189 Accept and 4,444 Exclude `decide +kernel` leaves).",
+      "lean_theorem": "FourMomentOptionPricing.CertJump.jump_ms_compatible",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "09738f9ec3706c0b551097f105a74efa4a305a6221a47ab3a0a8e333c7d6ca93",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.jump_ms_compatible_nonvacuous"
+    },
+    {
+      "id": "C21",
+      "informal_statement": "There exists a pricing operator `P : R -> R -> R -> R -> R -> R` satisfying: (1) exact Black-Scholes reduction `P S K v 0 (3*v^2) = bsCall S K <v, hv.le>` for all `v, S, K > 0`; (2) global static no-arbitrage `IsArbitrageFreeCall (P . . v m3 m4)` over the entire Hamburger moment cone `0 < v, m3^2/v + v^2 <= m4`; and (3) uniform `<= 3/4` worst-case pricing-error reduction (`supPricingError <= (3/4) * supPricingError BS`) across all laws `mu` in the three-family class `InMarketClass` (proved via the noncomputable `MomentBands.surface` envelope witness).",
+      "lean_theorem": "FourMomentOptionPricing.better_than_black_scholes_first_principles",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "1151fa5f8197a8b2cc8b5a03c85b10fd7bc1b8593a7ddf25c8b5f8981425965b",
+      "nonvacuous_witness": ""
+    },
+    {
+      "id": "C22",
+      "informal_statement": "For every `a > 0`, `b : R`, and `c > 0`, there exists a positive real root `u > 0` satisfying `depressedCubic a b c u = 0` (`a*u^3 + b*u - c = 0`).",
+      "lean_theorem": "FourMomentOptionPricing.depressedCubic_exists_pos",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "9991e1cddfe7a402adce1de974fe70088b67c330bdd6e22cf6dba0eb2798b4e1",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.depressedCubic_exists_pos_nonvacuous"
+    },
+    {
+      "id": "C23",
+      "informal_statement": "For every `a > 0`, `c > 0`, and `b : R` with nonnegative cubic discriminant `(c/(2a))^2 + (b/(3a))^3 >= 0`, the unique positive root `depressedCubicRoot a b c` of `a*u^3 + b*u = c` equals the explicit Cardano radical `realCbrt (A + sqrt Delta) + realCbrt (A - sqrt Delta)`.",
+      "lean_theorem": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "cc52c0a63bd5226b3944591d1e706806ae63a111178604e797232f85a82bf4ee",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.depressedCubicRoot_eq_cardano_nonvacuous"
+    },
+    {
+      "id": "C24",
+      "informal_statement": "For every `p in [0, 1]` and arbitrary component shifts `mu1, mu2` and variances `v1, v2`, `mix2Martingale p mu1 mu2 v1 v2` is an exact risk-neutral martingale law (`IsMartingaleLaw`).",
+      "lean_theorem": "FourMomentOptionPricing.mix2Martingale_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "0a5931ab800093fc375a949a7af79b36401d480b0c0ada4bfa0b99098ad956eb",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.mix2Martingale_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C25",
+      "informal_statement": "For every `p in [0, 1]`, `v1 >= 0`, `v2 >= 0`, and centered shifts `(1 - p)*mu1 + p*mu2 = 0`, `mix2Martingale p mu1 mu2 v1 v2` has exact closed-form mean `mix2Drift p mu1 mu2 v1 v2`, variance `(1-p)*(mu1^2 + v1) + p*(mu2^2 + v2)`, third central moment `(1-p)*(mu1^3 + 3*mu1*v1) + p*(mu2^3 + 3*mu2*v2)`, and fourth central moment `(1-p)*(mu1^4 + 6*mu1^2*v1 + 3*v1^2) + p*(mu2^4 + 6*mu2^2*v2 + 3*v2^2)`.",
+      "lean_theorem": "FourMomentOptionPricing.mix2Martingale_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "9773b6303bd5c43906480d37e0a2212ed3b167426c6da2a503e2a70629a72c76",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.mix2Martingale_moments_nonvacuous"
+    },
+    {
+      "id": "C26",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmJumpMeasure v m3 m4` is an exact martingale law.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "7d2c817dc3d60de8387a6335ea806d936cfd31338cc20a1a95dbcbc55a0769cc",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C27",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmJumpMeasure v m3 m4` matches `(logVar, logM3, logM4) = (v, m3, m4)` identically.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpMeasure_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "a8148a8bed3f6c4007ff5bb2633b33032e7feaae88e3eac57ae46111b32e62e5",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpMeasure_moments_nonvacuous"
+    },
+    {
+      "id": "C28",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmMeasure v m3 m4` is an exact martingale law.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "ad24a40a3b29f1eadcfa4dc72e692e0021880e74f387b5e7a547d2962aaf56a9",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C29",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmMeasure v m3 m4` matches `(logVar, logM3, logM4) = (v, m3, m4)` identically.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmMeasure_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "31376d7395baf2d32fb7cb70e73e85f9fbd5579474e9878871c573699c82bb37",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmMeasure_moments_nonvacuous"
+    },
+    {
+      "id": "C30",
+      "informal_statement": "At Gaussian moments `(v, 0, 3*v^2)` (`v > 0`), `m2gmJumpCall S K v 0 (3*v^2) = bsCall S K <v, hv.le>`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpCall_gaussian",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "dbbc32e59ecb83cbae480671d05be068e25df5d20d587cea49260c2efb751be8",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpCall_gaussian_nonvacuous"
+    },
+    {
+      "id": "C31",
+      "informal_statement": "At Gaussian moments `(v, 0, 3*v^2)` (`v > 0`), `m2gmCall S K v 0 (3*v^2) = bsCall S K <v, hv.le>`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmCall_gaussian",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "04b50a72a74b8e4baadc920df53bb5e67f4d07daed4e94c3cf25eef4e0f8ec10",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmCall_gaussian_nonvacuous"
+    },
+    {
+      "id": "C32",
+      "informal_statement": "For symmetric leptokurtic moments `m3 = 0, 0 < k4 <= 3*v^2`, `m2gmMeasure v 0 (3*v^2 + k4)` equals the equal-weight variance mixture `mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3))`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "7d49f8707c3cf18dd22686ec1e87b5c986ae122e007c007e481ebe2e4e0b9b0f",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmMeasure_symSV_nonvacuous"
+    },
+    {
+      "id": "C33",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmJumpCall . . v m3 m4` satisfies `IsArbitrageFreeCall`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "758c79c39a131aaeaf29be575135a0c1308237b8c40fba8f5590066e771eff7e",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpCall_arbitrageFree_nonvacuous"
+    },
+    {
+      "id": "C34",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmCall . . v m3 m4` satisfies `IsArbitrageFreeCall`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmCall_arbitrageFree",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "5bfca6fbed85ba1869b82c9b517ad9b3dfe0d9f2925b7cae0857d535caaa45bf",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmCall_arbitrageFree_nonvacuous"
+    },
+    {
+      "id": "C35",
+      "informal_statement": "For all `v > 0` and `0 < eta < 1`, `m2gmMeasure` evaluated at the moments of `svMeasure v eta` recovers `svMeasure v eta` identically.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmMeasure_exact_svMeasure",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "276a055b10c5798882ce9227ae26165453af7209c5467927ab414c470c98f436",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmMeasure_exact_svMeasure_nonvacuous"
+    },
+    {
+      "id": "C36",
+      "informal_statement": "For all `S, K : R`, `v > 0`, and `0 < eta < 1`, `m2gmCall` evaluated at the moments of `svMeasure v eta` equals `callPrice (svMeasure v eta) S K`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmCall_exact_svMeasure",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "db6e62a1400b1b969c93f220c843a7c35011558168dda8c8e52d330bb694d5b9",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmCall_exact_svMeasure_nonvacuous"
+    },
+    {
+      "id": "C37",
+      "informal_statement": "For all `v > 0` and `0 < eta < 1`, `m2gmCall` achieves exact zero worst-case pricing error (`supPricingError = 0`) on `svMeasure v eta`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmCall_supPricingError_svMeasure",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "77c89dd0f272efdbd02c11b96e7f933703d800360c7baaa15545bbfdb1530521",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmCall_supPricingError_svMeasure_nonvacuous"
+    },
+    {
+      "id": "C38",
+      "informal_statement": "For all `v0 > 0`, `0 < p < 1/2`, and `J < 0`, `m2gmJumpMeasure` evaluated at the moments of `jumpMeasure v0 p J` recovers `jumpMeasure v0 p J` identically.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "7a7829c838f2d812d773599a13a19a577610b52fe8531ef8ab7cadba67817c8a",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpMeasure_exact_jumpMeasure_nonvacuous"
+    },
+    {
+      "id": "C39",
+      "informal_statement": "For all `S, K : R`, `v0 > 0`, `0 < p < 1/2`, and `J < 0`, `m2gmJumpCall` evaluated at the moments of `jumpMeasure v0 p J` equals `callPrice (jumpMeasure v0 p J) S K`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "cb05b241c0c7919a3d1975ed66a7322ad897f8832f9e67967f5d792048a60ab9",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpCall_exact_jumpMeasure_nonvacuous"
+    },
+    {
+      "id": "C40",
+      "informal_statement": "For all `v0 > 0`, `0 < p < 1/2`, and `J < 0`, `m2gmJumpCall` achieves exact zero worst-case pricing error (`supPricingError = 0`) on `jumpMeasure v0 p J`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "d35c2cfbee91f0206269b54793f2c1065d8273286406beb5e9bab9976589dcee",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmJumpCall_supPricingError_jumpMeasure_nonvacuous"
+    },
+    {
+      "id": "C41",
+      "informal_statement": "For every `lam in [0, 1]` and `(v, m3, m4)` in the Hamburger cone, `m2gmBlendMeasure lam v m3 m4` is a martingale law.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "b6e7afed5f264378525bd0740dfbbfa6646838bbad2f31d22e988929e1a7aae2",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmBlendMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C42",
+      "informal_statement": "For every `lam in [0, 1]`, `S, K : R`, and `(v, m3, m4)` in the Hamburger cone, `m2gmBlendCall lam S K v m3 m4 = callPrice (m2gmBlendMeasure lam v m3 m4) S K`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "6372055366b11b28c07525bba2d5d99397d0b32e0ae71071fa48c4b2e03ccbbb",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmBlendCall_eq_callPrice_nonvacuous"
+    },
+    {
+      "id": "C43",
+      "informal_statement": "For every `lam in [0, 1]` and `(v, m3, m4)` in the Hamburger cone, the convex blend `lam * m2gmCall + (1 - lam) * m2gmJumpCall` satisfies `IsArbitrageFreeCall`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "668f70f1668e5dfa29078ef3f6cb7bad13b6c266dd3aa1c7c07f4f25a8513df7",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmCall_convex_mixture_arbitrageFree_nonvacuous"
+    },
+    {
+      "id": "C44",
+      "informal_statement": "For every `lam, S, K : R` and `v > 0`, the convex blend reduces identically to `bsCall S K <v, hv.le>` at Gaussian moments `(v, 0, 3*v^2)`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmBlendCall_gaussian",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "0c4138fcf2144ae4c8a18ea9ffb8160b300b1182a27e039a1ab218053fd9db7b",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmBlendCall_gaussian_nonvacuous"
+    },
+    {
+      "id": "C45",
+      "informal_statement": "At Gaussian moments `(v, 0, 3*v^2)` (`v > 0`), the globally regularized coupled-cubic operator satisfies `m2gmRegCall S K v 0 (3*v^2) = bsCall S K <v, hv.le>`.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmRegCall_gaussian",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "5df10bd138410c0dbe2bb06bca89f2c83c68de3790cc2d5ecd61ec7569bc350b",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmRegCall_gaussian_nonvacuous"
+    },
+    {
+      "id": "C46",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmRegMeasure v m3 m4` is an exact martingale law (`IsMartingaleLaw`).",
+      "lean_theorem": "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "2f7db357dce44d4ce8b51bfa8b4e622ab5a7d1ba012e5b8da07f232a52dc05c0",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmRegMeasure_isMartingaleLaw_nonvacuous"
+    },
+    {
+      "id": "C47",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmRegCall . . v m3 m4` satisfies global static no-arbitrage (`IsArbitrageFreeCall`).",
+      "lean_theorem": "FourMomentOptionPricing.m2gmRegCall_arbitrageFree",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_statement_sha256": "d629181c70c1c4aef4004dfedca542ff3f6cdcfbdbf78b70731bb70daff356fe",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmRegCall_arbitrageFree_nonvacuous"
+    },
+    {
+      "id": "C48",
+      "informal_statement": "On the entire Hamburger cone `v > 0, m3^2/v + v^2 <= m4`, `m2gmRegMeasure v m3 m4` matches `(logVar, logM3, logM4) = (v, m3, m4)` identically.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmRegMeasure_moments",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "2ab6c7fc503b55fbc5c043cacb8ff8a76a3532abe77849f78ada064e8d817689",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmRegMeasure_moments_nonvacuous"
+    },
+    {
+      "id": "C49",
+      "informal_statement": "For every negative-skew point in the Hamburger cone (`v > 0, m3 < 0, m3^2/v + v^2 <= m4`), the coupled-cubic component-2 exponent satisfies `regMu2 v k4 m3 + regV2 v k4 m3 / 2 <= v / 2`, ruling out variance-exponent blowup in heavy-tail negative-skew regimes.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "43f1be0968511b58c5afd3616fcab2b83b05f6c9c4c37c3084cd32b3b400a666",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmReg_negSkew_exp_bound_nonvacuous"
+    },
+    {
+      "id": "C50",
+      "informal_statement": "For every positive-skew leptokurtic point in the Hamburger cone (`v > 0, m3 > 0, k4 = m4 - 3*v^2 > 0, m3^2/v + v^2 <= m4`), the coupled-cubic upward shift satisfies `0 < regMu2 v k4 m3 <= m3 * (3/v + 1/sqrt k4)`, proving linear decay `mu2 = O(m3) -> 0+` as `m3 -> 0+` and eliminating the classical equal-variance `1/m3` positive-skew martingale-shift singularity.",
+      "lean_theorem": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_statement_sha256": "252dea9f4a5c86dcb3eb531adbd64e822e19b8d3314629cab9f6a4e710c85703",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmReg_posSkew_shift_bound_nonvacuous"
+    },
+    {
+      "id": "C51",
+      "informal_statement": "For every strict-interior Hamburger-cone point (`v > 0, m3^2/v + v^2 < m4`), `m2gmRegMeasure v m3 m4` equals a nondegenerate two-component martingale Gaussian mixture `mix2Martingale p mu1 mu2 v1 v2` with strictly positive weights (`0 < p < 1`) and strictly positive component variances (`0 < v1` and `0 < v2`), across all four branches (skewed, Gaussian, symmetric leptokurtic, and symmetric platykurtic).",
+      "lean_theorem": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
+      "lean_statement_sha256": "c8879a01b73e9dcb7e58501d3a16dbc3da1d61e54a5c44b723a599cc023167d5",
+      "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmRegMeasure_strictInterior_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false
+    },
+    {
+      "id": "E1",
+      "informal_statement": "Evaluation of `M2GM-Reg`, `M2GM-SVShift`, `M2GM-Jump`, `BS-ATM`, `BS-OLS`, and repaired `Corrado-Su` (`JMN 2004`, `BR 2002`) across 127 trading days (`2022-07-01` to `2022-12-30`) of HistoricalData.net public equity/index option chains (`SPX`, `SPXW`, `SPY`, `TSLA`, `KO`, `1,499,877` held-out calls in Protocol 1, `792,067` deep-wing calls in Protocol 2A, `1,530,436` calls in Protocol 3 next-day out-of-time, and `1,247,845` contracts in Protocol 4 1-day delta hedging). Empirical market quote-table computation lies outside the Lean kernel (`outside_lean_class: external_compute_scale`).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": true,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Pricing errors, Diebold-Mariano statistics, wing and next-day errors and delta-hedging residuals are measured on 127 trading days of external HistoricalData.net option quote tables (about 1.5 million held-out calls); market quotes are data, not mathematical objects, so these numbers are not statements a proof assistant can prove."
+    },
+    {
+      "id": "E2",
+      "informal_statement": "Out-of-class numerical evaluation of `M2GM-Reg` across 10 stochastic-process families (`958` instances, `58,438` contracts: `svMeasure`, `jumpMeasure`, `multiScaleMeasure`, Heston, Bates, Variance-Gamma, Kou mixed-skew, Kou positive-skew, Rough Bergomi `H = 0.12`, SABR `beta = 0.5, rho = -0.7`), 10,000-point Hamburger-cone numerical self-test, and 68-case 60-digit `mpmath` Lean-to-Python parity audit (`< 1e-15`). Floating-point/quadrature simulation across continuous-time SDEs lies outside the Lean kernel (`outside_lean_class: external_compute_scale`).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": true,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Prices for 958 instances (58,438 contracts) of 10 continuous-time models such as Heston, Bates and rough Bergomi come from floating-point Fourier/Lewis quadrature and Monte Carlo path simulation, plus a 60-digit mpmath parity check; certifying them would need verified quadrature and SDE simulation error bounds for each model, which the formalization does not contain."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.InMarketClass",
+      "justification": "Only the literal box endpoints 1/25, 1/5, 4/5, 1/20, -1/2, -1/10. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.IsMartingaleLaw.mk",
+      "justification": "The field integral exp = 1 is paired with the field Integrable exp, so the Bochner integral cannot silently be the junk value 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.IsMartingaleLaw.rec",
+      "justification": "Recursor of the same structure: same three fields, same guard (integrability is a field)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.JumpParam",
+      "justification": "Set.Icc (-1/2) (-1/10): literal endpoints. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.MomentBands.lowerPrice",
+      "justification": "sSup of {max(1 - k, 0)} together with {C i 1 k - r i}: never empty, and bounded above by 1 for k > 0 because each C i is arbitrage-free (C <= S = 1) and r i >= 0 under the band hypotheses, so the supremum is genuine wherever the theorems look."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.MomentBands.surface",
+      "justification": "S * lowerPrice (K / S): S = 0 gives K/0 = 0, but IsArbitrageFreeCall only constrains S > 0 and the band theorems evaluate the surface at spot 1, so the junk point is never examined."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.SpreadParam",
+      "justification": "Set.Icc (1/5) (4/5): literal endpoints. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.VarianceParam",
+      "justification": "Set.Icc (1/25) 1: literal endpoint. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.WeightParam",
+      "justification": "Set.Icc (1/20) (1/5): literal endpoints. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.better_than_black_scholes_first_principles",
+      "justification": "m3^2/v is guarded by the premise 0 < v of clause (ii); 3/4 is a literal; clause (iii) divides nothing."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.bsMeasure",
+      "justification": "Mean -v/2: literal denominator. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.callPrice",
+      "justification": "Bochner integral of max(S e^x - K, 0). Every law the theorems price is a probability law with integrable exp, so the payoff is integrable and the integral is the true price; in C2 (arbitrary measure) both sides scale together, junk case included."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.depressedCubicRoot",
+      "justification": "Classical.choose with the predicate elided. For a, c > 0 the cubic a u^3 + b u - c has exactly one positive root (convex on u > 0, negative at 0), which C22 shows exists; C23 identifies the value with the Cardano radical whenever the discriminant is >= 0. In the negative-discriminant region the value is not written out in Lean, but C25-C50 are proved about the operators as defined, so no theorem statement depends on an unpinned value. The else-branch 0 (a <= 0 or c <= 0) is reached by no theorem."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "justification": "c/(2a) and b/(3a) are guarded by the premise 0 < a."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
+      "justification": "sqrt Delta under the premise Delta >= 0, so it is the true square root."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.jumpDrift",
+      "justification": "-(v0/2): literal denominator. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.jumpDrift",
+      "justification": "log(1 - p + p e^J): for 0 <= p <= 1 the argument is at least min(1, e^J) > 0; every theorem using it assumes p in [0, 1] or a sub-range."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.jumpMeasure",
+      "justification": "v0.toNNReal clamps while jumpDrift uses the raw v0, but every theorem assumes 0 <= v0 (C7, C10), 0 < v0 (C38-C40) or the box [1/25, 1], so the clamp is the identity."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.logM3",
+      "justification": "Third central moment. Every law the theorems evaluate is a finite Gaussian mixture of total mass 1, so all moments exist and the integral is the true moment."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.logM4",
+      "justification": "Fourth central moment; same guard as logM3 (finite Gaussian mixtures of mass 1)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.logMean",
+      "justification": "Mean; same guard as logM3 (finite Gaussian mixtures of mass 1)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.logVar",
+      "justification": "Variance; same guard as logM3. It is also always >= 0, which keeps the toNNReal in radius and in C21 harmless."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmCall_arbitrageFree",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure",
+      "justification": "Only the literal bound p < 1/2. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure",
+      "justification": "Only the literal bound p < 1/2. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure",
+      "justification": "3v^2/(3v^2 + 2k4) is evaluated only in the branch m3 = 0, 0 < k4, where the denominator is at least 2k4 > 0; the result lies in (0, 1) whenever v != 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure",
+      "justification": "v.toNNReal only in the Gaussian branch m3 = 0, k4 = 0; every theorem assumes 0 < v, so the clamp is the identity. Component variances in the other branches are certified nonnegative by the proved moment theorem C27 (an active clamp would break the variance identity)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure",
+      "justification": "Only the literal bound p < 1/2. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_moments",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmMeasure",
+      "justification": "h = m3/(3 sqrt u) only in the branch m3 != 0, where u > 0 (positive root with constant term m3^2 > 0), so the denominator is positive."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.m2gmMeasure",
+      "justification": "sqrt u with u the positive root of a depressed cubic whose constant term is positive (m3 != 0 on every path that reaches it), so u > 0 and the root is genuine. The branch test u + |h| <= v is exactly what keeps both skew-SV component variances nonnegative; otherwise the jump branch is used."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_moments",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "justification": "m2gmMeasure argument 1/2 and sqrt(k4/3): literal denominators. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.m2gmMeasure_symSV",
+      "justification": "sqrt(k4/3) under the premise 0 < k4, so it is the true root."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmRegCall_arbitrageFree",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure",
+      "justification": "sqrt(3k4)/v in the branch k4 > 0 (every theorem assumes 0 < v); s1 = 1/s2 and p = s1/(s1 + s2) with s2 = regS2 r > 0, so p is in (0, 1)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure",
+      "justification": "sqrt(3k4) only in the branch k4 > 0 (true root); v.toNNReal only in the branch m3 = 0, k4 = 0, where every theorem assumes 0 < v, so the clamp is the identity."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure_moments",
+      "justification": "m3^2/v sits in the cone premise of this theorem, which also assumes 0 < v, so the denominator is never 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound",
+      "justification": "m3^2/v guarded by 0 < v; regV2/2 and v/2 are literal halves."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "justification": "3/v guarded by 0 < v; 1/sqrt k4 guarded by 0 < k4, so sqrt k4 > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
+      "justification": "sqrt k4 under the premise 0 < k4: true, nonzero root."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.mix2Drift",
+      "justification": "Variance halves v/2: literal denominators. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.mix2Drift",
+      "justification": "log of (1 - p) e^a + p e^b, positive for p in [0, 1]; the variances are clamped by toNNReal in exactly the same way as in the mixture components, so normalisation holds for every real variance (C24)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.mix2Martingale",
+      "justification": "toNNReal on the variances and ENNReal.ofReal on the weights. C24 holds for all real variances because the drift uses the same clamped values; C25 assumes v1, v2 >= 0; for the M2GM laws the proved moment theorems C27, C29 and C48 certify that no clamp is active on the cone."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.multiScaleDrift",
+      "justification": "Weights 1/2, 1/4, 1/4 and halves of variances and of J: literal denominators. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.multiScaleDrift",
+      "justification": "log of a positive combination of exponentials (weights 1/2, 1/4, 1/4): always > 0, no junk case."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure",
+      "justification": "Weights 1/2, 1/4, shift J/2 and eta/2: literal denominators. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure",
+      "justification": "Variances v, v(1 + eta), v(1 - eta/2) are clamped while the drift uses raw values; C8 (0 <= eta <= 1) and C11 (-1 <= eta <= 2) with v >= 0 make all three nonnegative, so the clamp is the identity."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure_moments",
+      "justification": "Denominators 8, 64, 256, 2048 are literals. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.radius",
+      "justification": "The factor 3/4 is a literal. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.radius",
+      "justification": "(logVar mu).toNNReal: logVar is always >= 0, so the clamp is the identity."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.realCbrt",
+      "justification": "Exponent 1/3 is a literal real; the sign split makes the real cube root of a negative argument -( -x)^(1/3), which is correct."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.regLam",
+      "justification": "uStar/(3v - 2 uStar): uStar is the positive root of 2u^3 + k4 u = m3^2, and the cone inequality gives 2v^3 + k4 v - m3^2 >= 0, so uStar <= v and the denominator is at least v > 0; 2 uStar/|m3| is used only when m3 < 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.regMu2",
+      "justification": "sqrt u with u the positive root of a depressed cubic whose constant term is positive (m3 != 0 on every path that reaches it), so u > 0 and the root is genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.regR",
+      "justification": "lam (|m3|/sqrt u)/u with u = regU > 0 on every path (constant term (1 + 4 lam - 2 lam^2) m3^2 > 0 for lam in [0, 1] and m3 != 0)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.regR",
+      "justification": "sqrt u with u the positive root of a depressed cubic whose constant term is positive (m3 != 0 on every path that reaches it), so u > 0 and the root is genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.regS2",
+      "justification": "(sqrt(r^2 + 4) + r)/2: literal denominator; the value is always positive because sqrt(r^2 + 4) > |r|."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.regS2",
+      "justification": "sqrt(r^2 + 4): the argument is at least 4, so the root is always genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.regV2",
+      "justification": "(1 - lam)(|m3|/sqrt u)/3 with u = regU > 0 on every path that uses it; 3 is a literal."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.regV2",
+      "justification": "sqrt u with u the positive root of a depressed cubic whose constant term is positive (m3 != 0 on every path that reaches it), so u > 0 and the root is genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.skewJumpMeasure",
+      "justification": "q = u^3/(4u^3 + m3^2) has a positive denominator because it is reached only with m3 != 0; u/q and the halving are well defined since u > 0 and q > 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.skewJumpMeasure",
+      "justification": "sqrt(1 - 4q) with q = u^3/(4u^3 + m3^2) < 1/4, so the argument is positive; sqrt(u/q) has a positive argument because u, q > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.skewRegMeasure",
+      "justification": "s1 = 1/s2 and p = s1/(s1 + s2) with s2 > 0; (|m3|/sqrt u)/3 with u = regU > 0; reached only with m3 != 0."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.skewRegMeasure",
+      "justification": "sqrt u with u the positive root of a depressed cubic whose constant term is positive (m3 != 0 on every path that reaches it), so u > 0 and the root is genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.skewSVMeasure",
+      "justification": "h = m3/(3s) with s = sqrt u > 0 (m3 != 0 on the only call path); weight 1/2 is a literal."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.skewSVMeasure",
+      "justification": "sqrt u with u the positive root of a depressed cubic whose constant term is positive (m3 != 0 on every path that reaches it), so u > 0 and the root is genuine."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.supPricingError",
+      "justification": "sSup over K > 0 of |C 1 K - callPrice mu 1 K|. In C21 both P and the Black-Scholes surface are arbitrage-free at the in-market signatures and mu is a martingale law, so every term is at most 1 and the set is bounded; in C37 and C40 every term is 0 by C36 and C39, so the 0 is genuine."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.svMeasure",
+      "justification": "Weights 1/2: literal denominators. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.svMeasure",
+      "justification": "(v(1 -+ eta)).toNNReal: C6 holds for all reals because each clamped component is a self-normalised Black-Scholes law; C9 assumes v >= 0 and -1 <= eta <= 1, so both clamps are the identity."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.svMeasure_moments",
+      "justification": "Denominators 2, 4, 8 are literals. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.symLeptoMeasure",
+      "justification": "k4/(3p(1 - p)): every caller passes p strictly inside (0, 1) (1/2, 3v^2/(3v^2 + 2k4) with k4 > 0, or s1/(s1 + s2) with s1, s2 > 0), so the denominator is positive."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.symLeptoMeasure",
+      "justification": "sqrt(k4/(3p(1 - p))) is called only with k4 > 0 and p in (0, 1), so the argument is positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.symPlatyMeasure",
+      "justification": "-k4/2: literal denominator. Every denominator is a nonzero numeric literal; no junk case exists."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourMomentOptionPricing.symPlatyMeasure",
+      "justification": "sqrt(-k4/2) is called only in the branch m3 = 0, k4 < 0, so the argument is positive; the common variance v - u is >= 0 because admissibility with m3 = 0 gives k4 >= -2v^2."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourMomentOptionPricing.svMeasure",
+      "justification": "Static-scanner false positive, not Nat subtraction: v and eta are bound as reals (kernel type R -> R -> Measure R), so 1 - eta and v * (1 - eta) are real subtraction inside Real.toNNReal. The clamp is the identity wherever a premise bounds eta: C9 assumes v >= 0 and -1 <= eta <= 1; C35-C37 assume v > 0 and 0 < eta < 1; InMarketClass and VolatilityParams fix 1/25 <= v <= 1 and 1/5 <= eta <= 4/5. C6 has no premises and holds for every real input because each clamped component is a self-normalised Black-Scholes law."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourMomentOptionPricing.jumpMeasure",
+      "justification": "Static-scanner false positive, not Nat subtraction: p is bound as a real (kernel type R -> R -> R -> Measure R), so 1 - p is real subtraction inside ENNReal.ofReal. Every statement that reaches it keeps p in [0, 1] (C7: 0 <= p < 1; C10: 0 <= p <= 1; C38-C40: 0 < p < 1/2; InMarketClass and JumpParams: 1/20 <= p <= 1/5), so the weight is the exact real 1 - p and the clamp at 0 never fires."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourMomentOptionPricing.multiScaleMeasure",
+      "justification": "Static-scanner false positive, not Nat subtraction: v, eta and J are bound as reals (kernel type R -> R -> R -> Measure R), so c - J/2 and v * (1 - eta/2) are real subtraction. The Real.toNNReal argument v(1 - eta/2) is >= 0 under C8 (v >= 0, 0 <= eta <= 1), C11 (v >= 0, -1 <= eta <= 2) and InMarketClass and MultiParams (1/25 <= v <= 1, 1/5 <= eta <= 4/5), so the clamp is the identity."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourMomentOptionPricing.mix2Martingale",
+      "justification": "Static-scanner false positive, not Nat subtraction: p is bound as a real (kernel type R^5 -> Measure R), so 1 - p is real subtraction inside ENNReal.ofReal. C24 and C25 assume 0 <= p <= 1, and every internal caller passes p in [0, 1] (1/2; (1 - sqrt(1 - 4q))/2 with 0 < q < 1/4; s1/(s1 + s2) with s1, s2 > 0; 3v^2/(3v^2 + 2k4) with k4 > 0), so the weight clamp never fires."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourMomentOptionPricing.m2gmBlendMeasure",
+      "justification": "Static-scanner false positive, not Nat subtraction: lam is bound as a real (kernel type R -> R -> R -> R -> Measure R), so 1 - lam is real subtraction inside ENNReal.ofReal; the line has no Real.toNNReal. The only statements that reach it, C41 and C42, assume 0 <= lam <= 1, so both weights lam and 1 - lam are exact and sum to 1."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
+      "justification": "The kernel type first assumes 0 < v. Thus v is nonzero wherever the strict premise m3 ^ 2 / v + v ^ 2 < m4 is used. This is the only division in the statement."
+    }
+  ]
+}
