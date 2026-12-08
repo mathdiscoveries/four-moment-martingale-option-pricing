@@ -50,7 +50,7 @@ sources:
     id: "doi:10.2140/pjm.1956.6.405"
     type: paper
     location: "Pacific Journal of Mathematics 6 (1956), no. 3, 405-439"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
     note: "Classical hyperconvex metric-space ball-intersection criterion; MomentBands.common_surface_iff (C14) specializes this criterion to the static-arbitrage-free call-price cone (preserving monotonicity, convexity, positive homogeneity, and payoff bounds via the anchored lower envelope MomentBands.surface), while the cross-family overlap estimates earning the uniform 3/4 factor (C19-C21) are separate original contributions."
   - title: "The Pricing of Options and Corporate Liabilities"
