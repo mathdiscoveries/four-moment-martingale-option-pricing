@@ -18,12 +18,12 @@ sources:
   - title: "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/four-moment-martingale-option-pricing"
+    id: "https://doi.org/10.5281/zenodo.24989170"
     type: paper
-    location: "https://mathdiscoveries.org/results/four-moment-martingale-option-pricing"
+    location: "https://doi.org/10.5281/zenodo.24989170"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion catalog page and verification archive. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/four-moment-martingale-option-pricing."
   - title: "III. Contributions to the Mathematical Theory of Evolution"
     authors:
       - "Karl Pearson"
