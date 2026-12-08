@@ -4,17 +4,17 @@
   "files": [
     {
       "path": "FourMomentOptionPricing/fidelity.json",
-      "source_sha256": "09e3b36700575579d8dc74ad4f4035a658ea47b5ef3381b4222dbbc1d4a7239a",
+      "source_sha256": "318fb7e4ecdce208c86927ac14aa938ea748f54f8f1e55be11aa9ab8ff44eee7",
       "source_lines": 1057,
-      "reader_sha256": "5b50f41d6b34630ffa6bd572f4c87f58adab56685a94eeb2e7d6b1af5dbe5371",
+      "reader_sha256": "8add992fd09e7b0a5bfd3e69bc9801fdae239ee057a5b05bf2b991a582b5e0cb",
       "reader_lines": 980,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "FourMomentOptionPricing/receipt.json",
-      "source_sha256": "00cf4cca4a89d6e371520d65d9f3af80e0974ea35b647184d9007e12bcbe8b4c",
-      "source_lines": 11817,
-      "reader_sha256": "116f99365fada52855145d967d6a3d2534550f87047c43e78f022ff48fa150ce",
+      "source_sha256": "94bdb0ca913165609a3c29e35ac90befd6d37b8de5fbbb96f1a8734aafe7713a",
+      "source_lines": 11819,
+      "reader_sha256": "77d1361bfe18a9b415faf868c37adde5155ed6b2bb147ff26e309e0bd7a99b7e",
       "reader_lines": 11788,
       "summary": "standalone reader metadata export"
     },

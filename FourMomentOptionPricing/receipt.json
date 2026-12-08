@@ -1308,7 +1308,7 @@
         "claim_id": "E2",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "Prices for 958 instances (58,438 contracts) of 10 continuous-time models such as Heston, Bates and rough Bergomi come from floating-point Fourier/Lewis quadrature and Monte Carlo path simulation, plus a 60-digit mpmath parity check; certifying them would need verified quadrature and SDE simulation error bounds for each model, which the formalization does not contain."
+        "outside_lean_barrier": "Of 958 instances, 350 come from the three Pillar 1 terminal-mixture families and 608 come from seven external continuous-time groups. Lean proves structural properties of the three in-class families. E2 measures pricing errors on 61 strikes per instance using external numerical computations, including Fourier/Lewis quadrature and Monte Carlo simulation for external models. The cone self-test and high-precision parity audit also run outside the kernel."
       }
     ]
   },

@@ -5,7 +5,7 @@
   "sources_sha256": "2957bf1b1c8f3213fffa208499fbb94289f5219417925808e0e487fc28e1359c",
   "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],
-  "out_of_scope_note": "E1 and E2 are not formalized. E1 is an empirical benchmark on 127 trading days of HistoricalData.net equity option quotes. E2 is a synthetic stress suite over 10 stochastic-process families priced by Fourier quadrature and Monte Carlo simulation, plus a 60-digit mpmath parity audit. Both are floating-point or data results outside the proof kernel.",
+  "out_of_scope_note": "E1 evaluates option pricers on observed equity and index option chains across 127 trading days. E2 evaluates M2GM-Reg on 58,438 synthetic contracts across 10 groups, with 350 instances from 3 Pillar 1 in-class terminal-mixture families and 608 from 7 external out-of-class continuous-time groups spanning 6 model families. E2 separately reports a 10,000-point Hamburger-cone self-test and a 68-case, 60-digit mpmath parity audit, both outside the Lean kernel.",
   "open_problems": [],
   "claims": [
     {
@@ -530,13 +530,13 @@
     },
     {
       "id": "E2",
-      "informal_statement": "Out-of-class numerical evaluation of `M2GM-Reg` across 10 stochastic-process families (`958` instances, `58,438` contracts: `svMeasure`, `jumpMeasure`, `multiScaleMeasure`, Heston, Bates, Variance-Gamma, Kou mixed-skew, Kou positive-skew, Rough Bergomi `H = 0.12`, SABR `beta = 0.5, rho = -0.7`), 10,000-point Hamburger-cone numerical self-test, and 68-case 60-digit `mpmath` Lean-to-Python parity audit (`< 1e-15`). Floating-point/quadrature simulation across continuous-time SDEs lies outside the Lean kernel (`outside_lean_class: external_compute_scale`).",
+      "informal_statement": "Synthetic numerical evaluation of `M2GM-Reg` across 10 benchmark groups (`958` total instances, `58,438` contracts: the 3 Pillar 1 in-class terminal-mixture families `svMeasure`, `jumpMeasure`, `multiScaleMeasure` = `350` instances plus 7 external out-of-class continuous-time benchmark groups spanning 6 named model families — Heston, Bates, Variance-Gamma, Kou mixed-skew, Kou positive-skew, Rough Bergomi `H = 0.12`, SABR `beta = 0.5, rho = -0.7` — = `608` out-of-class instances), 10,000-point Hamburger-cone numerical self-test, and 68-case 60-digit `mpmath` Lean-to-Python parity audit (`< 1e-15`). Floating-point/quadrature simulation across continuous-time SDEs lies outside the Lean kernel (`outside_lean_class: external_compute_scale`).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "is_main": true,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Prices for 958 instances (58,438 contracts) of 10 continuous-time models such as Heston, Bates and rough Bergomi come from floating-point Fourier/Lewis quadrature and Monte Carlo path simulation, plus a 60-digit mpmath parity check; certifying them would need verified quadrature and SDE simulation error bounds for each model, which the formalization does not contain."
+      "outside_lean_barrier": "Of 958 instances, 350 come from the three Pillar 1 terminal-mixture families and 608 come from seven external continuous-time groups. Lean proves structural properties of the three in-class families. E2 measures pricing errors on 61 strikes per instance using external numerical computations, including Fourier/Lewis quadrature and Monte Carlo simulation for external models. The cone self-test and high-precision parity audit also run outside the kernel."
     }
   ],
   "footgun_signoffs": [
