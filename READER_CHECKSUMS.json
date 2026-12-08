@@ -14,23 +14,23 @@
       "path": "FourMomentOptionPricing/fidelity.json",
       "source_sha256": "09e3b36700575579d8dc74ad4f4035a658ea47b5ef3381b4222dbbc1d4a7239a",
       "source_lines": 1057,
-      "reader_sha256": "0ce6ba222ceb218aedf46f2e2e6b753505a560ed1c5c35a5a781a92d2dd90e6e",
-      "reader_lines": 979,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "7e21308e3c4a4cf37e0fc5295f6e27ada12e76f63b356194e625d47b44110005",
+      "reader_lines": 980,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "FourMomentOptionPricing/receipt.json",
-      "source_sha256": "9c08acf870b1f32164e959503cb76984b5926f172b140487e3e5d3c05dced05c",
-      "source_lines": 11808,
-      "reader_sha256": "33460fe648b3161e588c46c5968f44815b8b8a7f71ce1dc1ed198ab6062cb82e",
+      "source_sha256": "933dd5f4075906fa93ce0e5be88b60ca2ff6b0de132239f252c2639dc2602899",
+      "source_lines": 11815,
+      "reader_sha256": "ebe1367d1937a516d094142ce4bf30018f47c8f919e4f4a7315afa3019510008",
       "reader_lines": 11788,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "961cb29d5608bfcb386cc55e8993efd8ca0d98ff35627a6dcd93557053745b15",
+      "source_sha256": "a04aec54cd68c77527902ddcd5865a2b021506c2b3de70e7058f7ee42367a6de",
       "source_lines": 82,
-      "reader_sha256": "74bffad470b743efd95e64043e47d942f1ae78942603df88ff9cae834923cca8",
+      "reader_sha256": "fa8aa5dbb1c8184e7958f2bc9414b1f37304ef83135c0f0115604ef20aa1e49f",
       "reader_lines": 125,
       "summary": "standalone reader metadata export; reader checksum note added"
     }

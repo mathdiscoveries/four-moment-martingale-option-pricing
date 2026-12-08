@@ -49,7 +49,12 @@ noncomputable def logM3 (μ : Measure ℝ) : ℝ :=
 noncomputable def logM4 (μ : Measure ℝ) : ℝ :=
   ∫ x, (x - logMean μ) ^ 4 ∂μ
 
-/-- Global static no-arbitrage axioms for a European call pricing surface `(S, K) ↦ C S K`. -/
+/-- Four weak one-maturity call-surface no-arbitrage axioms for `(S, K) ↦ C S K`:
+payoff bounds `max (S - K) 0 ≤ C S K ≤ S`, positive homogeneity, strike monotonicity, and
+strike convexity. Note that the weak upper bound `C S K ≤ S` permits the degenerate boundary
+surface `C(S, K) = S` (unlike explicit probability-measure expectations such as `callPrice μ`
+for an `IsMartingaleLaw μ`, which additionally satisfy distributional foundations and decay as
+`K → ∞`). -/
 def IsArbitrageFreeCall (C : ℝ → ℝ → ℝ) : Prop :=
   (∀ S K : ℝ, 0 < S → 0 < K → max (S - K) 0 ≤ C S K ∧ C S K ≤ S) ∧
   (∀ lam S K : ℝ, 0 < lam → 0 < S → 0 < K → C (lam * S) (lam * K) = lam * C S K) ∧

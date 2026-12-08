@@ -1316,11 +1316,11 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "FourMomentOptionPricing/Sanity.lean",
   "source_files": 351,
-  "sources_sha256": "10c9f4be705d5d4bc43776bebb4a1941264eee781e1cbb83dc4acb2f26a33247",
+  "sources_sha256": "53daee07c132e221b5ae5cd7bfcd09fde750df7c0f204f4ad802a8de60d6ebdb",
   "per_file_sha256": {
     "FourMomentOptionPricing.lean": "98b8ac99ca033f4051691ce28354144e1172cd18931f0733f5b7156df5fc944f",
     "FourMomentOptionPricing/CallAxioms.lean": "31bcb800635200747bc2395e6d8dcf3960251c11098eeb18fc4eea1275d52cfb",
-    "FourMomentOptionPricing/Defs.lean": "8afa5e46a323d3caa5191fba62722e5e2bffd70b8aeabfb5b8ad7546622af494",
+    "FourMomentOptionPricing/Defs.lean": "038bbfecd7fd42ad29009ea61f75acebed89d2b27209feaa4e28a51572565240",
     "FourMomentOptionPricing/DomWork/BumpWitness.lean": "a99ebae9a7e99d2c319cf92532e41e486fd0f9b8f2fe2f2d03c60c6eadc761a1",
     "FourMomentOptionPricing/DomWork/CallCurvature.lean": "7b203a7242c83a7a47bae68e343f5c247ed56fc9c81d727898c3910b1d4ff16e",
     "FourMomentOptionPricing/DomWork/CertCore.lean": "240cb6603b7e13b6e18ae9204164ed3a6a4b567b4afaff2d01c96e323d25da61",
@@ -1668,13 +1668,13 @@
     "FourMomentOptionPricing/MomentBands.lean": "2a6d10048e3681f315ba33116a49a134789adde065bbf23f7c0fcb18710b7f11",
     "FourMomentOptionPricing/OverlapAlgebra.lean": "c422ad3b67db6a1ede081af5705bc53ec992b3aae6c995c0c3e3805846d774b5",
     "FourMomentOptionPricing/Sanity.lean": "be0e05b56eb62d300d2154987daf039e9344a99df379172c9ca21a3cb337b666",
-    "FourMomentOptionPricing/Verify.lean": "998adccf9b337ed0537ee458d4e7c7d5c04b5befaf4c1440b8112c76aa10c133"
+    "FourMomentOptionPricing/Verify.lean": "e2d5f92dba142e0580bf727ee22cd47f5a5a764deae74b45a5504d30bb543882"
   },
   "inputs_sha256": {
-    "FourMomentOptionPricing/Verify.lean": "998adccf9b337ed0537ee458d4e7c7d5c04b5befaf4c1440b8112c76aa10c133",
+    "FourMomentOptionPricing/Verify.lean": "e2d5f92dba142e0580bf727ee22cd47f5a5a764deae74b45a5504d30bb543882",
     "FourMomentOptionPricing.lean": "98b8ac99ca033f4051691ce28354144e1172cd18931f0733f5b7156df5fc944f",
     "FourMomentOptionPricing/CallAxioms.lean": "31bcb800635200747bc2395e6d8dcf3960251c11098eeb18fc4eea1275d52cfb",
-    "FourMomentOptionPricing/Defs.lean": "8afa5e46a323d3caa5191fba62722e5e2bffd70b8aeabfb5b8ad7546622af494",
+    "FourMomentOptionPricing/Defs.lean": "038bbfecd7fd42ad29009ea61f75acebed89d2b27209feaa4e28a51572565240",
     "FourMomentOptionPricing/DomWork/BumpWitness.lean": "a99ebae9a7e99d2c319cf92532e41e486fd0f9b8f2fe2f2d03c60c6eadc761a1",
     "FourMomentOptionPricing/DomWork/CallCurvature.lean": "7b203a7242c83a7a47bae68e343f5c247ed56fc9c81d727898c3910b1d4ff16e",
     "FourMomentOptionPricing/DomWork/CertCore.lean": "240cb6603b7e13b6e18ae9204164ed3a6a4b567b4afaff2d01c96e323d25da61",
