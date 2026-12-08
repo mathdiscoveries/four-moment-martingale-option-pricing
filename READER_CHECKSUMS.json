@@ -3,26 +3,18 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "980ac8ca8c2370c517e77bdf310012ad96b050bb4974541d918678a119ee399a",
-      "source_lines": 10,
-      "reader_sha256": "a2d23ef8944bed1ae6d19588cff48ee3944ce08623d34d10017dedfd59b292be",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "FourMomentOptionPricing/fidelity.json",
       "source_sha256": "09e3b36700575579d8dc74ad4f4035a658ea47b5ef3381b4222dbbc1d4a7239a",
       "source_lines": 1057,
-      "reader_sha256": "7e21308e3c4a4cf37e0fc5295f6e27ada12e76f63b356194e625d47b44110005",
+      "reader_sha256": "5b50f41d6b34630ffa6bd572f4c87f58adab56685a94eeb2e7d6b1af5dbe5371",
       "reader_lines": 980,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "FourMomentOptionPricing/receipt.json",
-      "source_sha256": "933dd5f4075906fa93ce0e5be88b60ca2ff6b0de132239f252c2639dc2602899",
-      "source_lines": 11815,
-      "reader_sha256": "ebe1367d1937a516d094142ce4bf30018f47c8f919e4f4a7315afa3019510008",
+      "source_sha256": "00cf4cca4a89d6e371520d65d9f3af80e0974ea35b647184d9007e12bcbe8b4c",
+      "source_lines": 11817,
+      "reader_sha256": "116f99365fada52855145d967d6a3d2534550f87047c43e78f022ff48fa150ce",
       "reader_lines": 11788,
       "summary": "standalone reader metadata export"
     },

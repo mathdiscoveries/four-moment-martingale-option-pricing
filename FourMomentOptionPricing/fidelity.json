@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FourMomentOptionPricing",
   "spec_module": "Challenge",
-  "sources_sha256": "53daee07c132e221b5ae5cd7bfcd09fde750df7c0f204f4ad802a8de60d6ebdb",
+  "sources_sha256": "2957bf1b1c8f3213fffa208499fbb94289f5219417925808e0e487fc28e1359c",
   "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],
   "out_of_scope_note": "E1 and E2 are not formalized. E1 is an empirical benchmark on 127 trading days of HistoricalData.net equity option quotes. E2 is a synthetic stress suite over 10 stochastic-process families priced by Fourier quadrature and Monte Carlo simulation, plus a 60-digit mpmath parity audit. Both are floating-point or data results outside the proof kernel.",

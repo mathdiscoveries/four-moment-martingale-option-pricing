@@ -13,7 +13,7 @@ public import FourMomentOptionPricing.DomWork.JumpTreeHelpers
 # Verified Pure-Kernel Jump-MS Overlap Shard (`JumpShard_24`)
 
 Covers `t ∈ [0.647500, 0.654062]` (`74` Accept leaves, `43` Exclude leaves).
-Each leaf is kernel-verified independently via `by decide +kernel` and assembled via
+Each leaf is separately kernel-checked via `by decide +kernel` and assembled via
 `chk_splitT`/`chk_splitX`/`chk_splitV` (zero `native_decide`, zero `sorry`).
 -/
 

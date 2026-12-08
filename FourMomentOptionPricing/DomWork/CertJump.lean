@@ -44,7 +44,7 @@ public import FourMomentOptionPricing.DomWork.JumpShard_31
 /-!
 # Verified Pure-Kernel Jump-MS Overlap Certificate (`CertJump`)
 
-Combines `32` independently kernel-verified shards (`8189` Accept leaves, `4444` Exclude leaves;
+Combines `32` separately kernel-checked shards (`8189` Accept leaves, `4444` Exclude leaves;
 worst-case certified corner ratio `0.736065 < 0.75`, min net margin `7.561e-07`).
 -/
 
