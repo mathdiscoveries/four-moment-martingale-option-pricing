@@ -58,6 +58,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1016/0304-405X(76)90022-2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1080/00401706.1967.10490438",
       "relation": "references",
       "resource_type": "publication-article"

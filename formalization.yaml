@@ -72,6 +72,15 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Defines the classical Gaussian Black-Scholes call pricing baseline against which the four-moment martingale operators and dominance bounds are measured."
+  - title: "Option pricing when underlying stock returns are discontinuous"
+    authors:
+      - "Robert C. Merton"
+    id: "doi:10.1016/0304-405X(76)90022-2"
+    type: paper
+    location: "Journal of Financial Economics 3 (1976), no. 1-2, 125-144"
+    relationship: background
+    author_endorsement: n/a
+    note: "Origin of the jump-diffusion option-pricing model named in the jumpDrift docstring ('Merton-type'); jumpMeasure is a single-period one-jump Bernoulli simplification (fixed jump size J with probability p, Gaussian diffusion) used only as an InMarketClass benchmark family, not a formalization of Merton's Poisson model."
   - title: "Estimation in Mixtures of Two Normal Distributions"
     authors:
       - "A. Clifford Cohen"
@@ -80,7 +89,7 @@ sources:
     location: "Technometrics 9 (1967), no. 1, 15-28"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "Classical equal-variance two-normal moment-matching depressed cubic 2 u^3 + k_4 u = m_3^2 (full text paywalled; overlap verified from abstract and metadata only). On the nonzero-skew branch m_3 != 0 (skewJumpMeasure), main theorems C26/C27 (m2gmJumpMeasure_isMartingaleLaw, m2gmJumpMeasure_moments) independently prove in Lean this equal-variance four-moment match recentred to satisfy E[e^X] = 1 (whereas the symmetric leptokurtic branch m_3 = 0, k_4 > 0 uses unequal-variance symLeptoMeasure); coupled-cubic M2GM-Reg (m2gmRegMeasure) extends the unequal-variance regularization across the cone with proved negative-skew exponent and positive-skew linear-shift bounds."
+    note: "Classical equal-variance two-normal moment-matching depressed cubic 2 u^3 + k_4 u = m_3^2 (full text paywalled; overlap verified from abstract and metadata only). On the nonzero-skew branch m_3 != 0 (skewJumpMeasure), main theorem C27 (m2gmJumpMeasure_moments), with supporting lemma C26 (m2gmJumpMeasure_isMartingaleLaw), independently prove in Lean this equal-variance four-moment match recentred to satisfy E[e^X] = 1 (whereas the symmetric leptokurtic branch m_3 = 0, k_4 > 0 uses unequal-variance symLeptoMeasure); coupled-cubic M2GM-Reg (m2gmRegMeasure) extends the unequal-variance regularization across the cone with proved negative-skew exponent and positive-skew linear-shift bounds."
   - title: "Approximate Option Valuation for Arbitrary Stochastic Processes"
     authors:
       - "Robert Jarrow"
@@ -284,7 +293,7 @@ sources:
     location: "Multiscale Modeling & Simulation 15 (2017), no. 4, 1553-1583 (arXiv:1609.00139)"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Proposition 3.1 derives the identical equal-variance depressed cubic 2 u^3 + k_4 u = m_3^2 (e = v, q = m_3, eta = m_4, sigma_0 = -u); on the nonzero-skew branch m_3 != 0 (skewJumpMeasure), main theorems C26/C27 (m2gmJumpMeasure_isMartingaleLaw, m2gmJumpMeasure_moments) prove in Lean the equal-variance two-normal four-moment match of Prop. 3.1 recentred to satisfy E[e^X] = 1 (while the symmetric leptokurtic branch m_3 = 0, k_4 > 0 of m2gmJumpMeasure uses unequal-variance symLeptoMeasure). Section 3.3 notes high-velocity negligible-weight nodes near coincident velocity abscissas (singular denominator e - sigma^2 in the velocity difference; both Gaussian components share one common variance sigma^2 throughout) and introduces a sigma^2 limiter that sacrifices exact fourth-moment matching, contrasting directly with exact-moment unequal-variance coupled-cubic m2gmRegMeasure."
+    note: "Proposition 3.1 derives the identical equal-variance depressed cubic 2 u^3 + k_4 u = m_3^2 (e = v, q = m_3, eta = m_4, sigma_0 = -u); on the nonzero-skew branch m_3 != 0 (skewJumpMeasure), main theorem C27 (m2gmJumpMeasure_moments), with supporting lemma C26 (m2gmJumpMeasure_isMartingaleLaw), prove in Lean the equal-variance two-normal four-moment match of Prop. 3.1 recentred to satisfy E[e^X] = 1 (while the symmetric leptokurtic branch m_3 = 0, k_4 > 0 of m2gmJumpMeasure uses unequal-variance symLeptoMeasure). Section 3.3 notes high-velocity negligible-weight nodes near coincident velocity abscissas (singular denominator e - sigma^2 in the velocity difference; both Gaussian components share one common variance sigma^2 throughout) and introduces a sigma^2 limiter that sacrifices exact fourth-moment matching, contrasting directly with exact-moment unequal-variance coupled-cubic m2gmRegMeasure."
   - title: "Efficient and Accurate Simulation of the Stochastic-Alpha-Beta-Rho Model"
     authors:
       - "Jaehyuk Choi"
