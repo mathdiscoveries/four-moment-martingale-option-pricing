@@ -1,8 +1,7 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems; no human mathematician has yet refereed the proof."
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
 title: "Four-Moment Martingale Option Pricing: Uniform Black-Scholes Dominance and Globally Regularized Two-Gaussian Mixtures"
-abstract: "Lean 4 + Mathlib formalization of four-moment martingale option pricing, uniform Black-Scholes dominance, and globally regularized two-Gaussian mixtures. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

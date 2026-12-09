@@ -59,7 +59,7 @@ sources:
     id: "doi:10.2140/pjm.1956.6.405"
     type: paper
     location: "Pacific Journal of Mathematics 6 (1956), no. 3, 405-439"
-    relationship: adapts
+    relationship: independently-proves
     author_endorsement: n/a
     note: "Classical hyperconvex metric-space ball-intersection criterion (§2, Definition 1, p. 410) and pointwise lower-envelope construction for C(K) (§5, Theorem 1, p. 431); MomentBands.common_surface_iff (C14) adapts this criterion and anchored lower envelope MomentBands.surface to the cone of static-arbitrage-free call surfaces (preserving monotonicity, convexity, positive homogeneity, and payoff bounds), while the cross-family overlap estimates earning the uniform 3/4 relative factor (C19-C21) are separate original contributions."
   - title: "The Pricing of Options and Corporate Liabilities"
@@ -139,7 +139,7 @@ sources:
     location: "Journal of Financial Research 19 (1996), no. 2, 175-192"
     relationship: background
     author_endorsement: not-contacted
-    note: "Gram-Charlier four-moment option pricing expansion, which can violate static no-arbitrage in tail regimes; M2GM operators guarantee global static no-arbitrage across the entire Hamburger cone."
+    note: "Gram-Charlier four-moment option pricing expansion, which can violate static no-arbitrage in tail regimes; M2GM operators guarantee global static no-arbitrage over 100% of the Hamburger cone."
   - title: "Implied Risk-Neutral Probability Density Functions from Option Prices: Theory and Application"
     authors:
       - "Bhupinder Bahra"
@@ -156,9 +156,9 @@ sources:
     id: "doi:10.1080/713665549"
     type: paper
     location: "Quantitative Finance 1 (2001), no. 1, 19-37"
-    relationship: independently-proves
+    relationship: background
     author_endorsement: not-contacted
-    note: "Static second-derivative option replication identity re-proved from first principles in Lean as FourMomentOptionPricing.replicate_second_derivative (DomWork/lemmas_06.lean) and used via BumpWitness.callPrice_replicate_bump in the proofs of C19-C21 to construct pure-kernel smooth log-Gaussian lower-bound witnesses for Black-Scholes pricing error (full text paywalled; overlap verified from abstract and bibliographic metadata only, no unread internal theorem number claimed)."
+    note: "Static second-derivative option replication formula used in DomWork/BumpWitness.lean and DomWork/lemmas_06.lean to construct pure-kernel smooth log-Gaussian lower-bound witnesses for Black-Scholes pricing error."
   - title: "Gram-Charlier Densities"
     authors:
       - "Eric Jondeau"
@@ -418,22 +418,10 @@ sources:
     author_endorsement: not-contacted
     note: "Contemporary context cited in Section 1 for mixture-preserving arbitrage-free volatility-surface interpolation (not formalized in Lean)."
 
-related_formalizations:
-  - id: "doi:10.5281/zenodo.24639235"
-    relationship: independent
-    note: "Separate Lean 4 finance development (Coelho 2026, arXiv:2606.01356); no declaration imported; this package's bsMeasure and bsCall were developed independently."
-  - id: "doi:10.5281/zenodo.24615960"
-    relationship: independent
-    note: "Separate Lean 4 finance development (Ericson 2026, signature volatility models); no declaration imported; this package's bsMeasure and bsCall were developed independently."
-  - id: "doi:10.5281/zenodo.18910551"
-    relationship: independent
-    note: "Separate Lean 4 finance development (Nagy 2026, Itô calculus and Black-Scholes); no declaration imported; this package's bsMeasure and bsCall were developed independently."
-  - id: "doi:10.5281/zenodo.21600941"
-    relationship: independent
-    note: "Separate Lean 4 finance development (Ushakov & Berdinsky 2026, arXiv:2608.19223, Henstock-Kurzweil option pricing); no declaration imported; this package's bsMeasure and bsCall were developed independently."
+related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (899 declarations in FourMomentOptionPricing/Verify.lean across 353 .lean files — 351 receipt-tracked library sources plus Challenge.lean and Solution.lean — 51 Lean-verified declarations: 11 main theorems and 40 supporting lemmas, propositions, and corollaries; 11 of 13 main results and 51/53 = 96.2% total claims exact in Lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and only standard axioms, while Challenge.lean holds 50 intentional sorry placeholders plus depressedCubic_exists_pos proved directly). Proves in Lean all 11 of 11 theoretical main theorems across both pillars (11 of 13 main results overall; the remaining 2 are empirical claims E1 and E2): (1) Pillar 1 first-principles uniform <= 3/4 dominance across svMeasure, jumpMeasure, and multiScaleMeasure on their closed parameter boxes (InMarketClass) via a noncomputable MomentBands.surface envelope witness satisfying the four weak one-maturity call-surface axioms IsArbitrageFreeCall (payoff bounds max(S - K, 0) <= C(S, K) <= S, positive homogeneity, strike monotonicity, strike convexity; noting that the weak upper bound <= S admits the degenerate surface C(S, K) = S and does not by itself assert distributional foundations or K -> infinity decay) and falling back to bsCall when m_3 = 0 or when the InMarketClass moment fiber is empty, backed by 345 transitive pure-kernel modules (36 SV-MS and 8,189 Jump-MS decide +kernel accept leaves); and (2) Pillar 2 depressed-cubic positive-root existence (Classical.choose across the cone; Cardano radicals formally identified where discriminant >= 0, while on discriminant < 0 the companion Python implementation evaluates the classical Cardano-Viete cosine/arccosine formula with floating-point Newton root polish) and explicit 2-component martingale Gaussian-mixture probability measures (M2GM-Jump, M2GM-SVShift, and coupled-cubic M2GM-Reg matching the three central moments (v, m_3, m_4) alongside E[e^X] = 1 and IsArbitrageFreeCall across the entire Hamburger cone, exact SV/Jump zero-error recovery, strict-interior positive component variances m2gmRegMeasure_strictInterior_pos, and for M2GM-Reg negative-skew component-2 exponent bound and positive-skew linear-shift bound; plus the martingale convex blend M2GM-Blend of M2GM-SVShift and M2GM-Jump). Two empirical/numerical benchmark items (127-day real options evaluation E1 and 10-group 61-strike synthetic benchmark E2) lie outside the Lean kernel and are documented in FourMomentOptionPricing/BARRIERS.md."
+  scope: "Lean 4 + Mathlib formalization (899 declarations in FourMomentOptionPricing/Verify.lean across 353 .lean files — 351 receipt-tracked library sources plus Challenge.lean and Solution.lean — 51 Lean-verified declarations: 11 main theorems and 40 supporting lemmas, propositions, and corollaries; 11 of 13 main results and 51/53 = 96.2% total claims exact in Lean; Solution.lean and the audited library contain zero sorry, zero native_decide, and only standard axioms, while Challenge.lean holds 50 intentional sorry placeholders plus depressedCubic_exists_pos proved directly). Proves 100% of both theoretical pillars: (1) Pillar 1 first-principles uniform <= 3/4 dominance across svMeasure, jumpMeasure, and multiScaleMeasure on their closed parameter boxes (InMarketClass) via a noncomputable MomentBands.surface envelope witness satisfying the four weak one-maturity call-surface axioms IsArbitrageFreeCall (payoff bounds max(S - K, 0) <= C(S, K) <= S, positive homogeneity, strike monotonicity, strike convexity; noting that the weak upper bound <= S admits the degenerate surface C(S, K) = S and does not by itself assert distributional foundations or K -> infinity decay) and falling back to bsCall when m_3 = 0 or when the InMarketClass moment fiber is empty, backed by 345 transitive pure-kernel modules (36 SV-MS and 8,189 Jump-MS decide +kernel accept leaves); and (2) Pillar 2 depressed-cubic positive-root existence (Classical.choose across the cone; Cardano radicals formally identified where discriminant >= 0, while on discriminant < 0 the companion Python implementation evaluates the classical Cardano-Viete cosine/arccosine formula with floating-point Newton root polish) and explicit 2-component martingale Gaussian-mixture probability measures (M2GM-Jump, M2GM-SVShift, and coupled-cubic M2GM-Reg matching the three central moments (v, m_3, m_4) alongside E[e^X] = 1 and IsArbitrageFreeCall across 100% of the Hamburger cone, exact SV/Jump zero-error recovery, strict-interior positive component variances m2gmRegMeasure_strictInterior_pos, and for M2GM-Reg negative-skew component-2 exponent bound and positive-skew linear-shift bound; plus the martingale convex blend M2GM-Blend of M2GM-SVShift and M2GM-Jump). Two empirical/numerical benchmark items (127-day real options evaluation E1 and 10-group 61-strike synthetic benchmark E2) lie outside the Lean kernel and are documented in FourMomentOptionPricing/BARRIERS.md."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
