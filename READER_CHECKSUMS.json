@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": "FourMomentOptionPricing/fidelity.json",
@@ -20,10 +20,10 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "a04aec54cd68c77527902ddcd5865a2b021506c2b3de70e7058f7ee42367a6de",
-      "source_lines": 82,
-      "reader_sha256": "fa8aa5dbb1c8184e7958f2bc9414b1f37304ef83135c0f0115604ef20aa1e49f",
-      "reader_lines": 125,
+      "source_sha256": "e303ebfc828a165be13ed09e39c6337cce5baf644fef3d86f70f551f1ec7dbe1",
+      "source_lines": 83,
+      "reader_sha256": "702a480398275d99991a6f03df8281cb3109dca129228c36c9b458723f8a9d4f",
+      "reader_lines": 127,
       "summary": "standalone reader metadata export; reader checksum note added"
     }
   ]
