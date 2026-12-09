@@ -3,6 +3,7 @@
   "target": "FourMomentOptionPricing",
   "spec_module": "Challenge",
   "sources_sha256": "2957bf1b1c8f3213fffa208499fbb94289f5219417925808e0e487fc28e1359c",
+  "discipline": "econ-finance",
   "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],
   "out_of_scope_note": "E1 evaluates option pricers on observed equity and index option chains across 127 trading days. E2 evaluates M2GM-Reg on 58,438 synthetic contracts across 10 groups, with 350 instances from 3 Pillar 1 in-class terminal-mixture families and 608 from 7 external out-of-class continuous-time groups spanning 6 model families. E2 separately reports a 10,000-point Hamburger-cone self-test and a 68-case, 60-digit mpmath parity audit, both outside the Lean kernel.",
@@ -974,6 +975,1010 @@
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
       "justification": "The kernel type first assumes 0 < v. Thus v is nonzero wherever the strict premise m3 ^ 2 / v + v ^ 2 < m4 is used. This is the only division in the statement."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "FourMomentOptionPricing.bsMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Black–Scholes risk-neutral terminal log return, N(−v/2,v), in Challenge.lean §1 and the informal claim ledger C1/C5.",
+      "restrictions": [
+        "The forward gross return has mean one. The input is nonnegative total variance v = σ²T, including the point mass at zero for v = 0."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral Black-Scholes log-return measure `N(-v/2, v)` with `E[exp X] = 1`. -/\nnoncomputable def bsMeasure (v : NNReal) : Measure ℝ :=\n  gaussianReal (-(v : ℝ) / 2) v",
+        "/-- Exact continuous-time Black-Scholes European call price at total variance `v = σ² T`. -/"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.callPrice",
+      "discipline": "econ-finance",
+      "canonical_reference": "Risk-neutral expectation of a European call payoff in forward units, Challenge.lean §1 and the informal claim ledger C2/C4.",
+      "restrictions": [
+        "The undiscounted payoff uses forward units with r = 0. A finite expectation requires payoff integrability. The integral returns zero on a nonintegrable payoff.",
+        "A normalized martingale probability law supplies integrability. The formula also takes arbitrary measures."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "Undiscounted European call expectation `E[max(S e^X - K, 0)]` with `r = 0`. It is the genuine expectation only when the call payoff is integrable. For a nonintegrable payoff the integral returns 0. Every theorem except `callPrice_homog` applies `callPrice` to a law satisfying `IsMartingaleLaw` (where `E[e^X] = 1` makes the payoff integrable) or to a finite Gaussian mixture. `callPrice_homog` holds for every measure. Scaling `S` and `K` by `lam > 0` scales the payoff by `lam`, so integrability is unchanged, and in the nonintegrable case both sides are 0."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.bsCall",
+      "discipline": "econ-finance",
+      "canonical_reference": "Black–Scholes European call in forward units, including deterministic expiry, Challenge.lean §1 and the informal claim ledger C1–C5.",
+      "restrictions": [
+        "The discount factor is one in these units. Maturity and volatility enter only through nonnegative total variance σ²T. S and K are unrestricted real arguments in Lean."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral Black-Scholes log-return measure `N(-v/2, v)` with `E[exp X] = 1`. -/\nnoncomputable def bsMeasure (v : NNReal) : Measure ℝ :=\n  gaussianReal (-(v : ℝ) / 2) v",
+        "/-- Risk-neutral European call price in forward measure (`r = 0` WLOG by discounting). -/\nnoncomputable def callPrice (μ : Measure ℝ) (S K : ℝ) : ℝ :=\n  ∫ x, max (S * Real.exp x - K) 0 ∂μ\n\n/-- Exact continuous-time Black-Scholes European call price at total variance `v = σ² T`. -/\nnoncomputable def bsCall (S K : ℝ) (v : NNReal) : ℝ :=\n  callPrice (bsMeasure v) S K"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.logMean",
+      "discipline": "econ-finance",
+      "canonical_reference": "Population mean of the terminal log return X under its probability law, Challenge.lean §1 and the informal claim ledger C9–C11.",
+      "restrictions": [
+        "The function accepts arbitrary measures. Its usual finite population-moment interpretation uses a probability measure and a finite absolute log-return moment of order 1.",
+        "The Bochner integral of a nonintegrable integrand returns zero. Unit exponential moment alone does not ensure finite log moments."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.logVar",
+      "discipline": "econ-finance",
+      "canonical_reference": "Population variance of the terminal log return X under its probability law, Challenge.lean §1 and the informal claim ledger C9–C11.",
+      "restrictions": [
+        "The function accepts arbitrary measures. Its usual finite population-moment interpretation uses a probability measure and a finite absolute log-return moment of order 2.",
+        "The Bochner integral of a nonintegrable integrand returns zero. Unit exponential moment alone does not ensure finite log moments."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.logM3",
+      "discipline": "econ-finance",
+      "canonical_reference": "Population third central moment of the terminal log return X under its probability law, Challenge.lean §1 and the informal claim ledger C9–C11.",
+      "restrictions": [
+        "The function accepts arbitrary measures. Its usual finite population-moment interpretation uses a probability measure and a finite absolute log-return moment of order 3.",
+        "The Bochner integral of a nonintegrable integrand returns zero. Unit exponential moment alone does not ensure finite log moments."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.logM4",
+      "discipline": "econ-finance",
+      "canonical_reference": "Population fourth central moment of the terminal log return X under its probability law, Challenge.lean §1 and the informal claim ledger C9–C11.",
+      "restrictions": [
+        "The function accepts arbitrary measures. Its usual finite population-moment interpretation uses a probability measure and a finite absolute log-return moment of order 4.",
+        "The Bochner integral of a nonintegrable integrand returns zero. Unit exponential moment alone does not ensure finite log moments."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.IsArbitrageFreeCall",
+      "discipline": "econ-finance",
+      "canonical_reference": "The packet’s four weak static conditions on a European call at one maturity, Challenge.lean §1 and README.md, Scope, Pillar 1. The four conditions are a relaxation of representability by a terminal pricing law.",
+      "restrictions": [
+        "At strictly positive spot and strike it requires intrinsic/spot bounds, joint positive homogeneity, strike monotonicity and strike convexity. There is no cross-maturity test or large-strike decay condition, so even C(S,K)=S is admitted."
+      ],
+      "restriction_excerpts": [
+        "/-- Four weak one-maturity call-surface no-arbitrage axioms for `(S, K) ↦ C S K`:\npayoff bounds `max (S - K) 0 ≤ C S K ≤ S`, positive homogeneity, strike monotonicity, and\nstrike convexity. Note that the weak upper bound `C S K ≤ S` permits the degenerate boundary\nsurface `C(S, K) = S` (unlike explicit probability-measure expectations such as `callPrice μ`\nfor an `IsMartingaleLaw μ`, which additionally satisfy distributional foundations and decay as\n`K → ∞`). -/\ndef IsArbitrageFreeCall (C : ℝ → ℝ → ℝ) : Prop :=\n  (∀ S K : ℝ, 0 < S → 0 < K → max (S - K) 0 ≤ C S K ∧ C S K ≤ S) ∧\n  (∀ lam S K : ℝ, 0 < lam → 0 < S → 0 < K → C (lam * S) (lam * K) = lam * C S K) ∧\n  (∀ S K₁ K₂ : ℝ, 0 < S → 0 < K₁ → K₁ ≤ K₂ → C S K₂ ≤ C S K₁) ∧\n  (∀ S : ℝ, 0 < S → ConvexOn ℝ (Set.Ioi (0 : ℝ)) (fun K => C S K))"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.supPricingError",
+      "discipline": "econ-finance",
+      "canonical_reference": "Uniform absolute pricing error in strike, Challenge.lean §1 and the informal claim ledger C21/C37/C40.",
+      "restrictions": [
+        "The spot is fixed at one and strikes are strictly positive. The real supremum equals the worst absolute pricing error for a bounded error set and returns zero for an unbounded set."
+      ],
+      "restriction_excerpts": [
+        "The worst-case absolute call-price error over all positive strikes at spot `S = 1`. It equals that worst case only when the error set is bounded. For an unbounded error set the real supremum returns 0. In every theorem stating `supPricingError`, both compared surfaces lie between intrinsic value `max(1 - K, 0)` and spot `1` at spot 1, so the errors are bounded by 1."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.svMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Two-state uncertain-volatility terminal mixture, the first benchmark law in the informal claim ledger C6/C9 and Challenge.lean §1.",
+      "restrictions": [
+        "There are two equally weighted Gaussian log-return regimes, each with its own forward-martingale drift and variance v(1±η). Negative variance inputs are clipped to zero.",
+        "The benchmark describes 0 < η < 1. The ordinary moment formulas extend to v ≥ 0 and −1 ≤ η ≤ 1, while normalization holds even after clipping."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral Black-Scholes log-return measure `N(-v/2, v)` with `E[exp X] = 1`. -/\nnoncomputable def bsMeasure (v : NNReal) : Measure ℝ :=\n  gaussianReal (-(v : ℝ) / 2) v",
+        "/-- Family 1: 2-regime stochastic-volatility martingale mixture (`η ∈ (0, 1)`). -/\nnoncomputable def svMeasure (v η : ℝ) : Measure ℝ :=\n  ENNReal.ofReal (1 / 2) • bsMeasure (Real.toNNReal (v * (1 - η))) +\n  ENNReal.ofReal (1 / 2) • bsMeasure (Real.toNNReal (v * (1 + η)))",
+        "lemma svMeasure_isMartingaleLaw (v η : ℝ) :\n    IsMartingaleLaw (svMeasure v η) := by sorry",
+        "theorem svMeasure_moments {v η : ℝ} (hv : 0 ≤ v) (hη0 : -1 ≤ η) (hη1 : η ≤ 1) :\n    logMean (svMeasure v η) = -v / 2 ∧\n    logVar (svMeasure v η) = v + (v * η) ^ 2 / 4 ∧\n    logM3 (svMeasure v η) = -(3 / 2 : ℝ) * (v * η) ^ 2 ∧"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.jumpDrift",
+      "discipline": "econ-finance",
+      "canonical_reference": "One-period Bernoulli jump plus Gaussian noise. Challenge.lean:92–100, 365–366, 378–383. README.md:25, 50. The informal claim ledger C7, C10.",
+      "restrictions": [
+        "The compensator uses a Gaussian variance v0 ≥ 0 and probability 0 ≤ p ≤ 1. J is any real for normalization. The crash interpretation takes J < 0."
+      ],
+      "restriction_excerpts": [
+        "The compensator `-(v_0 / 2) - log((1 - p) + p e^J)` of the one-jump Gaussian mixture, whose Gaussian variance is `v_0` and which has at most one fixed log jump `J` with probability `p`. It is the martingale compensation for `v_0 >= 0` and probability weights `0 <= p <= 1`; the crash benchmark uses `J < 0`. The formula accepts all reals, uses `v_0` directly and applies the total `Real.log`, which returns `0` at `0` and, for a negative argument, the logarithm of the absolute value."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.jumpMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Gaussian terminal log return plus one independent Bernoulli log jump, the informal claim ledger C7/C10 and Challenge.lean §1.",
+      "restrictions": [
+        "The two components share diffusion variance v0 and differ by one fixed jump J. The crash convention has J < 0. Negative weights and negative variances are clipped individually, while the drift still uses raw p and v0.",
+        "The moment theorem takes v0 ≥ 0 and p ∈ [0,1] for arbitrary J. The stated normalization lemma uses p < 1."
+      ],
+      "restriction_excerpts": [
+        "/-- Exact martingale drift compensation for a 1-jump Merton-type Gaussian mixture. -/\nnoncomputable def jumpDrift (v0 p J : ℝ) : ℝ :=\n  -(v0 / 2) - Real.log ((1 - p) + p * Real.exp J)\n\n/-- Family 2: Asymmetric crash-jump martingale mixture (`J < 0`, `p ∈ (0, 1)`). -/\nnoncomputable def jumpMeasure (v0 p J : ℝ) : Measure ℝ :=\n  let c := jumpDrift v0 p J\n  ENNReal.ofReal (1 - p) • gaussianReal c (Real.toNNReal v0) +\n  ENNReal.ofReal p • gaussianReal (c + J) (Real.toNNReal v0)",
+        "lemma jumpMeasure_isMartingaleLaw {v0 p J : ℝ} (hv0 : 0 ≤ v0) (hp0 : 0 ≤ p) (hp1 : p < 1) :\n    IsMartingaleLaw (jumpMeasure v0 p J) := by sorry",
+        "theorem jumpMeasure_moments {v0 p J : ℝ} (hv0 : 0 ≤ v0) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :\n    logMean (jumpMeasure v0 p J) = jumpDrift v0 p J + p * J ∧"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.multiScaleDrift",
+      "discipline": "econ-finance",
+      "canonical_reference": "Negative log exponential moment of a three-regime Gaussian mixture, Challenge.lean §1 and the informal claim ledger C8/C11.",
+      "restrictions": [
+        "Regime weights are 1/2, 1/4, 1/4, raw shifts are 0, J, −J/2 and raw variances are v, v(1+η), v(1−η/2). Their nonnegativity holds for v ≥ 0 and −1 ≤ η ≤ 2.",
+        "The drift uses the raw variances even though the law clips negative variances. The stated normalization lemma uses 0 ≤ η ≤ 1."
+      ],
+      "restriction_excerpts": [
+        "/-- Exact martingale drift compensation for the 3-regime multi-scale SV + crash-jump mixture. -/\nnoncomputable def multiScaleDrift (v η J : ℝ) : ℝ :=\n  -Real.log (\n    (1 / 2 : ℝ) * Real.exp (v / 2) +\n    (1 / 4 : ℝ) * Real.exp (J + v * (1 + η) / 2) +\n    (1 / 4 : ℝ) * Real.exp (-(J / 2) + v * (1 - η / 2) / 2))\n\n/-- Family 3: 3-regime multi-scale stochastic-volatility + asymmetric crash-jump martingale law. -/\nnoncomputable def multiScaleMeasure (v η J : ℝ) : Measure ℝ :=\n  let c := multiScaleDrift v η J\n  ENNReal.ofReal (1 / 2) • gaussianReal c (Real.toNNReal v) +\n  ENNReal.ofReal (1 / 4) • gaussianReal (c + J) (Real.toNNReal (v * (1 + η))) +\n  ENNReal.ofReal (1 / 4) • gaussianReal (c - J / 2) (Real.toNNReal (v * (1 - η / 2)))",
+        "lemma multiScaleMeasure_isMartingaleLaw {v η J : ℝ} (hv : 0 ≤ v) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) :\n    IsMartingaleLaw (multiScaleMeasure v η J) := by sorry",
+        "theorem multiScaleMeasure_moments {v η J : ℝ} (hv : 0 ≤ v) (hη0 : -1 ≤ η) (hη1 : η ≤ 2) :"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.multiScaleMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Three-regime discrete normal mixture for terminal volatility and asymmetric jumps, Challenge.lean §1 and the informal claim ledger C8/C11.",
+      "restrictions": [
+        "Weights are fixed at 1/2, 1/4, 1/4, shifts at 0, J, −J/2 before the common drift, and variances at v, v(1+η), v(1−η/2). The law clips negative variances and the drift uses raw values.",
+        "For v ≥ 0 the moment formulas assume −1 ≤ η ≤ 2, the normalization lemma assumes 0 ≤ η ≤ 1, and the crash benchmark box imposes negative J."
+      ],
+      "restriction_excerpts": [
+        "/-- Exact martingale drift compensation for the 3-regime multi-scale SV + crash-jump mixture. -/\nnoncomputable def multiScaleDrift (v η J : ℝ) : ℝ :=\n  -Real.log (\n    (1 / 2 : ℝ) * Real.exp (v / 2) +\n    (1 / 4 : ℝ) * Real.exp (J + v * (1 + η) / 2) +\n    (1 / 4 : ℝ) * Real.exp (-(J / 2) + v * (1 - η / 2) / 2))\n\n/-- Family 3: 3-regime multi-scale stochastic-volatility + asymmetric crash-jump martingale law. -/\nnoncomputable def multiScaleMeasure (v η J : ℝ) : Measure ℝ :=\n  let c := multiScaleDrift v η J\n  ENNReal.ofReal (1 / 2) • gaussianReal c (Real.toNNReal v) +\n  ENNReal.ofReal (1 / 4) • gaussianReal (c + J) (Real.toNNReal (v * (1 + η))) +\n  ENNReal.ofReal (1 / 4) • gaussianReal (c - J / 2) (Real.toNNReal (v * (1 - η / 2)))",
+        "(∃ v η J : ℝ, (1 / 25 : ℝ) ≤ v ∧ v ≤ 1 ∧ (1 / 5 : ℝ) ≤ η ∧ η ≤ 4 / 5 ∧\n    (-1 / 2 : ℝ) ≤ J ∧ J ≤ -1 / 10 ∧ μ = multiScaleMeasure v η J)",
+        "lemma multiScaleMeasure_isMartingaleLaw {v η J : ℝ} (hv : 0 ≤ v) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) :\n    IsMartingaleLaw (multiScaleMeasure v η J) := by sorry",
+        "theorem multiScaleMeasure_moments {v η J : ℝ} (hv : 0 ≤ v) (hη0 : -1 ≤ η) (hη1 : η ≤ 2) :"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.InMarketClass",
+      "discipline": "econ-finance",
+      "canonical_reference": "Union of the three parametric terminal-law benchmark classes used in the C21 dominance bound, project.description and Challenge.lean §1.",
+      "restrictions": [
+        "Only SV, Bernoulli jump and multi-scale laws qualify. Their variance parameter lies in [1/25,1], spread when present in [1/5,4/5], jump weight when present in [1/20,1/5], and jump size when present in [−1/2,−1/10]."
+      ],
+      "restriction_excerpts": [
+        "/-- Realistic non-Gaussian continuous martingale market class spanning all three families. -/\ndef InMarketClass (μ : Measure ℝ) : Prop :=\n  (∃ v η : ℝ, (1 / 25 : ℝ) ≤ v ∧ v ≤ 1 ∧ (1 / 5 : ℝ) ≤ η ∧ η ≤ 4 / 5 ∧\n    μ = svMeasure v η) ∨\n  (∃ v0 p J : ℝ, (1 / 25 : ℝ) ≤ v0 ∧ v0 ≤ 1 ∧ (1 / 20 : ℝ) ≤ p ∧ p ≤ 1 / 5 ∧\n    (-1 / 2 : ℝ) ≤ J ∧ J ≤ -1 / 10 ∧ μ = jumpMeasure v0 p J) ∨\n  (∃ v η J : ℝ, (1 / 25 : ℝ) ≤ v ∧ v ≤ 1 ∧ (1 / 5 : ℝ) ≤ η ∧ η ≤ 4 / 5 ∧\n    (-1 / 2 : ℝ) ≤ J ∧ J ≤ -1 / 10 ∧ μ = multiScaleMeasure v η J)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.IsMartingaleLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Normalized one-period risk-neutral terminal log-return law. Challenge.lean:50–52, 125–129, 356–366. README.md:24. The informal claim ledger C4–C8.",
+      "restrictions": [
+        "The interpretation is one terminal real log-return under normalized pricing. The measure must be a probability measure, exp must be integrable, and its integral must equal 1. The predicate imposes no intermediate-date condition or polynomial-moment assumption."
+      ],
+      "restriction_excerpts": [
+        "A one-period risk-neutral condition on the law of a single real terminal log-return `X`: a probability measure under which `exp X` is integrable with `E[e^X] = 1`. There is no filtration, no conditional expectation at intermediate dates, and no requirement that `X` have polynomial moments."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.MomentBands.lowerPrices",
+      "discipline": "econ-finance",
+      "canonical_reference": "Anchored lower endpoints in the Aronszajn–Panitchpakdi pointwise ball-intersection construction, adapted to calls in the informal claim ledger C12–C14 and Challenge.lean §2.",
+      "restrictions": [
+        "At unit spot the set contains the intrinsic payoff and one lower endpoint Cᵢ(1,k)−rᵢ per surface. Each radius is constant across strikes. The band interpretation uses nonnegative radii."
+      ],
+      "restriction_excerpts": [
+        "variable {ι : Type*} (C : ι → ℝ → ℝ → ℝ) (r : ι → ℝ)\n\ndef lowerPrices (k : ℝ) : Set ℝ :=\n  insert (max (1 - k) 0) (Set.range (fun i => C i 1 k - r i))",
+        "theorem surface_fits {ι : Type*} {C : ι → ℝ → ℝ → ℝ} {r : ι → ℝ}\n    (hC : ∀ i, IsArbitrageFreeCall (C i)) (hr : ∀ i, 0 ≤ r i)\n    (h : ∀ i j k, 0 < k → C i 1 k - C j 1 k ≤ r i + r j) :\n    ∀ i k, 0 < k → |surface C r 1 k - C i 1 k| ≤ r i := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.MomentBands.lowerPrice",
+      "discipline": "econ-finance",
+      "canonical_reference": "Largest anchored lower endpoint at a fixed strike, the normalized lower-envelope price in Challenge.lean §2 and the informal claim ledger C12–C14.",
+      "restrictions": [
+        "At unit spot the intrinsic payoff is included along with every lowered candidate, even for an empty index type. An unbounded candidate set gives zero, which can be below the intrinsic anchor.",
+        "For weakly arbitrage-free input surfaces and nonnegative radii, the upper bound of one is guaranteed at positive strikes. The helper also accepts nonpositive strikes, where the axioms impose no such bound."
+      ],
+      "restriction_excerpts": [
+        "The supremum of the intrinsic value `max(1 - k, 0)` and the lowered candidate prices `C i 1 k - r i`. It is an envelope only when the candidates are bounded above. For an unbounded family the real supremum returns 0. `surface_free`, `surface_fits` and `common_surface_iff` assume every `C i` satisfies `IsArbitrageFreeCall` and every `r i >= 0`, so at every positive strike `k > 0` the candidates are bounded above by 1. The axioms do not restrict `C i 1 k` at strikes `k <= 0`, where `lowerPrice` can take the zero default. These theorems use the envelope only at positive strikes."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.MomentBands.surface",
+      "discipline": "econ-finance",
+      "canonical_reference": "Anchored lower envelope of unit-spot call-price bands and its homogeneous lift. Challenge.lean:71–81, 135–143, 394–406. README.md:20, 26, 48. The informal claim ledger C12–C14.",
+      "restrictions": [
+        "The ordinary finite envelope at k = K/S requires bounded-above candidates. The four weak call axioms concern S > 0 and K > 0 and are guaranteed for weakly arbitrage-free inputs and nonnegative radii. Fitting every unit-spot band also requires pairwise overlap for every positive normalized strike. A representing law and strike-tail decay are not guaranteed."
+      ],
+      "restriction_excerpts": [
+        "The lift `S * lowerPrice(K / S)` of the unit-spot envelope. At `S = 0` field division and the prefactor give `0`. The financial assertions concern positive `S` and `K`, input surfaces satisfying the four weak axioms, and nonnegative radii. Fitting all bands also needs pairwise overlap at each positive normalized strike, and the result can be a weak surface without any representing law.",
+        "The supremum of the intrinsic value `max(1 - k, 0)` and the lowered candidate prices `C i 1 k - r i`. It is an envelope only when the candidates are bounded above. For an unbounded family the real supremum returns 0. `surface_free`, `surface_fits` and `common_surface_iff` assume every `C i` satisfies `IsArbitrageFreeCall` and every `r i >= 0`, so at every positive strike `k > 0` the candidates are bounded above by 1. The axioms do not restrict `C i 1 k` at strikes `k <= 0`, where `lowerPrice` can take the zero default. These theorems use the envelope only at positive strikes."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.VolatilityParams",
+      "discipline": "econ-finance",
+      "canonical_reference": "Closed parameter box for the two-state volatility benchmark, the informal claim ledger C15 and Challenge.lean §2.",
+      "restrictions": [
+        "The allowed parameters are v ∈ [1/25,1] and η ∈ [1/5,4/5], including all endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1\nabbrev SpreadParam := Set.Icc (1 / 5 : ℝ) (4 / 5)",
+        "structure VolatilityParams where\n  v : VarianceParam\n  η : SpreadParam"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.JumpParams",
+      "discipline": "econ-finance",
+      "canonical_reference": "Closed parameter box for the Bernoulli jump benchmark, the informal claim ledger C16 and Challenge.lean §2.",
+      "restrictions": [
+        "The allowed parameters are v₀ ∈ [1/25,1], p ∈ [1/20,1/5] and J ∈ [−1/2,−1/10], including all endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1",
+        "abbrev WeightParam := Set.Icc (1 / 20 : ℝ) (1 / 5)\nabbrev JumpParam := Set.Icc (-1 / 2 : ℝ) (-1 / 10)",
+        "structure JumpParams where\n  v : VarianceParam\n  p : WeightParam\n  J : JumpParam"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.MultiParams",
+      "discipline": "econ-finance",
+      "canonical_reference": "Closed parameter box for the three-regime multi-scale benchmark, the informal claim ledger C17 and Challenge.lean §2.",
+      "restrictions": [
+        "The allowed parameters are v ∈ [1/25,1], η ∈ [1/5,4/5] and J ∈ [−1/2,−1/10], including all endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1\nabbrev SpreadParam := Set.Icc (1 / 5 : ℝ) (4 / 5)",
+        "abbrev JumpParam := Set.Icc (-1 / 2 : ℝ) (-1 / 10)",
+        "structure MultiParams where\n  v : VarianceParam\n  η : SpreadParam\n  J : JumpParam"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.VolatilityParams.law",
+      "discipline": "econ-finance",
+      "canonical_reference": "Parameter-to-terminal-law map for the two-state volatility benchmark in the informal claim ledger C15 and Challenge.lean §§1–2.",
+      "restrictions": [
+        "Only the closed box v ∈ [1/25,1] and η ∈ [1/5,4/5] is admitted. It selects the equal-weight mixture of two compensated Gaussians."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1\nabbrev SpreadParam := Set.Icc (1 / 5 : ℝ) (4 / 5)",
+        "structure VolatilityParams where\n  v : VarianceParam\n  η : SpreadParam",
+        "/-- Family 1: 2-regime stochastic-volatility martingale mixture (`η ∈ (0, 1)`). -/\nnoncomputable def svMeasure (v η : ℝ) : Measure ℝ :=\n  ENNReal.ofReal (1 / 2) • bsMeasure (Real.toNNReal (v * (1 - η))) +\n  ENNReal.ofReal (1 / 2) • bsMeasure (Real.toNNReal (v * (1 + η)))",
+        "noncomputable def VolatilityParams.law (a : VolatilityParams) := svMeasure a.v a.η",
+        "/-- Risk-neutral Black-Scholes log-return measure `N(-v/2, v)` with `E[exp X] = 1`. -/\nnoncomputable def bsMeasure (v : NNReal) : Measure ℝ :=\n  gaussianReal (-(v : ℝ) / 2) v"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.JumpParams.law",
+      "discipline": "econ-finance",
+      "canonical_reference": "Parameter-to-terminal-law map for the Bernoulli jump benchmark in the informal claim ledger C16 and Challenge.lean §§1–2.",
+      "restrictions": [
+        "Only the closed box v₀ ∈ [1/25,1], p ∈ [1/20,1/5] and J ∈ [−1/2,−1/10] is admitted. It selects the shared-variance, one-jump Gaussian mixture."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1",
+        "abbrev WeightParam := Set.Icc (1 / 20 : ℝ) (1 / 5)\nabbrev JumpParam := Set.Icc (-1 / 2 : ℝ) (-1 / 10)",
+        "structure JumpParams where\n  v : VarianceParam\n  p : WeightParam\n  J : JumpParam",
+        "/-- Family 2: Asymmetric crash-jump martingale mixture (`J < 0`, `p ∈ (0, 1)`). -/\nnoncomputable def jumpMeasure (v0 p J : ℝ) : Measure ℝ :=\n  let c := jumpDrift v0 p J\n  ENNReal.ofReal (1 - p) • gaussianReal c (Real.toNNReal v0) +\n  ENNReal.ofReal p • gaussianReal (c + J) (Real.toNNReal v0)",
+        "noncomputable def JumpParams.law (a : JumpParams) := jumpMeasure a.v a.p a.J"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.MultiParams.law",
+      "discipline": "econ-finance",
+      "canonical_reference": "Parameter-to-terminal-law map for the three-regime multi-scale benchmark in the informal claim ledger C17 and Challenge.lean §§1–2.",
+      "restrictions": [
+        "Only the closed box v ∈ [1/25,1], η ∈ [1/5,4/5] and J ∈ [−1/2,−1/10] is admitted. It selects the fixed 1/2, 1/4, 1/4 mixture with linked shifts and variances."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1\nabbrev SpreadParam := Set.Icc (1 / 5 : ℝ) (4 / 5)",
+        "abbrev JumpParam := Set.Icc (-1 / 2 : ℝ) (-1 / 10)",
+        "structure MultiParams where\n  v : VarianceParam\n  η : SpreadParam\n  J : JumpParam",
+        "/-- Family 3: 3-regime multi-scale stochastic-volatility + asymmetric crash-jump martingale law. -/\nnoncomputable def multiScaleMeasure (v η J : ℝ) : Measure ℝ :=\n  let c := multiScaleDrift v η J\n  ENNReal.ofReal (1 / 2) • gaussianReal c (Real.toNNReal v) +\n  ENNReal.ofReal (1 / 4) • gaussianReal (c + J) (Real.toNNReal (v * (1 + η))) +\n  ENNReal.ofReal (1 / 4) • gaussianReal (c - J / 2) (Real.toNNReal (v * (1 - η / 2)))",
+        "noncomputable def MultiParams.law (a : MultiParams) := multiScaleMeasure a.v a.η a.J"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.signature",
+      "discipline": "econ-finance",
+      "canonical_reference": "Second, third and fourth cumulants of the log return, used for within-family identification in the informal claim ledger C15–C18 and Challenge.lean §2.",
+      "restrictions": [
+        "The signature consists of unstandardized cumulants of orders two through four. Its population interpretation uses a probability law with finite fourth absolute log moment. The component integrals return zero on nonintegrable inputs."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite.",
+        "The cumulant triple `(v, m_3, k_4 = m_4 - 3 v^2)`. It is the genuine cumulant triple for a probability measure with a finite fourth absolute log-return moment.",
+        "Every theorem applies `signature`, `radius` and `compatible` only to the laws of the three benchmark families on their closed parameter boxes (`VolatilityParams`, `JumpParams`, `MultiParams`). These laws are finite Gaussian mixtures, so all absolute moments are finite, every call payoff is integrable and the strike errors are bounded."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.radius",
+      "discipline": "econ-finance",
+      "canonical_reference": "Slack radius equal to three quarters of the matched-variance Black–Scholes uniform error, the informal claim ledger C19–C21 and Challenge.lean §2.",
+      "restrictions": [
+        "The radius is three quarters of the worst absolute call-price error against the matched-variance Black–Scholes call, evaluated at unit spot over positive strikes.",
+        "Calibration as a variance-matched price comparison uses finite log variance and integrable calls with bounded errors. Divergent variance selects the zero-variance baseline and an unbounded error set yields zero."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite.",
+        "The worst-case absolute call-price error over all positive strikes at spot `S = 1`. It equals that worst case only when the error set is bounded. For an unbounded error set the real supremum returns 0. In every theorem stating `supPricingError`, both compared surfaces lie between intrinsic value `max(1 - K, 0)` and spot `1` at spot 1, so the errors are bounded by 1.",
+        "The matched-variance Black-Scholes radius `3/4 * supPricingError`. It is the genuine radius when the log variance is finite, the call payoff is integrable at every positive strike, and the strike errors are bounded. A law with divergent log variance would select the zero-variance Black-Scholes baseline."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.compatible",
+      "discipline": "econ-finance",
+      "canonical_reference": "Pairwise uniform-error band overlap test in the Aronszajn–Panitchpakdi criterion, the informal claim ledger C14/C19/C20 and Challenge.lean §2.",
+      "restrictions": [
+        "Both laws are evaluated at unit spot over positive strikes, using each law’s own three-quarter variance-matched Black–Scholes error radius.",
+        "The predicate accepts arbitrary measures. Its pricing interpretation uses probability laws with finite log variance, integrable call payoffs and bounded strike errors for each law. Equal signatures are a hypothesis of the two benchmark certificates, and the band test itself uses no fourth moment."
+      ],
+      "restriction_excerpts": [
+        "Lean's Bochner integral and real supremum are total functions. The integral of a nonintegrable function is `0`, and `sSup` of a set that is not bounded above is `0`. The definitions below accept arbitrary measures or surfaces, so they match the usual finance notion only on the domains stated here.",
+        "Undiscounted European call expectation `E[max(S e^X - K, 0)]` with `r = 0`. It is the genuine expectation only when the call payoff is integrable. For a nonintegrable payoff the integral returns 0. Every theorem except `callPrice_homog` applies `callPrice` to a law satisfying `IsMartingaleLaw` (where `E[e^X] = 1` makes the payoff integrable) or to a finite Gaussian mixture. `callPrice_homog` holds for every measure. Scaling `S` and `K` by `lam > 0` scales the payoff by `lam`, so integrability is unchanged, and in the nonintegrable case both sides are 0.",
+        "The log-return mean and the second, third and fourth central moments. They are the usual moments only for a probability measure with a finite absolute log-return moment of the matching order (1, 2, 3 or 4). For a nonintegrable integrand the integral returns 0. A martingale law can have infinite log variance, so `E[e^X] = 1` alone does not supply these moments. Every theorem applies them to the benchmark families or to finite Gaussian mixtures, where all absolute moments are finite.",
+        "The worst-case absolute call-price error over all positive strikes at spot `S = 1`. It equals that worst case only when the error set is bounded. For an unbounded error set the real supremum returns 0. In every theorem stating `supPricingError`, both compared surfaces lie between intrinsic value `max(1 - K, 0)` and spot `1` at spot 1, so the errors are bounded by 1.",
+        "The matched-variance Black-Scholes radius `3/4 * supPricingError`. It is the genuine radius when the log variance is finite, the call payoff is integrable at every positive strike, and the strike errors are bounded. A law with divergent log variance would select the zero-variance Black-Scholes baseline.",
+        "The band-overlap predicate. It uses only the unit-spot call prices and the radii of the two laws, so it has its finance meaning when each law meets the `callPrice` and `radius` conditions above. It uses no fourth moments. The certificate theorems `sv_ms_compatible` and `jump_ms_compatible` add the hypothesis that the two signatures are equal.",
+        "Every theorem applies `signature`, `radius` and `compatible` only to the laws of the three benchmark families on their closed parameter boxes (`VolatilityParams`, `JumpParams`, `MultiParams`). These laws are finite Gaussian mixtures, so all absolute moments are finite, every call payoff is integrable and the strike errors are bounded."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.depressedCubic",
+      "discipline": "econ-finance",
+      "canonical_reference": "Evaluation of a real depressed cubic in the sign convention au³+bu−c, Challenge.lean §3 and the informal claim ledger C22.",
+      "restrictions": [],
+      "restriction_excerpts": [
+        "def depressedCubic (a b c u : ℝ) : ℝ :=\n  a * u ^ 3 + b * u - c"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact"
+    },
+    {
+      "decl": "FourMomentOptionPricing.depressedCubicRoot",
+      "discipline": "econ-finance",
+      "canonical_reference": "Distinguished positive root of au³+bu=c, with the real Cardano formula in the informal claim ledger C22–C23 and Challenge.lean §§3/5.",
+      "restrictions": [
+        "The selector requires a > 0 and c > 0, with arbitrary real b. It uses classical choice and returns zero otherwise, even if a positive root exists.",
+        "The stated real Cardano radical identity additionally requires (c/(2a))²+(b/(3a))³ ≥ 0. A negative discriminant expression leaves the choice definition in force."
+      ],
+      "restriction_excerpts": [
+        "lemma depressedCubic_exists_pos {a : ℝ} (ha : 0 < a) (b : ℝ) {c : ℝ} (hc : 0 < c) :\n    ∃ u : ℝ, 0 < u ∧ depressedCubic a b c u = 0 := by",
+        "noncomputable def depressedCubicRoot (a b c : ℝ) : ℝ :=\n  if h : 0 < a ∧ 0 < c then\n    Classical.choose (depressedCubic_exists_pos h.1 b h.2)\n  else 0",
+        "theorem depressedCubicRoot_eq_cardano {a b c : ℝ} (ha : 0 < a) (hc : 0 < c)\n    (hΔ : 0 ≤ (c / (2 * a)) ^ 2 + (b / (3 * a)) ^ 3) :\n    let A := c / (2 * a)\n    let B := b / (3 * a)\n    let Δ := A ^ 2 + B ^ 3\n    depressedCubicRoot a b c = realCbrt (A + Real.sqrt Δ) + realCbrt (A - Real.sqrt Δ) := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.realCbrt",
+      "discipline": "econ-finance",
+      "canonical_reference": "The signed real cube root used in Cardano’s formula, the informal claim ledger C23 and Challenge.lean §3.",
+      "restrictions": [],
+      "restriction_excerpts": [
+        "noncomputable def realCbrt (x : ℝ) : ℝ :=\n  if x < 0 then -((-x) ^ ((1 : ℝ) / 3)) else x ^ ((1 : ℝ) / 3)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact"
+    },
+    {
+      "decl": "FourMomentOptionPricing.mix2Drift",
+      "discipline": "econ-finance",
+      "canonical_reference": "Negative log exponential moment at one of a two-normal mixture, the common risk-neutral recentering in the informal claim ledger C24/C25 and Challenge.lean §3.",
+      "restrictions": [
+        "The second component has probability p ∈ [0,1]. Both variances are clipped at zero before exponentiation. Outside the weight interval the signed sum inside total Real.log need not be positive. At a zero log argument Real.log returns zero, and for a negative argument it takes the logarithm of the absolute value."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def mix2Drift (p μ₁ μ₂ v₁ v₂ : ℝ) : ℝ :=\n  -Real.log ((1 - p) * Real.exp (μ₁ + (Real.toNNReal v₁ : ℝ) / 2) +\n    p * Real.exp (μ₂ + (Real.toNNReal v₂ : ℝ) / 2))",
+        "theorem mix2Martingale_isMartingaleLaw {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)\n    (μ₁ μ₂ v₁ v₂ : ℝ) :\n    IsMartingaleLaw (mix2Martingale p μ₁ μ₂ v₁ v₂) := by sorry\n\ntheorem mix2Martingale_moments {p μ₁ μ₂ v₁ v₂ : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)\n    (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) (hcenter : (1 - p) * μ₁ + p * μ₂ = 0) :"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.mix2Martingale",
+      "discipline": "econ-finance",
+      "canonical_reference": "Risk-neutral terminal two-normal mixture with a common martingale shift, Ritchey’s discrete-mixture setting as specialized in the informal claim ledger C24/C25.",
+      "restrictions": [
+        "Weights are 1−p and p. The law is normalized for p ∈ [0,1], with endpoints allowed. Outside that interval negative measure weights are clipped and total mass exceeds one.",
+        "Both component variances are clipped at zero in the law and its drift. The formulas using raw variances require v₁,v₂ ≥ 0 and centered raw shifts."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def mix2Drift (p μ₁ μ₂ v₁ v₂ : ℝ) : ℝ :=\n  -Real.log ((1 - p) * Real.exp (μ₁ + (Real.toNNReal v₁ : ℝ) / 2) +\n    p * Real.exp (μ₂ + (Real.toNNReal v₂ : ℝ) / 2))\n\nnoncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "theorem mix2Martingale_isMartingaleLaw {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)\n    (μ₁ μ₂ v₁ v₂ : ℝ) :\n    IsMartingaleLaw (mix2Martingale p μ₁ μ₂ v₁ v₂) := by sorry\n\ntheorem mix2Martingale_moments {p μ₁ μ₂ v₁ v₂ : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)\n    (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) (hcenter : (1 - p) * μ₁ + p * μ₂ = 0) :\n    logMean (mix2Martingale p μ₁ μ₂ v₁ v₂) = mix2Drift p μ₁ μ₂ v₁ v₂ ∧\n    logVar (mix2Martingale p μ₁ μ₂ v₁ v₂) = (1 - p) * (μ₁ ^ 2 + v₁) + p * (μ₂ ^ 2 + v₂) ∧"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.symLeptoMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Symmetric common-mean Gaussian variance mixture for a martingale log return with variance v, third central moment 0 and fourth cumulant k4. Packet references: The informal claim ledger C24–C25, C27, C29, C32 and C48.",
+      "restrictions": [
+        "The symmetric leptokurtic fit requires v > 0, k4 > 0, 0 < p < 1 and v - pΔ ≥ 0, where Δ = sqrt(k4/(3p(1-p))). Equivalently, on this positive domain, p ≤ 3v²/(3v²+k4). Equality gives an exact fit with a point mass as the first component. Two positive component variances require strict inequality.",
+        "For every real triple, take Δ = 0 if the denominator is zero or the quotient is nonpositive, and its usual positive square root otherwise. Set a = max(v-pΔ,0), b = max(v+(1-p)Δ,0), D = (1-p)exp(a/2)+p exp(b/2), and c = -log|D| for D ≠ 0, c = 0 for D = 0. The measure is max(1-p,0) N(c,a) + max(p,0) N(c,b), with N(c,0) the point mass at c.",
+        "It is a probability and martingale law exactly for p in [0,1]. At either endpoint, or for interior p and k4 ≤ 0, it is N(-t/2,t) with t = max(v,0). For interior p and k4 > 0 an infeasible lower variance is clipped; if both raw variances are nonpositive the result is the point mass at 0. For exterior p only one Gaussian survives, with mass 1-p for p < 0 or p for p > 1. Its drift still uses both signed coefficients, including when k4 < 0 makes Δ positive."
+      ],
+      "restriction_excerpts": [
+        "The symmetric leptokurtic two-Gaussian law with free weight `p`, for `v > 0`, `k_4 > 0`, `0 < p < 1` and `Delta = sqrt(k_4 / (3 p (1 - p)))`. It matches `(v, 0, 3 v^2 + k_4)` only under the feasibility condition `v - p Delta >= 0`, equivalently `p <= 3 v^2 / (3 v^2 + k_4)`. Otherwise the negative component variance is clipped to 0 by `Real.toNNReal`.",
+        "Let `Delta` be Lean's root, which is 0 when the denominator `3 p (1 - p)` is zero or the radicand is nonpositive. Let `a = max(v - p Delta, 0)` and `b = max(v + (1 - p) Delta, 0)`, and let `c = -Real.log((1 - p) exp(a / 2) + p exp(b / 2))`, where Lean's `Real.log` takes the absolute value and returns 0 at 0. The result is `max(1 - p, 0) N(c, a) + max(p, 0) N(c, b)`, where `N(c, 0)` is a point mass.",
+        "At `p = 0` or `p = 1` it is the single Gaussian `N(-t / 2, t)` with `t = max(v, 0)`.",
+        "For `0 < p < 1` and `k_4 <= 0` it is the same Gaussian.",
+        "For `p < 0` or `p > 1` its total mass is `1 - p` or `p`, which is greater than 1, so it is not a probability measure.",
+        "For `k_4 < 0` and `p` outside `[0, 1]` the radicand is positive, and the drift uses the signed coefficients.",
+        "`m2gmJumpMeasure` uses `p = 3 v^2 / (3 v^2 + 2 k_4)`, which gives `p Delta = v / sqrt 2`.",
+        "`m2gmMeasure` uses `p = 1/2` with `k_4 <= 3 v^2`, which gives `p Delta = sqrt(k_4 / 3) <= v`.",
+        "The symmetric branch of `m2gmRegMeasure` uses the quadratic-root weight `p = 1 / (1 + s^2)`, where `r = sqrt(3 k_4) / v` and `s = (sqrt(r^2 + 4) + r) / 2`. This gives `p Delta = v (1 - 1/s^2) / 3 < v`."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.symPlatyMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Symmetric platykurtic equal-weight, equal-variance two-normal moment fit, Challenge.lean §3 and the informal claim ledger C27/C29/C48.",
+      "restrictions": [
+        "Used at m₃ = 0, v > 0 and −2v² ≤ κ₄ < 0. It uses two nonnegative real square roots and may have zero common variance at the lower cone boundary. Outside its branch, square roots and clipped variances still define a measure."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "noncomputable def symPlatyMeasure (v k4 : ℝ) : Measure ℝ :=\n  let u := Real.sqrt (-k4 / 2)\n  let s := Real.sqrt u\n  mix2Martingale (1 / 2) (-s) s (v - u) (v - u)",
+        "noncomputable def m2gmJumpMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewJumpMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)\n  else if 0 < k4 then symLeptoMeasure v k4 (3 * v ^ 2 / (3 * v ^ 2 + 2 * k4))\n  else symPlatyMeasure v k4",
+        "theorem m2gmJumpMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmJumpMeasure v m3 m4) = v ∧\n    logM3 (m2gmJumpMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmJumpMeasure v m3 m4) = m4 := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.skewJumpMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Equal-variance two-normal four-moment inversion of Cohen and Gaussian EQMOM, followed by martingale recentering, README.md antecedents and the informal claim ledger C26/C27.",
+      "restrictions": [
+        "The branch takes v > 0, nonzero m₃ and κ₄ = m₄−3v² on the Hamburger cone. It selects the positive root of 2u³+κ₄u=m₃² and the smaller weight p using nonnegative real square roots.",
+        "The separation carries the sign of m₃ and both components have variance v−u, which can be zero at the boundary. The underlying root, divisions and variance clips are total off-domain."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def depressedCubicRoot (a b c : ℝ) : ℝ :=\n  if h : 0 < a ∧ 0 < c then\n    Classical.choose (depressedCubic_exists_pos h.1 b h.2)\n  else 0",
+        "noncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "noncomputable def skewJumpMeasure (v k4 m3 : ℝ) : Measure ℝ :=\n  let u := depressedCubicRoot 2 k4 (m3 ^ 2)\n  let v0 := v - u\n  let q := u ^ 3 / (4 * u ^ 3 + m3 ^ 2)\n  let p := (1 - Real.sqrt (1 - 4 * q)) / 2\n  let sgn : ℝ := if m3 < 0 then -1 else 1\n  let d := sgn * Real.sqrt (u / q)\n  mix2Martingale p (-p * d) ((1 - p) * d) v0 v0",
+        "noncomputable def m2gmJumpMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewJumpMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)",
+        "theorem m2gmJumpMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmJumpMeasure v m3 m4) = v ∧\n    logM3 (m2gmJumpMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmJumpMeasure v m3 m4) = m4 := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.skewSVMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Equal-weight shifted two-Gaussian log-return law targeting variance v, third central moment m3 and fourth cumulant k4 = m4 - 3v², with E[exp X] = 1. See README.md, Domain-Modeling Conventions, and Challenge.lean lines 218–233, 253–257 and 269–276.",
+      "restrictions": [
+        "At m3 ≠ 0 and any real k4, u is the unique positive root of 6u³ + 3k4·u = m3². Set s = √u and h = m3/(3s). The supplied moments match exactly iff v ≥ u + |h|, which implies v > 0. Equality allows one zero component variance. The caller uses this helper exactly on that nonzero-skew feasible branch.",
+        "For every real input the law is ½N(d−s,a) + ½N(d+s,b), with a = max(v−u−h,0), b = max(v−u+h,0), d = −log((exp(−s+a/2) + exp(s+b/2))/2), and N(x,0) the unit atom at x. For m3 ≠ 0 and v < u + |h|, one or both raw variances are negative. The output variance u + (a+b)/2 strictly exceeds v. The clipped drift still ensures E[exp X] = 1.",
+        "At m3 = 0 the selector defaults to u = 0 and total division gives h = 0 with s = 0. For all k4 the result is N(−t/2,t), t = max(v,0), hence the unit atom at 0 for v ≤ 0. This fits the target moments iff v ≥ 0 and k4 = 0. The caller bypasses the helper at zero skew."
+      ],
+      "restriction_excerpts": [
+        "For `v > 0`, `m_3 != 0` and `k_4 = m_4 - 3 v^2`, it takes the positive root `u` of `6 u^3 + 3 k_4 u = m_3^2`, `s = sqrt(u)` and `h = m_3 / (3 s)`, and mixes Gaussians with variances `v - u - h` and `v - u + h`. Its `m2gmMeasure` caller uses it only when `u + |h| <= v`, so both proposed variances are nonnegative. The standalone formula uses the total square root and division and passes the raw variances to a clipping constructor (`Real.toNNReal`) even if that test fails. For every real input it returns `(1/2) N(d - s, a) + (1/2) N(d + s, b)`, where `u` is the positive root when `m_3 != 0` and the root selector's default `u = 0` when `m_3 = 0`, `s = sqrt(u)`, `h = m_3 / (3 s)` (so `h = 0` when `m_3 = 0`), `a = max(v - u - h, 0)`, `b = max(v - u + h, 0)`, `d = -log((exp(-s + a/2) + exp(s + b/2)) / 2)`, and `N(x, 0)` is the unit point mass at `x`. The clipped variances enter the drift as well, so the output always has `E[e^X] = 1`.",
+        "At `m_3 = 0` both components coincide and it is the single Gaussian `N(-t / 2, t)` with `t = max(v, 0)` for every `k_4`, ignoring `k_4` even when the cubic has a positive root. It matches the supplied moments only when `v >= 0` and `k_4 = 0`. The `m2gmMeasure` caller never uses it at zero skew.",
+        "For `m_3 != 0` with `u + |h| > v`, at least one variance is clipped and the output variance `u + (a + b) / 2` exceeds `v`."
+      ],
+      "stated_in": [
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmJumpMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "M2GM-Jump representative for the Pearson/Hamburger moment cone, using the Cohen equal-variance fit on its skew branch, the informal claim ledger C26/C27.",
+      "restrictions": [
+        "The moment guarantees use v > 0 and m₄ ≥ m₃²/v + v², including equality. The function is total on other triples without a moment-matching guarantee.",
+        "It uses fixed branch choices: equal variances for nonzero skew, a single Gaussian at Gaussian moments, an unequal-variance mixture for symmetric positive κ₄, and symmetric location shifts for negative κ₄."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def m2gmJumpMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewJumpMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)\n  else if 0 < k4 then symLeptoMeasure v k4 (3 * v ^ 2 / (3 * v ^ 2 + 2 * k4))\n  else symPlatyMeasure v k4",
+        "theorem m2gmJumpMeasure_isMartingaleLaw {v m3 m4 : ℝ} (hv : 0 < v)\n    (_hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsMartingaleLaw (m2gmJumpMeasure v m3 m4) := by sorry\n\ntheorem m2gmJumpMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmJumpMeasure v m3 m4) = v ∧\n    logM3 (m2gmJumpMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmJumpMeasure v m3 m4) = m4 := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmJumpCall",
+      "discipline": "econ-finance",
+      "canonical_reference": "Forward European call under the selected M2GM-Jump terminal law, the informal claim ledger C30/C33/C39/C40.",
+      "restrictions": [
+        "Pricing uses zero-rate forward units and the selected two-normal fit. The moment and surface guarantees assume v > 0 and m₄ ≥ m₃²/v+v². The weak call axioms use S,K > 0.",
+        "Recovery of the quoted Bernoulli-jump family is stated for v₀ > 0, 0 < p < 1/2 and J < 0."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral European call price in forward measure (`r = 0` WLOG by discounting). -/\nnoncomputable def callPrice (μ : Measure ℝ) (S K : ℝ) : ℝ :=\n  ∫ x, max (S * Real.exp x - K) 0 ∂μ",
+        "def IsArbitrageFreeCall (C : ℝ → ℝ → ℝ) : Prop :=\n  (∀ S K : ℝ, 0 < S → 0 < K → max (S - K) 0 ≤ C S K ∧ C S K ≤ S) ∧\n  (∀ lam S K : ℝ, 0 < lam → 0 < S → 0 < K → C (lam * S) (lam * K) = lam * C S K) ∧\n  (∀ S K₁ K₂ : ℝ, 0 < S → 0 < K₁ → K₁ ≤ K₂ → C S K₂ ≤ C S K₁) ∧\n  (∀ S : ℝ, 0 < S → ConvexOn ℝ (Set.Ioi (0 : ℝ)) (fun K => C S K))",
+        "noncomputable def m2gmJumpCall (S K v m3 m4 : ℝ) : ℝ :=\n  callPrice (m2gmJumpMeasure v m3 m4) S K",
+        "theorem m2gmJumpMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmJumpMeasure v m3 m4) = v ∧\n    logM3 (m2gmJumpMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmJumpMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmJumpCall_arbitrageFree {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsArbitrageFreeCall (fun S K => m2gmJumpCall S K v m3 m4) := by sorry",
+        "theorem m2gmJumpCall_exact_jumpMeasure (S K : ℝ) {v0 p J : ℝ}\n    (hv0 : 0 < v0) (hp0 : 0 < p) (hp1 : p < 1 / 2) (hJ : J < 0) :\n    m2gmJumpCall S K (logVar (jumpMeasure v0 p J)) (logM3 (jumpMeasure v0 p J))\n      (logM4 (jumpMeasure v0 p J)) = callPrice (jumpMeasure v0 p J) S K := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "M2GM-SVShift terminal-law selection for feasible log-return moments, the informal claim ledger C28/C29/C32/C35.",
+      "restrictions": [
+        "The moment guarantees use v > 0 and m₄ ≥ m₃²/v + v², including equality. The function is total on other triples without a moment-matching guarantee.",
+        "With nonzero skew it uses the equal-weight variance-shift candidate only if u+|h| ≤ v and otherwise uses M2GM-Jump. With zero skew it uses equal variance-mixture weights for 0 < κ₄ ≤ 3v² and delegates the remaining cases to M2GM-Jump."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def skewSVMeasure (v k4 m3 : ℝ) : Measure ℝ :=\n  let u := depressedCubicRoot 6 (3 * k4) (m3 ^ 2)\n  let s := Real.sqrt u\n  let h := m3 / (3 * s)\n  mix2Martingale (1 / 2) (-s) s (v - u - h) (v - u + h)",
+        "noncomputable def m2gmMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then\n    let u := depressedCubicRoot 6 (3 * k4) (m3 ^ 2)\n    let h := m3 / (3 * Real.sqrt u)\n    if u + |h| ≤ v then skewSVMeasure v k4 m3 else m2gmJumpMeasure v m3 m4\n  else if 0 < k4 ∧ k4 ≤ 3 * v ^ 2 then symLeptoMeasure v k4 (1 / 2)\n  else m2gmJumpMeasure v m3 m4",
+        "theorem m2gmMeasure_isMartingaleLaw {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsMartingaleLaw (m2gmMeasure v m3 m4) := by sorry\n\ntheorem m2gmMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmMeasure v m3 m4) = v ∧\n    logM3 (m2gmMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmMeasure v m3 m4) = m4 := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmCall",
+      "discipline": "econ-finance",
+      "canonical_reference": "Forward European call under the M2GM-SVShift representative, the informal claim ledger C31/C34/C36/C37.",
+      "restrictions": [
+        "Pricing uses zero-rate forward units. Guaranteed moment realization and weak static pricing conditions apply for v > 0 and m₄ ≥ m₃²/v+v², with the weak conditions on S,K > 0.",
+        "Exact recovery for the two-regime SV benchmark is stated for v > 0 and 0 < η < 1."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral European call price in forward measure (`r = 0` WLOG by discounting). -/\nnoncomputable def callPrice (μ : Measure ℝ) (S K : ℝ) : ℝ :=\n  ∫ x, max (S * Real.exp x - K) 0 ∂μ",
+        "def IsArbitrageFreeCall (C : ℝ → ℝ → ℝ) : Prop :=\n  (∀ S K : ℝ, 0 < S → 0 < K → max (S - K) 0 ≤ C S K ∧ C S K ≤ S) ∧\n  (∀ lam S K : ℝ, 0 < lam → 0 < S → 0 < K → C (lam * S) (lam * K) = lam * C S K) ∧\n  (∀ S K₁ K₂ : ℝ, 0 < S → 0 < K₁ → K₁ ≤ K₂ → C S K₂ ≤ C S K₁) ∧\n  (∀ S : ℝ, 0 < S → ConvexOn ℝ (Set.Ioi (0 : ℝ)) (fun K => C S K))",
+        "noncomputable def m2gmCall (S K v m3 m4 : ℝ) : ℝ :=\n  callPrice (m2gmMeasure v m3 m4) S K",
+        "theorem m2gmMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmMeasure v m3 m4) = v ∧\n    logM3 (m2gmMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmCall_arbitrageFree {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsArbitrageFreeCall (fun S K => m2gmCall S K v m3 m4) := by sorry",
+        "theorem m2gmCall_exact_svMeasure (S K : ℝ) {v η : ℝ} (hv : 0 < v) (hη0 : 0 < η) (hη1 : η < 1) :\n    m2gmCall S K (logVar (svMeasure v η)) (logM3 (svMeasure v η)) (logM4 (svMeasure v η)) =\n      callPrice (svMeasure v η) S K := by sorry\n\ntheorem m2gmCall_supPricingError_svMeasure {v η : ℝ} (hv : 0 < v) (hη0 : 0 < η) (hη1 : η < 1) :"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmBlendMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Convex mixture of the SVShift and Jump martingale terminal laws, the informal claim ledger C41–C44 and README.md, Scope, Pillar 2.",
+      "restrictions": [
+        "The mixture weights are λ and 1−λ with 0 ≤ λ ≤ 1, on the positive-variance Hamburger cone. Outside this interval negative coefficients are clipped by ENNReal.ofReal, and normalized inputs then give total mass above one.",
+        "The selected components are the two fitted terminal laws, so their blend can use up to four Gaussian components."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def m2gmJumpMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewJumpMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)\n  else if 0 < k4 then symLeptoMeasure v k4 (3 * v ^ 2 / (3 * v ^ 2 + 2 * k4))\n  else symPlatyMeasure v k4",
+        "noncomputable def m2gmMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then\n    let u := depressedCubicRoot 6 (3 * k4) (m3 ^ 2)\n    let h := m3 / (3 * Real.sqrt u)\n    if u + |h| ≤ v then skewSVMeasure v k4 m3 else m2gmJumpMeasure v m3 m4\n  else if 0 < k4 ∧ k4 ≤ 3 * v ^ 2 then symLeptoMeasure v k4 (1 / 2)\n  else m2gmJumpMeasure v m3 m4",
+        "noncomputable def m2gmBlendMeasure (lam v m3 m4 : ℝ) : Measure ℝ :=\n  ENNReal.ofReal lam • m2gmMeasure v m3 m4 +\n  ENNReal.ofReal (1 - lam) • m2gmJumpMeasure v m3 m4",
+        "theorem m2gmBlendMeasure_isMartingaleLaw {lam v m3 m4 : ℝ}\n    (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1)\n    (hv : 0 < v) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsMartingaleLaw (m2gmBlendMeasure lam v m3 m4) := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmBlendCall",
+      "discipline": "econ-finance",
+      "canonical_reference": "Affine combination of two European call prices, interpreted as a convex-mixture price in the informal claim ledger C42–C44.",
+      "restrictions": [
+        "The coefficients are raw real λ and 1−λ. Equality to the price of the blended measure and the weak static guarantee use λ ∈ [0,1] and the positive-variance Hamburger cone.",
+        "Both prices use zero-rate forward units. Outside the weight interval this is signed extrapolation, although the Gaussian price identity still holds for every λ when v > 0."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral European call price in forward measure (`r = 0` WLOG by discounting). -/\nnoncomputable def callPrice (μ : Measure ℝ) (S K : ℝ) : ℝ :=\n  ∫ x, max (S * Real.exp x - K) 0 ∂μ",
+        "noncomputable def m2gmBlendMeasure (lam v m3 m4 : ℝ) : Measure ℝ :=\n  ENNReal.ofReal lam • m2gmMeasure v m3 m4 +\n  ENNReal.ofReal (1 - lam) • m2gmJumpMeasure v m3 m4\n\nnoncomputable def m2gmBlendCall (lam S K v m3 m4 : ℝ) : ℝ :=\n  lam * m2gmCall S K v m3 m4 + (1 - lam) * m2gmJumpCall S K v m3 m4",
+        "theorem m2gmBlendCall_eq_callPrice {lam S K v m3 m4 : ℝ}\n    (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1)\n    (hv : 0 < v) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    m2gmBlendCall lam S K v m3 m4 = callPrice (m2gmBlendMeasure lam v m3 m4) S K := by sorry\n\ntheorem m2gmCall_convex_mixture_arbitrageFree {lam v m3 m4 : ℝ}\n    (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1)\n    (hv : 0 < v) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsArbitrageFreeCall\n      (fun S K => lam * m2gmCall S K v m3 m4 + (1 - lam) * m2gmJumpCall S K v m3 m4) := by sorry\n\ntheorem m2gmBlendCall_gaussian {lam : ℝ} (S K : ℝ) {v : ℝ} (hv : 0 < v) :\n    lam * m2gmCall S K v 0 (3 * v ^ 2) + (1 - lam) * m2gmJumpCall S K v 0 (3 * v ^ 2) =\n      bsCall S K ⟨v, hv.le⟩ := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.regLam",
+      "discipline": "econ-finance",
+      "canonical_reference": "Coupling coefficient of the paper’s M2GM-Reg two-normal moment construction, Challenge.lean §3 and the informal claim ledger C48–C50.",
+      "restrictions": [
+        "This is a coefficient of the nonzero-skew branch on v > 0, κ₄ = m₄−3v² and m₄ ≥ m₃²/v+v². Its real formula also evaluates outside that domain.",
+        "It starts from the Cohen root u* and λmin = u*/(3v−2u*). Only negative skew adds the lower bounds 0 and 1−2u*/|m₃|. Division is total at zero and the root selector defaults to zero outside its branch."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def depressedCubicRoot (a b c : ℝ) : ℝ :=\n  if h : 0 < a ∧ 0 < c then\n    Classical.choose (depressedCubic_exists_pos h.1 b h.2)\n  else 0",
+        "noncomputable def regLam (v k4 m3 : ℝ) : ℝ :=\n  let uStar := depressedCubicRoot 2 k4 (m3 ^ 2)\n  let lamMin := uStar / (3 * v - 2 * uStar)\n  if m3 < 0 then max lamMin (max 0 (1 - 2 * uStar / |m3|)) else lamMin",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmReg_negSkew_exp_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : m3 < 0)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    let k4 := m4 - 3 * v ^ 2\n    regMu2 v k4 m3 + regV2 v k4 m3 / 2 ≤ v / 2 := by sorry\n\ntheorem m2gmReg_posSkew_shift_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : 0 < m3)\n    (hk4 : 0 < m4 - 3 * v ^ 2) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    let k4 := m4 - 3 * v ^ 2\n    0 < regMu2 v k4 m3 ∧ regMu2 v k4 m3 ≤ m3 * (3 / v + 1 / Real.sqrt k4) := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.regU",
+      "discipline": "econ-finance",
+      "canonical_reference": "Between-component variance parameter selected by the second depressed cubic in M2GM-Reg, Challenge.lean §3 and the informal claim ledger C22/C23/C48.",
+      "restrictions": [
+        "This is a coefficient of the nonzero-skew branch on v > 0, κ₄ = m₄−3v² and m₄ ≥ m₃²/v+v². Its real formula also evaluates outside that domain.",
+        "For λ=regLam it selects the positive root of 6u³+3κ₄u=(1+4λ−2λ²)m₃². The root function returns zero if the right side is nonpositive. The real Cardano identity additionally assumes a nonnegative radicand."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def depressedCubicRoot (a b c : ℝ) : ℝ :=\n  if h : 0 < a ∧ 0 < c then\n    Classical.choose (depressedCubic_exists_pos h.1 b h.2)\n  else 0",
+        "noncomputable def regU (v k4 m3 : ℝ) : ℝ :=\n  let lam := regLam v k4 m3\n  depressedCubicRoot 6 (3 * k4) ((1 + 4 * lam - 2 * lam ^ 2) * m3 ^ 2)",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry",
+        "theorem depressedCubicRoot_eq_cardano {a b c : ℝ} (ha : 0 < a) (hc : 0 < c)\n    (hΔ : 0 ≤ (c / (2 * a)) ^ 2 + (b / (3 * a)) ^ 3) :\n    let A := c / (2 * a)\n    let B := b / (3 * a)\n    let Δ := A ^ 2 + B ^ 3\n    depressedCubicRoot a b c = realCbrt (A + Real.sqrt Δ) + realCbrt (A - Real.sqrt Δ) := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.regR",
+      "discipline": "econ-finance",
+      "canonical_reference": "Dimensionless asymmetry parameter for the two standardized nodes of M2GM-Reg, Challenge.lean §3 and the informal claim ledger C48.",
+      "restrictions": [
+        "This is a coefficient of the nonzero-skew branch on v > 0, κ₄ = m₄−3v² and m₄ ≥ m₃²/v+v². Its real formula also evaluates outside that domain.",
+        "It uses the nonnegative square root and the magnitude of m₃ in λ|m₃|/(u√u). The skew construction uses u > 0. In total real arithmetic the quotient is zero at u=0."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def depressedCubicRoot (a b c : ℝ) : ℝ :=\n  if h : 0 < a ∧ 0 < c then\n    Classical.choose (depressedCubic_exists_pos h.1 b h.2)\n  else 0",
+        "noncomputable def regU (v k4 m3 : ℝ) : ℝ :=\n  let lam := regLam v k4 m3\n  depressedCubicRoot 6 (3 * k4) ((1 + 4 * lam - 2 * lam ^ 2) * m3 ^ 2)\n\nnoncomputable def regR (v k4 m3 : ℝ) : ℝ :=\n  let lam := regLam v k4 m3\n  let u := regU v k4 m3\n  lam * (|m3| / Real.sqrt u) / u\n\nnoncomputable def regS2 (r : ℝ) : ℝ :=\n  (Real.sqrt (r ^ 2 + 4) + r) / 2",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.regS2",
+      "discipline": "econ-finance",
+      "canonical_reference": "Positive quadratic root of s²−rs−1=0, the standardized second node of the two-point construction in Challenge.lean §3.",
+      "restrictions": [],
+      "restriction_excerpts": [
+        "noncomputable def regS2 (r : ℝ) : ℝ :=\n  (Real.sqrt (r ^ 2 + 4) + r) / 2"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact"
+    },
+    {
+      "decl": "FourMomentOptionPricing.regMu2",
+      "discipline": "econ-finance",
+      "canonical_reference": "Second component’s centered log-mean shift before martingale recentering in M2GM-Reg, README.md Pillar 2 and the informal claim ledger C49/C50.",
+      "restrictions": [
+        "This is a coefficient of the nonzero-skew branch on v > 0, κ₄ = m₄−3v² and m₄ ≥ m₃²/v+v². Its real formula also evaluates outside that domain.",
+        "It uses s₂ times the principal √u with negative sign only for m₃<0. The negative-skew bound concerns the pre-normalization exponent μ₂+v₂/2, and the upper bound linear in m₃ requires positive skew and κ₄ > 0."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "noncomputable def regS2 (r : ℝ) : ℝ :=\n  (Real.sqrt (r ^ 2 + 4) + r) / 2\n\nnoncomputable def regMu2 (v k4 m3 : ℝ) : ℝ :=\n  let u := regU v k4 m3\n  let r := regR v k4 m3\n  let sgn : ℝ := if m3 < 0 then -1 else 1\n  regS2 r * (sgn * Real.sqrt u)",
+        "noncomputable def skewRegMeasure (v k4 m3 : ℝ) : Measure ℝ :=\n  let lam := regLam v k4 m3\n  let u := regU v k4 m3\n  let r := regR v k4 m3\n  let s2 := regS2 r\n  let s1 := 1 / s2\n  let p := s1 / (s1 + s2)\n  let sgn : ℝ := if m3 < 0 then -1 else 1\n  let x := sgn * Real.sqrt u\n  let y := (1 - lam) * (|m3| / Real.sqrt u) / 3\n  mix2Martingale p (-s1 * x) (regMu2 v k4 m3) (v - u - s1 * y) (regV2 v k4 m3)",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmReg_negSkew_exp_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : m3 < 0)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    let k4 := m4 - 3 * v ^ 2\n    regMu2 v k4 m3 + regV2 v k4 m3 / 2 ≤ v / 2 := by sorry\n\ntheorem m2gmReg_posSkew_shift_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : 0 < m3)\n    (hk4 : 0 < m4 - 3 * v ^ 2) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    let k4 := m4 - 3 * v ^ 2\n    0 < regMu2 v k4 m3 ∧ regMu2 v k4 m3 ≤ m3 * (3 / v + 1 / Real.sqrt k4) := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.regV2",
+      "discipline": "econ-finance",
+      "canonical_reference": "Raw second-component variance in the coupled-cubic two-normal fit, Challenge.lean §3 and the informal claim ledger C48/C49/C51.",
+      "restrictions": [
+        "This is a coefficient of the nonzero-skew branch on v > 0, κ₄ = m₄−3v² and m₄ ≥ m₃²/v+v². Its real formula also evaluates outside that domain.",
+        "The raw variance uses y=(1−λ)|m₃|/(3√u), with principal square root and total division. The receiving Gaussian constructor clips a negative input. The strict-interior theorem gives existence of a representation with positive variances."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "noncomputable def regV2 (v k4 m3 : ℝ) : ℝ :=\n  let lam := regLam v k4 m3\n  let u := regU v k4 m3\n  let r := regR v k4 m3\n  let y := (1 - lam) * (|m3| / Real.sqrt u) / 3\n  v - u + regS2 r * y",
+        "let sgn : ℝ := if m3 < 0 then -1 else 1\n  let x := sgn * Real.sqrt u\n  let y := (1 - lam) * (|m3| / Real.sqrt u) / 3\n  mix2Martingale p (-s1 * x) (regMu2 v k4 m3) (v - u - s1 * y) (regV2 v k4 m3)",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmRegMeasure_strictInterior_pos {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 < m4) :\n    ∃ p μ₁ μ₂ v₁ v₂ : ℝ,\n      0 < p ∧ p < 1 ∧ 0 < v₁ ∧ 0 < v₂ ∧\n      m2gmRegMeasure v m3 m4 = mix2Martingale p μ₁ μ₂ v₁ v₂ := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.skewRegMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "M2GM-Reg’s skewed two-normal representative from two coupled cubics, README.md Pillar 2 and the informal claim ledger C46/C48–C51.",
+      "restrictions": [
+        "This is the nonzero-skew two-Gaussian branch for v > 0, κ₄ = m₄−3v² and m₄ ≥ m₃²/v+v². Its formula also evaluates outside that domain.",
+        "The node factors are s₂=(√(r²+4)+r)/2 and s₁=1/s₂, with second weight s₁/(s₁+s₂). The scale uses √u, and the skew sign orients the component shifts. Raw variances enter a clipping constructor. Boundary variances may vanish."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def mix2Drift (p μ₁ μ₂ v₁ v₂ : ℝ) : ℝ :=\n  -Real.log ((1 - p) * Real.exp (μ₁ + (Real.toNNReal v₁ : ℝ) / 2) +\n    p * Real.exp (μ₂ + (Real.toNNReal v₂ : ℝ) / 2))\n\nnoncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "noncomputable def regLam (v k4 m3 : ℝ) : ℝ :=\n  let uStar := depressedCubicRoot 2 k4 (m3 ^ 2)\n  let lamMin := uStar / (3 * v - 2 * uStar)\n  if m3 < 0 then max lamMin (max 0 (1 - 2 * uStar / |m3|)) else lamMin\n\nnoncomputable def regU (v k4 m3 : ℝ) : ℝ :=\n  let lam := regLam v k4 m3\n  depressedCubicRoot 6 (3 * k4) ((1 + 4 * lam - 2 * lam ^ 2) * m3 ^ 2)\n\nnoncomputable def regR (v k4 m3 : ℝ) : ℝ :=\n  let lam := regLam v k4 m3\n  let u := regU v k4 m3\n  lam * (|m3| / Real.sqrt u) / u\n\nnoncomputable def regS2 (r : ℝ) : ℝ :=\n  (Real.sqrt (r ^ 2 + 4) + r) / 2",
+        "noncomputable def skewRegMeasure (v k4 m3 : ℝ) : Measure ℝ :=\n  let lam := regLam v k4 m3\n  let u := regU v k4 m3\n  let r := regR v k4 m3\n  let s2 := regS2 r\n  let s1 := 1 / s2\n  let p := s1 / (s1 + s2)\n  let sgn : ℝ := if m3 < 0 then -1 else 1\n  let x := sgn * Real.sqrt u\n  let y := (1 - lam) * (|m3| / Real.sqrt u) / 3\n  mix2Martingale p (-s1 * x) (regMu2 v k4 m3) (v - u - s1 * y) (regV2 v k4 m3)\n\nnoncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmRegMeasure_strictInterior_pos {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 < m4) :\n    ∃ p μ₁ μ₂ v₁ v₂ : ℝ,\n      0 < p ∧ p < 1 ∧ 0 < v₁ ∧ 0 < v₂ ∧\n      m2gmRegMeasure v m3 m4 = mix2Martingale p μ₁ μ₂ v₁ v₂ := by sorry",
+        "noncomputable def regS2 (r : ℝ) : ℝ :=\n  (Real.sqrt (r ^ 2 + 4) + r) / 2",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmRegMeasure",
+      "discipline": "econ-finance",
+      "canonical_reference": "Globally regularized two-normal realization of feasible log cumulants with unit exponential moment, project.description and the informal claim ledger C46/C48/C51.",
+      "restrictions": [
+        "Moment realization assumes v > 0 and m₄ ≥ m₃²/v+v². Strictly positive weights and component variances are guaranteed in the strict interior. On the boundary a component can be a point mass.",
+        "Skewed inputs use the coupled cubics. For zero skew the choices are Gaussian when κ₄ = 0, a quadratic-root weight for the variance mixture when κ₄ > 0, and an equal-weight location mixture when κ₄ < 0. The function is total off the cone."
+      ],
+      "restriction_excerpts": [
+        "noncomputable def symPlatyMeasure (v k4 : ℝ) : Measure ℝ :=\n  let u := Real.sqrt (-k4 / 2)\n  let s := Real.sqrt u\n  mix2Martingale (1 / 2) (-s) s (v - u) (v - u)",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)\n  else if 0 < k4 then\n    let r := Real.sqrt (3 * k4) / v\n    let s2 := regS2 r\n    let s1 := 1 / s2\n    let p := s1 / (s1 + s2)\n    symLeptoMeasure v k4 p\n  else symPlatyMeasure v k4",
+        "theorem m2gmRegMeasure_isMartingaleLaw {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsMartingaleLaw (m2gmRegMeasure v m3 m4) := by sorry",
+        "theorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry",
+        "theorem m2gmRegMeasure_strictInterior_pos {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 < m4) :\n    ∃ p μ₁ μ₂ v₁ v₂ : ℝ,\n      0 < p ∧ p < 1 ∧ 0 < v₁ ∧ 0 < v₂ ∧\n      m2gmRegMeasure v m3 m4 = mix2Martingale p μ₁ μ₂ v₁ v₂ := by sorry",
+        "noncomputable def mix2Martingale (p μ₁ μ₂ v₁ v₂ : ℝ) : Measure ℝ :=\n  let c := mix2Drift p μ₁ μ₂ v₁ v₂\n  ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +\n  ENNReal.ofReal p • gaussianReal (c + μ₂) (Real.toNNReal v₂)",
+        "noncomputable def regS2 (r : ℝ) : ℝ :=\n  (Real.sqrt (r ^ 2 + 4) + r) / 2"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.m2gmRegCall",
+      "discipline": "econ-finance",
+      "canonical_reference": "European call price of the explicitly regularized two-normal martingale representative, the informal claim ledger C45/C47/C48 and Challenge.lean §§3/5.",
+      "restrictions": [
+        "This is a zero-rate forward call under the selected regularized law. The moment match and weak static pricing guarantee use v > 0 and m₄ ≥ m₃²/v+v², and the four weak surface conditions test positive spot and strikes.",
+        "Gaussian collapse uses m₃ = 0, m₄ = 3v² with v > 0. Pricing is defined for arbitrary real inputs beyond these guarantees."
+      ],
+      "restriction_excerpts": [
+        "/-- Risk-neutral European call price in forward measure (`r = 0` WLOG by discounting). -/\nnoncomputable def callPrice (μ : Measure ℝ) (S K : ℝ) : ℝ :=\n  ∫ x, max (S * Real.exp x - K) 0 ∂μ",
+        "def IsArbitrageFreeCall (C : ℝ → ℝ → ℝ) : Prop :=\n  (∀ S K : ℝ, 0 < S → 0 < K → max (S - K) 0 ≤ C S K ∧ C S K ≤ S) ∧\n  (∀ lam S K : ℝ, 0 < lam → 0 < S → 0 < K → C (lam * S) (lam * K) = lam * C S K) ∧\n  (∀ S K₁ K₂ : ℝ, 0 < S → 0 < K₁ → K₁ ≤ K₂ → C S K₂ ≤ C S K₁) ∧\n  (∀ S : ℝ, 0 < S → ConvexOn ℝ (Set.Ioi (0 : ℝ)) (fun K => C S K))",
+        "noncomputable def m2gmRegMeasure (v m3 m4 : ℝ) : Measure ℝ :=\n  let k4 := m4 - 3 * v ^ 2\n  if m3 ≠ 0 then skewRegMeasure v k4 m3\n  else if k4 = 0 then bsMeasure (Real.toNNReal v)\n  else if 0 < k4 then\n    let r := Real.sqrt (3 * k4) / v\n    let s2 := regS2 r\n    let s1 := 1 / s2\n    let p := s1 / (s1 + s2)\n    symLeptoMeasure v k4 p\n  else symPlatyMeasure v k4\n\nnoncomputable def m2gmRegCall (S K v m3 m4 : ℝ) : ℝ :=\n  callPrice (m2gmRegMeasure v m3 m4) S K",
+        "theorem m2gmRegCall_gaussian (S K : ℝ) {v : ℝ} (hv : 0 < v) :\n    m2gmRegCall S K v 0 (3 * v ^ 2) = bsCall S K ⟨v, hv.le⟩ := by sorry\n\ntheorem m2gmRegMeasure_isMartingaleLaw {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsMartingaleLaw (m2gmRegMeasure v m3 m4) := by sorry\n\ntheorem m2gmRegCall_arbitrageFree {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    IsArbitrageFreeCall (fun S K => m2gmRegCall S K v m3 m4) := by sorry\n\ntheorem m2gmRegMeasure_moments {v m3 m4 : ℝ} (hv : 0 < v)\n    (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :\n    logVar (m2gmRegMeasure v m3 m4) = v ∧\n    logM3 (m2gmRegMeasure v m3 m4) = m3 ∧\n    logM4 (m2gmRegMeasure v m3 m4) = m4 := by sorry"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.VarianceParam",
+      "discipline": "econ-finance",
+      "canonical_reference": "Pillar 1 benchmark parameter boxes. Challenge.lean:147, 117–123, 152–168, 410–450. README.md:29. The informal claim ledger C15–C21. formalization.yaml C15–C17.",
+      "restrictions": [
+        "Base Gaussian variance parameter v in SV and multi-scale, or v0 in the Bernoulli-jump family. The mixture log variance can exceed the upper endpoint. Its benchmark domain is the closed real interval [1/25, 1], including both endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1",
+        "- **C15 (`volatilityParams_identified`):** Within the stochastic-volatility parameter box `[1/25, 1] x [1/5, 4/5]`, the four-moment cumulant signature `(logVar, logM3, logM4 - 3*logVar^2)` uniquely determines the law `a.law`.",
+        "`VarianceParam = [1/25, 1]`, `SpreadParam = [1/5, 4/5]`, `WeightParam = [1/20, 1/5]` and `JumpParam = [-1/2, -1/10]` are closed real intervals. They bound the variance, the volatility spread, the jump probability and the log jump of the benchmark families, and the identification, certificate and dominance theorems hold only for parameters in these boxes."
+      ],
+      "stated_in": [
+        "definition",
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.SpreadParam",
+      "discipline": "econ-finance",
+      "canonical_reference": "Pillar 1 benchmark parameter boxes. Challenge.lean:148, 117–123, 152–168, 410–450. README.md:29. The informal claim ledger C15–C21. formalization.yaml C15–C17.",
+      "restrictions": [
+        "Dimensionless variance-spread parameter η of the SV and multi-scale benchmark families. Its benchmark domain is the closed real interval [1/5, 4/5], including both endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev SpreadParam := Set.Icc (1 / 5 : ℝ) (4 / 5)",
+        "- **C17 (`multiParams_identified`, main):** Within the multi-scale parameter box `[1/25, 1] x [1/5, 4/5] x [-1/2, -1/10]`, the four-moment signature uniquely determines `a.law`.",
+        "`VarianceParam = [1/25, 1]`, `SpreadParam = [1/5, 4/5]`, `WeightParam = [1/20, 1/5]` and `JumpParam = [-1/2, -1/10]` are closed real intervals. They bound the variance, the volatility spread, the jump probability and the log jump of the benchmark families, and the identification, certificate and dominance theorems hold only for parameters in these boxes."
+      ],
+      "stated_in": [
+        "definition",
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.WeightParam",
+      "discipline": "econ-finance",
+      "canonical_reference": "Pillar 1 benchmark parameter boxes. Challenge.lean:149, 117–123, 152–168, 410–450. README.md:29. The informal claim ledger C15–C21. formalization.yaml C15–C17.",
+      "restrictions": [
+        "Bernoulli-jump probability p in JumpParams. The other two benchmark families have fixed weights. Its benchmark domain is the closed real interval [1/20, 1/5], including both endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev WeightParam := Set.Icc (1 / 20 : ℝ) (1 / 5)",
+        "- **C16 (`jumpParams_identified`):** Within the Bernoulli-jump parameter box `[1/25, 1] x [1/20, 1/5] x [-1/2, -1/10]`, the four-moment signature uniquely determines `a.law`.",
+        "`VarianceParam = [1/25, 1]`, `SpreadParam = [1/5, 4/5]`, `WeightParam = [1/20, 1/5]` and `JumpParam = [-1/2, -1/10]` are closed real intervals. They bound the variance, the volatility spread, the jump probability and the log jump of the benchmark families, and the identification, certificate and dominance theorems hold only for parameters in these boxes."
+      ],
+      "stated_in": [
+        "definition",
+        "README.md"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "FourMomentOptionPricing.JumpParam",
+      "discipline": "econ-finance",
+      "canonical_reference": "Pillar 1 benchmark parameter boxes. Challenge.lean:150, 117–123, 152–168, 410–450. README.md:29. The informal claim ledger C15–C21. formalization.yaml C15–C17.",
+      "restrictions": [
+        "Signed log-jump parameter J of the Bernoulli-jump and multi-scale benchmarks. In the latter the third regime also uses the derived shift −J/2. Its benchmark domain is the closed real interval [-1/2, -1/10], including both endpoints."
+      ],
+      "restriction_excerpts": [
+        "abbrev JumpParam := Set.Icc (-1 / 2 : ℝ) (-1 / 10)",
+        "- **C17 (`multiParams_identified`, main):** Within the multi-scale parameter box `[1/25, 1] x [1/5, 4/5] x [-1/2, -1/10]`, the four-moment signature uniquely determines `a.law`.",
+        "`VarianceParam = [1/25, 1]`, `SpreadParam = [1/5, 4/5]`, `WeightParam = [1/20, 1/5]` and `JumpParam = [-1/2, -1/10]` are closed real intervals. They bound the variance, the volatility spread, the jump probability and the log jump of the benchmark families, and the identification, certificate and dominance theorems hold only for parameters in these boxes."
+      ],
+      "stated_in": [
+        "definition",
+        "README.md"
+      ],
+      "fidelity": "qualified"
     }
   ],
   "shipped_source_files": 351
