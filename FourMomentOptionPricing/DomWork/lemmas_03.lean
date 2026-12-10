@@ -17,10 +17,10 @@ def UniversalPricing : Prop :=
       -- 1. Exact Black-Scholes correspondence at Gaussian moments (m3 = 0, m4 = 3 v^2)
       (∀ (S K v : ℝ) (hv : 0 < v), 0 < S → 0 < K →
         P S K v 0 (3 * v ^ 2) = bsCall S K ⟨v, hv.le⟩) ∧
-      -- 2. Global static no-arbitrage for every Hamburger-realizable moment tuple
+      -- 2. Four weak one-maturity call-surface axioms IsArbitrageFreeCall on the Hamburger cone
       (∀ (v m3 m4 : ℝ), 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 →
         IsArbitrageFreeCall (fun S K => P S K v m3 m4)) ∧
-      -- 3. Uniform >= 25% worst-case error reduction over Black-Scholes across all 3 families
+      -- 3. Uniform <= 3/4 worst-case error bound over Black-Scholes on the closed InMarketClass boxes
       (∀ μ : Measure ℝ, InMarketClass μ →
         let v := logVar μ
         let m3 := logM3 μ

@@ -2,9 +2,9 @@
   "schema_version": 2,
   "target": "FourMomentOptionPricing",
   "spec_module": "Challenge",
-  "sources_sha256": "d46569c6241f9ba841e81a68714a7f359d499e67867cd05f9d0d47dc8f74918b",
+  "sources_sha256": "16af19693d57073e668be89988289e320364f90fca564f1c1792e3501e91b1e9",
   "discipline": "econ-finance",
-  "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
+  "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, the four weak one-maturity call-surface axioms (IsArbitrageFreeCall) on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51; components coincide at Gaussian moments). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],
   "out_of_scope_note": "E1 evaluates option pricers on observed equity and index option chains across 127 trading days. E2 evaluates M2GM-Reg on 58,438 synthetic contracts across 10 groups, with 350 instances from 3 Pillar 1 in-class terminal-mixture families and 608 from 7 external out-of-class continuous-time groups spanning 6 model families. E2 separately reports a 10,000-point Hamburger-cone self-test and a 68-case, 60-digit mpmath parity audit, both outside the Lean kernel.",
   "open_problems": [],
@@ -121,7 +121,7 @@
     },
     {
       "id": "C12",
-      "informal_statement": "For any family of static-arbitrage-free call surfaces `C i` and nonnegative error radii `r i >= 0`, the lower-envelope surface `MomentBands.surface C r` satisfies `IsArbitrageFreeCall`.",
+      "informal_statement": "For any family of call surfaces `C i` satisfying the four weak one-maturity call-surface axioms (`IsArbitrageFreeCall`) and nonnegative error radii `r i >= 0`, the lower-envelope surface `MomentBands.surface C r` satisfies `IsArbitrageFreeCall`.",
       "lean_theorem": "FourMomentOptionPricing.MomentBands.surface_free",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -131,7 +131,7 @@
     },
     {
       "id": "C13",
-      "informal_statement": "If every pair `(i, j)` of arbitrage-free call surfaces satisfies `C i 1 k - C j 1 k <= r i + r j` for all `k > 0`, then `|MomentBands.surface C r 1 k - C i 1 k| <= r i` for all `i` and `k > 0`.",
+      "informal_statement": "If every pair `(i, j)` of call surfaces `C i` satisfying the four weak one-maturity call-surface axioms (`IsArbitrageFreeCall`) with `r i >= 0` satisfies `C i 1 k - C j 1 k <= r i + r j` for all `k > 0`, then `|MomentBands.surface C r 1 k - C i 1 k| <= r i` for all `i` and `k > 0`.",
       "lean_theorem": "FourMomentOptionPricing.MomentBands.surface_fits",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -141,7 +141,7 @@
     },
     {
       "id": "C14",
-      "informal_statement": "For any family of static-arbitrage-free call surfaces `C i` and nonnegative error radii `r i >= 0`, pairwise band compatibility (`forall i j k > 0, C i 1 k - C j 1 k <= r i + r j`) is necessary and sufficient for the existence of a common static-arbitrage-free call surface within radius `r i` of every `C i`.",
+      "informal_statement": "For any family of call surfaces `C i` satisfying the four weak one-maturity call-surface axioms (`IsArbitrageFreeCall`) and nonnegative error radii `r i >= 0`, pairwise band compatibility (`forall i j k > 0, C i 1 k - C j 1 k <= r i + r j`) is necessary and sufficient for the existence of a common call surface satisfying the four weak one-maturity call-surface axioms (`IsArbitrageFreeCall`) within radius `r i` of every `C i` (without by itself asserting high-strike `K -> infinity` decay or a representing martingale probability measure).",
       "lean_theorem": "FourMomentOptionPricing.MomentBands.common_surface_iff",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -211,7 +211,7 @@
     },
     {
       "id": "C21",
-      "informal_statement": "There exists a pricing operator `P : R -> R -> R -> R -> R -> R` satisfying: (1) exact Black-Scholes reduction `P S K v 0 (3*v^2) = bsCall S K <v, hv.le>` for all `v, S, K > 0`; (2) global static no-arbitrage `IsArbitrageFreeCall (P . . v m3 m4)` over the entire Hamburger moment cone `0 < v, m3^2/v + v^2 <= m4`; and (3) uniform `<= 3/4` worst-case pricing-error reduction (`supPricingError <= (3/4) * supPricingError BS`) across all laws `mu` in the three-family class `InMarketClass` (proved via the noncomputable `MomentBands.surface` envelope witness).",
+      "informal_statement": "There exists a pricing operator `P : R -> R -> R -> R -> R -> R` satisfying: (1) exact Black-Scholes reduction `P S K v 0 (3*v^2) = bsCall S K <v, hv.le>` for all `v, S, K > 0`; (2) the four weak one-maturity call-surface axioms `IsArbitrageFreeCall (P . . v m3 m4)` over the entire Hamburger moment cone `0 < v, m3^2/v + v^2 <= m4` (without by itself asserting high-strike `K -> infinity` decay or a representing martingale measure); and (3) uniform `<= 3/4` worst-case pricing-error reduction (`supPricingError <= (3/4) * supPricingError BS`) across all laws `mu` in the three-family closed parameter boxes of `InMarketClass` (`svMeasure` on `[1/25, 1] x [1/5, 4/5]`, `jumpMeasure` on `[1/25, 1] x [1/20, 1/5] x [-1/2, -1/10]`, and `multiScaleMeasure` on `[1/25, 1] x [1/5, 4/5] x [-1/2, -1/10]`, proved via the noncomputable `MomentBands.surface` envelope witness).",
       "lean_theorem": "FourMomentOptionPricing.better_than_black_scholes_first_principles",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -241,7 +241,7 @@
     },
     {
       "id": "C24",
-      "informal_statement": "For every `p in [0, 1]` and arbitrary component shifts `mu1, mu2` and variances `v1, v2`, `mix2Martingale p mu1 mu2 v1 v2` is an exact risk-neutral martingale law (`IsMartingaleLaw`).",
+      "informal_statement": "For every `p in [0, 1]` and arbitrary real shifts `mu1, mu2` and raw real variance parameters `v1, v2` (with any negative `v1` or `v2` clipped to `0` via `Real.toNNReal` in both the Gaussian component—yielding a point mass—and the martingale drift `mix2Drift`), `mix2Martingale p mu1 mu2 v1 v2` is an exact risk-neutral martingale law (`IsMartingaleLaw`).",
       "lean_theorem": "FourMomentOptionPricing.mix2Martingale_isMartingaleLaw",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -321,7 +321,7 @@
     },
     {
       "id": "C32",
-      "informal_statement": "For symmetric leptokurtic moments `m3 = 0, 0 < k4 <= 3*v^2`, `m2gmMeasure v 0 (3*v^2 + k4)` equals the equal-weight variance mixture `mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3))`.",
+      "informal_statement": "For all real `v` and `k4` satisfying `0 < k4 <= 3*v^2`, `m2gmMeasure v 0 (3*v^2 + k4)` equals the equal-weight mixture `mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3))`: on the positive-variance financial domain `v > 0` (symmetric leptokurtic moments `m3 = 0, m4 = 3*v^2 + k4`) both component variances `v +- sqrt(k4/3)` are nonnegative, while the Lean theorem omits `v > 0` and also holds as an extended algebraic identity for negative `v` because both sides apply identical `Real.toNNReal` variance clipping.",
       "lean_theorem": "FourMomentOptionPricing.m2gmMeasure_symSV",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -511,7 +511,7 @@
     },
     {
       "id": "C51",
-      "informal_statement": "For every strict-interior Hamburger-cone point (`v > 0, m3^2/v + v^2 < m4`), `m2gmRegMeasure v m3 m4` equals a nondegenerate two-component martingale Gaussian mixture `mix2Martingale p mu1 mu2 v1 v2` with strictly positive weights (`0 < p < 1`) and strictly positive component variances (`0 < v1` and `0 < v2`), across all four branches (skewed, Gaussian, symmetric leptokurtic, and symmetric platykurtic).",
+      "informal_statement": "For every strict-interior Hamburger-cone point (`v > 0, m3^2/v + v^2 < m4`), `m2gmRegMeasure v m3 m4` equals a two-component martingale Gaussian mixture `mix2Martingale p mu1 mu2 v1 v2` with strictly positive weights (`0 < p < 1`) and strictly positive component variances (`0 < v1` and `0 < v2`) across all four branches (skewed, Gaussian, symmetric leptokurtic, and symmetric platykurtic; on the Gaussian branch `m3 = 0, m4 = 3*v^2` the two components coincide with `p = 1/2, mu1 = mu2 = 0, v1 = v2 = v`).",
       "lean_theorem": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
       "lean_statement_sha256": "c8879a01b73e9dcb7e58501d3a16dbc3da1d61e54a5c44b723a599cc023167d5",
       "nonvacuous_witness": "FourMomentOptionPricing.Sanity.m2gmRegMeasure_strictInterior_pos_nonvacuous",

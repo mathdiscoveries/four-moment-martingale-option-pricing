@@ -28,8 +28,10 @@ public import FourMomentOptionPricing.DomWork.JumpShard_15
 /-!
 # Verified Pure-Kernel Jump-MS Overlap Certificate (`CertJump`)
 
-Combines `16` separately kernel-checked shards (`1112` Accept leaves, `862` Exclude leaves;
-worst-case certified corner ratio `0.725559 < 0.75`, min net margin `6.869e-08`).
+Combines `16` separately kernel-checked shards (`1,112` Accept leaves, `862` Exclude leaves),
+verified directly in the Lean 4 kernel via `by decide +kernel` to certify the `≤ 3/4`
+compatibility bound (`jump_ms_compatible`); offline generator diagnostics (not separately
+certified in Lean) observed a max corner ratio near `0.725559` and min net margin near `6.869e-08`.
 -/
 
 namespace FourMomentOptionPricing.CertJump

@@ -7,7 +7,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 128,
+      "line": 130,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.InMarketClass",
       "snippet": "(∃ v η : ℝ, (1 / 25 : ℝ) ≤ v ∧ v ≤ 1 ∧ (1 / 5 : ℝ) ≤ η ∧ η ≤ 4 / 5 ∧",
@@ -48,7 +48,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 160,
+      "line": 162,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.JumpParam",
       "snippet": "abbrev JumpParam := Set.Icc (-1 / 2 : ℝ) (-1 / 10)",
@@ -63,7 +63,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 150,
+      "line": 152,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.MomentBands.lowerPrice",
       "api": "sSup",
@@ -79,7 +79,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 153,
+      "line": 155,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.MomentBands.surface",
       "snippet": "S * lowerPrice C r (K / S)",
@@ -94,7 +94,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 158,
+      "line": 160,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.SpreadParam",
       "snippet": "abbrev SpreadParam := Set.Icc (1 / 5 : ℝ) (4 / 5)",
@@ -109,7 +109,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 157,
+      "line": 159,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.VarianceParam",
       "snippet": "abbrev VarianceParam := Set.Icc (1 / 25 : ℝ) 1",
@@ -124,7 +124,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 159,
+      "line": 161,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.WeightParam",
       "snippet": "abbrev WeightParam := Set.Icc (1 / 20 : ℝ) (1 / 5)",
@@ -139,7 +139,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 452,
+      "line": 454,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.better_than_black_scholes_first_principles",
       "snippet": "(∀ (v m3 m4 : ℝ), 0 < v → m3 ^ 2 / v + v ^ 2 ≤ m4 →",
@@ -182,7 +182,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 230,
+      "line": 232,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.depressedCubicRoot",
       "api": "Classical.choose",
@@ -197,7 +197,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 465,
+      "line": 467,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
       "snippet": "(hΔ : 0 ≤ (c / (2 * a)) ^ 2 + (b / (3 * a)) ^ 3) :",
@@ -212,7 +212,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 469,
+      "line": 471,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.depressedCubicRoot_eq_cardano",
       "api": "Real.sqrt",
@@ -335,7 +335,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 561,
+      "line": 563,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmBlendCall_eq_callPrice",
       "snippet": "(hv : 0 < v) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -350,7 +350,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 293,
+      "line": 295,
       "kind": "nat_truncating_sub",
       "declaration": "FourMomentOptionPricing.m2gmBlendMeasure",
       "snippet": "ENNReal.ofReal (1 - lam) • m2gmJumpMeasure v m3 m4",
@@ -361,7 +361,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 556,
+      "line": 558,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmBlendMeasure_isMartingaleLaw",
       "snippet": "(hv : 0 < v) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -376,7 +376,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 520,
+      "line": 522,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmCall_arbitrageFree",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -391,7 +391,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 566,
+      "line": 568,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmCall_convex_mixture_arbitrageFree",
       "snippet": "(hv : 0 < v) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -406,7 +406,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 518,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpCall_arbitrageFree",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -421,7 +421,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 543,
+      "line": 545,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpCall_exact_jumpMeasure",
       "snippet": "(hv0 : 0 < v0) (hp0 : 0 < p) (hp1 : p < 1 / 2) (hJ : J < 0) :",
@@ -436,7 +436,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 548,
+      "line": 550,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpCall_supPricingError_jumpMeasure",
       "snippet": "(hv0 : 0 < v0) (hp0 : 0 < p) (hp1 : p < 1 / 2) (hJ : J < 0) :",
@@ -451,7 +451,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 273,
+      "line": 275,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpMeasure",
       "snippet": "else if 0 < k4 then symLeptoMeasure v k4 (3 * v ^ 2 / (3 * v ^ 2 + 2 * k4))",
@@ -466,7 +466,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 272,
+      "line": 274,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.m2gmJumpMeasure",
       "api": "Real.toNNReal",
@@ -481,7 +481,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 538,
+      "line": 540,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_exact_jumpMeasure",
       "snippet": "(hv0 : 0 < v0) (hp0 : 0 < p) (hp1 : p < 1 / 2) (hJ : J < 0) :",
@@ -496,7 +496,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 486,
+      "line": 488,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_isMartingaleLaw",
       "snippet": "(_hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -511,7 +511,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 490,
+      "line": 492,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmJumpMeasure_moments",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -526,7 +526,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 283,
+      "line": 285,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmMeasure",
       "snippet": "let h := m3 / (3 * Real.sqrt u)",
@@ -541,7 +541,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 283,
+      "line": 285,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.m2gmMeasure",
       "api": "Real.sqrt",
@@ -556,7 +556,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 496,
+      "line": 498,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmMeasure_isMartingaleLaw",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -571,7 +571,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 500,
+      "line": 502,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmMeasure_moments",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -586,7 +586,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 513,
+      "line": 515,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmMeasure_symSV",
       "snippet": "mix2Martingale (1 / 2) 0 0 (v - Real.sqrt (k4 / 3)) (v + Real.sqrt (k4 / 3))",
@@ -601,7 +601,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 513,
+      "line": 515,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.m2gmMeasure_symSV",
       "api": "Real.sqrt",
@@ -616,7 +616,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 582,
+      "line": 584,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmRegCall_arbitrageFree",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -631,7 +631,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 345,
+      "line": 347,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmRegMeasure",
       "snippet": "let r := Real.sqrt (3 * k4) / v",
@@ -646,7 +646,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 343,
+      "line": 345,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.m2gmRegMeasure",
       "api": "Real.toNNReal",
@@ -662,7 +662,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 578,
+      "line": 580,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmRegMeasure_isMartingaleLaw",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -677,7 +677,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 586,
+      "line": 588,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmRegMeasure_moments",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -692,7 +692,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 602,
+      "line": 604,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 < m4) :",
@@ -707,7 +707,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 592,
+      "line": 594,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmReg_negSkew_exp_bound",
       "snippet": "(hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -722,7 +722,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 597,
+      "line": 599,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
       "snippet": "(hk4 : 0 < m4 - 3 * v ^ 2) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :",
@@ -737,7 +737,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 599,
+      "line": 601,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
       "api": "Real.sqrt",
@@ -752,7 +752,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 237,
+      "line": 239,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.mix2Drift",
       "snippet": "-Real.log ((1 - p) * Real.exp (μ₁ + (Real.toNNReal v₁ : ℝ) / 2) +",
@@ -767,7 +767,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 237,
+      "line": 239,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.mix2Drift",
       "api": "Real.log",
@@ -783,7 +783,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 242,
+      "line": 244,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.mix2Martingale",
       "api": "Real.toNNReal",
@@ -798,7 +798,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 242,
+      "line": 244,
       "kind": "nat_truncating_sub",
       "declaration": "FourMomentOptionPricing.mix2Martingale",
       "snippet": "ENNReal.ofReal (1 - p) • gaussianReal (c + μ₁) (Real.toNNReal v₁) +",
@@ -880,7 +880,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 396,
+      "line": 398,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.multiScaleMeasure_moments",
       "snippet": "logMean (multiScaleMeasure v η J) = multiScaleDrift v η J + J / 8 ∧",
@@ -895,7 +895,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 184,
+      "line": 186,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.radius",
       "snippet": "3 / 4 * supPricingError (fun S K => bsCall S K (logVar μ).toNNReal) μ",
@@ -910,7 +910,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 184,
+      "line": 186,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.radius",
       "api": ".toNNReal",
@@ -926,7 +926,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 234,
+      "line": 236,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.realCbrt",
       "snippet": "if x < 0 then -((-x) ^ ((1 : ℝ) / 3)) else x ^ ((1 : ℝ) / 3)",
@@ -941,7 +941,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 300,
+      "line": 302,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.regLam",
       "snippet": "let lamMin := uStar / (3 * v - 2 * uStar)",
@@ -956,7 +956,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 319,
+      "line": 321,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.regMu2",
       "api": "Real.sqrt",
@@ -971,7 +971,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 310,
+      "line": 312,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.regR",
       "snippet": "lam * (|m3| / Real.sqrt u) / u",
@@ -986,7 +986,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 310,
+      "line": 312,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.regR",
       "api": "Real.sqrt",
@@ -1001,7 +1001,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 313,
+      "line": 315,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.regS2",
       "snippet": "(Real.sqrt (r ^ 2 + 4) + r) / 2",
@@ -1016,7 +1016,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 313,
+      "line": 315,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.regS2",
       "api": "Real.sqrt",
@@ -1031,7 +1031,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 325,
+      "line": 327,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.regV2",
       "snippet": "let y := (1 - lam) * (|m3| / Real.sqrt u) / 3",
@@ -1046,7 +1046,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 325,
+      "line": 327,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.regV2",
       "api": "Real.sqrt",
@@ -1061,7 +1061,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 257,
+      "line": 259,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.skewJumpMeasure",
       "snippet": "let q := u ^ 3 / (4 * u ^ 3 + m3 ^ 2)",
@@ -1076,7 +1076,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 258,
+      "line": 260,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.skewJumpMeasure",
       "api": "Real.sqrt",
@@ -1091,7 +1091,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 333,
+      "line": 335,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.skewRegMeasure",
       "snippet": "let s1 := 1 / s2",
@@ -1106,7 +1106,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 336,
+      "line": 338,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.skewRegMeasure",
       "api": "Real.sqrt",
@@ -1121,7 +1121,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 266,
+      "line": 268,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.skewSVMeasure",
       "snippet": "let h := m3 / (3 * s)",
@@ -1136,7 +1136,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 265,
+      "line": 267,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.skewSVMeasure",
       "api": "Real.sqrt",
@@ -1208,7 +1208,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 382,
+      "line": 384,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.svMeasure_moments",
       "snippet": "logMean (svMeasure v η) = -v / 2 ∧",
@@ -1223,7 +1223,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 246,
+      "line": 248,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.symLeptoMeasure",
       "snippet": "let Δ := Real.sqrt (k4 / (3 * p * (1 - p)))",
@@ -1238,7 +1238,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 246,
+      "line": 248,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.symLeptoMeasure",
       "api": "Real.sqrt",
@@ -1253,7 +1253,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 250,
+      "line": 252,
       "kind": "division_operator",
       "declaration": "FourMomentOptionPricing.symPlatyMeasure",
       "snippet": "let u := Real.sqrt (-k4 / 2)",
@@ -1268,7 +1268,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 250,
+      "line": 252,
       "kind": "junk_value_api",
       "declaration": "FourMomentOptionPricing.symPlatyMeasure",
       "api": "Real.sqrt",
@@ -6413,16 +6413,16 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "FourMomentOptionPricing/Sanity.lean",
   "source_files": 49,
-  "sources_sha256": "d46569c6241f9ba841e81a68714a7f359d499e67867cd05f9d0d47dc8f74918b",
+  "sources_sha256": "16af19693d57073e668be89988289e320364f90fca564f1c1792e3501e91b1e9",
   "per_file_sha256": {
     "FourMomentOptionPricing.lean": "98b8ac99ca033f4051691ce28354144e1172cd18931f0733f5b7156df5fc944f",
     "FourMomentOptionPricing/CallAxioms.lean": "31bcb800635200747bc2395e6d8dcf3960251c11098eeb18fc4eea1275d52cfb",
-    "FourMomentOptionPricing/Defs.lean": "1502ec5da577efc0633413f7e924a5e7ac9b17a8af7abf34221489a4aca2da19",
+    "FourMomentOptionPricing/Defs.lean": "7429657958faf313ab75ac7a657aa69908e025c15680cfd07685349fc5614aea",
     "FourMomentOptionPricing/DomWork/BumpWitness.lean": "a99ebae9a7e99d2c319cf92532e41e486fd0f9b8f2fe2f2d03c60c6eadc761a1",
     "FourMomentOptionPricing/DomWork/CallCurvature.lean": "7b203a7242c83a7a47bae68e343f5c247ed56fc9c81d727898c3910b1d4ff16e",
     "FourMomentOptionPricing/DomWork/CertCore.lean": "2fbb9f509d737ff9ebd02030b67d2db4488d4c32f84ff55ad76ba39545ec6177",
-    "FourMomentOptionPricing/DomWork/CertJump.lean": "bd9c3520da730c8d78eddb05c138272992f890dbfc1299d8aa88be5f781091dc",
-    "FourMomentOptionPricing/DomWork/CertSV.lean": "e6cec5871bdb2ac4fd29d1b05286e12123288a90b34cdc2feabde8b246456361",
+    "FourMomentOptionPricing/DomWork/CertJump.lean": "32743e96300ca179ae4d6582206ddd9214f801053cdf4f32c238883f595823e5",
+    "FourMomentOptionPricing/DomWork/CertSV.lean": "52010d0b7e6897107f18698d4840fe2a232fa76e1b77b1e01d4e85892bcec71f",
     "FourMomentOptionPricing/DomWork/HermiteBound.lean": "48a8c0a0d9c9dc8212e68f65baed4a53532ff5af021d28ae908be28dc9ee6f97",
     "FourMomentOptionPricing/DomWork/IntervalJet.lean": "576951a540be9d0a0d5241be2ac9bdc9d35c0d68e783071f238646ecaed85a94",
     "FourMomentOptionPricing/DomWork/JumpCore.lean": "c17245a1f72029900a8c09b6b851d9a0bd00a9301afa17cc5365bc935b268e25",
@@ -6446,18 +6446,18 @@
     "FourMomentOptionPricing/DomWork/SVCore.lean": "41a3c1f6b21db0db9549bc069c7850c36772922d41fc0b5ac3d74d7ab5b52038",
     "FourMomentOptionPricing/DomWork/lemmas_01.lean": "5438fd0f0b13146090482b8c9e7e30b12786ab553d9862f770fc368e8359e905",
     "FourMomentOptionPricing/DomWork/lemmas_02.lean": "041c660b20dc4db555b4b24a3d590c199627b65695113dfcede5e1eea748496f",
-    "FourMomentOptionPricing/DomWork/lemmas_03.lean": "7564ea33a22874b2d52991cdebe211c164e84bb823201f73dac647845ce3d4b2",
+    "FourMomentOptionPricing/DomWork/lemmas_03.lean": "2c697185724c6c0132bb9ac8f09038361736073131998a081f84125a7c0f6577",
     "FourMomentOptionPricing/DomWork/lemmas_05.lean": "efc43e2faec7d09f5eaf77bbff22c7bcd2201f34565947373c6ed8a70d7ffc8d",
     "FourMomentOptionPricing/DomWork/lemmas_06.lean": "585a87327e3d920775bff16a0514988c7840802d1fd6c5caeb1c5f34dfbbab41",
     "FourMomentOptionPricing/DomWork/lemmas_07.lean": "293396a53642748a8a8d68d7a89816c02923c35649cab0c2583a1c83d3391950",
     "FourMomentOptionPricing/DomWork/lemmas_08.lean": "1009b3dad0726349a953591562f5e164c02e6e3776e7e6ddc7aec87b39b823aa",
     "FourMomentOptionPricing/DomWork/lemmas_10.lean": "a2ca7bece05f728689f6cecaa7b5f2d2b0997594f605ca9c464f731164bf3aeb",
-    "FourMomentOptionPricing/DominanceClosure.lean": "547fd96b72bafc74f682ceeabb6e8aa9fe0ee450ca2d64033d800339d8200537",
+    "FourMomentOptionPricing/DominanceClosure.lean": "22a608fbc5f910c69f1b26dba6c2758afcad24829105f821cb981788669fbeca",
     "FourMomentOptionPricing/GaussianMoments.lean": "c5b89ceedfa32c173c770fc00833a6c5e726b75a4942519cadccd73c6d0638fa",
     "FourMomentOptionPricing/Identifiability.lean": "935895fe9c024f8f2cea15a9a61bc97e6ccb3b40fef707ca85142ff032cfe161",
     "FourMomentOptionPricing/M2GMCore.lean": "1632bae56ad7e4a62ae1bfc78761c66bc671c080fc22d9e896d1a19b9c98bb6c",
     "FourMomentOptionPricing/M2GMRealizability.lean": "1cbadc9a23842dceb22eccb7f6a2c2bcf64e670033fc59c1554271f1b98330e5",
-    "FourMomentOptionPricing/M2GMTheorem.lean": "c9a6e0973b89af0ac9b8d27c32e1fae107ca31b3173f9ea12087485f6866469a",
+    "FourMomentOptionPricing/M2GMTheorem.lean": "f1e9462757b817786586e46059b193ff3f65a0e3c612bf4ba3119f909527fb3b",
     "FourMomentOptionPricing/MarketLaws.lean": "171f39c97be996bce20bdf975a706e4a53904adf1a5ea0fcaafe4c87a272f49b",
     "FourMomentOptionPricing/MarketMoments.lean": "5eaae015b8a93823fe391c581a029676d011f6329abfb084ca42d7d29c327501",
     "FourMomentOptionPricing/MomentBands.lean": "2a6d10048e3681f315ba33116a49a134789adde065bbf23f7c0fcb18710b7f11",
@@ -6469,12 +6469,12 @@
     "FourMomentOptionPricing/Verify.lean": "c3de5c03137c0e12cdb6d1f38898b33d144bcd6a52e60e2759fd59b8f351cb41",
     "FourMomentOptionPricing.lean": "98b8ac99ca033f4051691ce28354144e1172cd18931f0733f5b7156df5fc944f",
     "FourMomentOptionPricing/CallAxioms.lean": "31bcb800635200747bc2395e6d8dcf3960251c11098eeb18fc4eea1275d52cfb",
-    "FourMomentOptionPricing/Defs.lean": "1502ec5da577efc0633413f7e924a5e7ac9b17a8af7abf34221489a4aca2da19",
+    "FourMomentOptionPricing/Defs.lean": "7429657958faf313ab75ac7a657aa69908e025c15680cfd07685349fc5614aea",
     "FourMomentOptionPricing/DomWork/BumpWitness.lean": "a99ebae9a7e99d2c319cf92532e41e486fd0f9b8f2fe2f2d03c60c6eadc761a1",
     "FourMomentOptionPricing/DomWork/CallCurvature.lean": "7b203a7242c83a7a47bae68e343f5c247ed56fc9c81d727898c3910b1d4ff16e",
     "FourMomentOptionPricing/DomWork/CertCore.lean": "2fbb9f509d737ff9ebd02030b67d2db4488d4c32f84ff55ad76ba39545ec6177",
-    "FourMomentOptionPricing/DomWork/CertJump.lean": "bd9c3520da730c8d78eddb05c138272992f890dbfc1299d8aa88be5f781091dc",
-    "FourMomentOptionPricing/DomWork/CertSV.lean": "e6cec5871bdb2ac4fd29d1b05286e12123288a90b34cdc2feabde8b246456361",
+    "FourMomentOptionPricing/DomWork/CertJump.lean": "32743e96300ca179ae4d6582206ddd9214f801053cdf4f32c238883f595823e5",
+    "FourMomentOptionPricing/DomWork/CertSV.lean": "52010d0b7e6897107f18698d4840fe2a232fa76e1b77b1e01d4e85892bcec71f",
     "FourMomentOptionPricing/DomWork/HermiteBound.lean": "48a8c0a0d9c9dc8212e68f65baed4a53532ff5af021d28ae908be28dc9ee6f97",
     "FourMomentOptionPricing/DomWork/IntervalJet.lean": "576951a540be9d0a0d5241be2ac9bdc9d35c0d68e783071f238646ecaed85a94",
     "FourMomentOptionPricing/DomWork/JumpCore.lean": "c17245a1f72029900a8c09b6b851d9a0bd00a9301afa17cc5365bc935b268e25",
@@ -6498,18 +6498,18 @@
     "FourMomentOptionPricing/DomWork/SVCore.lean": "41a3c1f6b21db0db9549bc069c7850c36772922d41fc0b5ac3d74d7ab5b52038",
     "FourMomentOptionPricing/DomWork/lemmas_01.lean": "5438fd0f0b13146090482b8c9e7e30b12786ab553d9862f770fc368e8359e905",
     "FourMomentOptionPricing/DomWork/lemmas_02.lean": "041c660b20dc4db555b4b24a3d590c199627b65695113dfcede5e1eea748496f",
-    "FourMomentOptionPricing/DomWork/lemmas_03.lean": "7564ea33a22874b2d52991cdebe211c164e84bb823201f73dac647845ce3d4b2",
+    "FourMomentOptionPricing/DomWork/lemmas_03.lean": "2c697185724c6c0132bb9ac8f09038361736073131998a081f84125a7c0f6577",
     "FourMomentOptionPricing/DomWork/lemmas_05.lean": "efc43e2faec7d09f5eaf77bbff22c7bcd2201f34565947373c6ed8a70d7ffc8d",
     "FourMomentOptionPricing/DomWork/lemmas_06.lean": "585a87327e3d920775bff16a0514988c7840802d1fd6c5caeb1c5f34dfbbab41",
     "FourMomentOptionPricing/DomWork/lemmas_07.lean": "293396a53642748a8a8d68d7a89816c02923c35649cab0c2583a1c83d3391950",
     "FourMomentOptionPricing/DomWork/lemmas_08.lean": "1009b3dad0726349a953591562f5e164c02e6e3776e7e6ddc7aec87b39b823aa",
     "FourMomentOptionPricing/DomWork/lemmas_10.lean": "a2ca7bece05f728689f6cecaa7b5f2d2b0997594f605ca9c464f731164bf3aeb",
-    "FourMomentOptionPricing/DominanceClosure.lean": "547fd96b72bafc74f682ceeabb6e8aa9fe0ee450ca2d64033d800339d8200537",
+    "FourMomentOptionPricing/DominanceClosure.lean": "22a608fbc5f910c69f1b26dba6c2758afcad24829105f821cb981788669fbeca",
     "FourMomentOptionPricing/GaussianMoments.lean": "c5b89ceedfa32c173c770fc00833a6c5e726b75a4942519cadccd73c6d0638fa",
     "FourMomentOptionPricing/Identifiability.lean": "935895fe9c024f8f2cea15a9a61bc97e6ccb3b40fef707ca85142ff032cfe161",
     "FourMomentOptionPricing/M2GMCore.lean": "1632bae56ad7e4a62ae1bfc78761c66bc671c080fc22d9e896d1a19b9c98bb6c",
     "FourMomentOptionPricing/M2GMRealizability.lean": "1cbadc9a23842dceb22eccb7f6a2c2bcf64e670033fc59c1554271f1b98330e5",
-    "FourMomentOptionPricing/M2GMTheorem.lean": "c9a6e0973b89af0ac9b8d27c32e1fae107ca31b3173f9ea12087485f6866469a",
+    "FourMomentOptionPricing/M2GMTheorem.lean": "f1e9462757b817786586e46059b193ff3f65a0e3c612bf4ba3119f909527fb3b",
     "FourMomentOptionPricing/MarketLaws.lean": "171f39c97be996bce20bdf975a706e4a53904adf1a5ea0fcaafe4c87a272f49b",
     "FourMomentOptionPricing/MarketMoments.lean": "5eaae015b8a93823fe391c581a029676d011f6329abfb084ca42d7d29c327501",
     "FourMomentOptionPricing/MomentBands.lean": "2a6d10048e3681f315ba33116a49a134789adde065bbf23f7c0fcb18710b7f11",

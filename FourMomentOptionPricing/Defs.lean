@@ -94,7 +94,9 @@ noncomputable def multiScaleMeasure (v η J : ℝ) : Measure ℝ :=
   ENNReal.ofReal (1 / 4) • gaussianReal (c + J) (Real.toNNReal (v * (1 + η))) +
   ENNReal.ofReal (1 / 4) • gaussianReal (c - J / 2) (Real.toNNReal (v * (1 - η / 2)))
 
-/-- Realistic non-Gaussian continuous martingale market class spanning all three families. -/
+/-- Non-Gaussian benchmark market class of terminal log-return laws for one-period
+risk-neutral martingale pricing spanning the three closed parameter boxes (`svMeasure`,
+`jumpMeasure`, and `multiScaleMeasure`). -/
 def InMarketClass (μ : Measure ℝ) : Prop :=
   (∃ v η : ℝ, (1 / 25 : ℝ) ≤ v ∧ v ≤ 1 ∧ (1 / 5 : ℝ) ≤ η ∧ η ≤ 4 / 5 ∧
     μ = svMeasure v η) ∨

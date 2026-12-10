@@ -12,9 +12,11 @@ public import FourMomentOptionPricing.DomWork.SVCore
 /-!
 # Verified Pure-Kernel SV-MS Overlap Certificate (`CertSV`)
 
-Auto-generated exact `2^52` fixed-point certificate tree (`36` Accept leaves, `60` Exclude leaves;
-worst-case certified corner ratio `0.642114 < 0.75`, min net margin `8.451e-06`).
-Verified directly in the Lean 4 kernel via `by decide +kernel` (zero `native_decide`, zero `sorry`).
+Auto-generated exact `2^52` fixed-point certificate tree (`36` Accept leaves, `60` Exclude leaves).
+Verified directly in the Lean 4 kernel via `by decide +kernel` (zero `native_decide`, zero `sorry`)
+to certify the `≤ 3/4` compatibility bound (`sv_ms_compatible`); offline generator diagnostics
+(not separately certified in Lean) observed a max corner ratio near `0.642114` and min net margin
+near `8.451e-06`.
 -/
 
 namespace FourMomentOptionPricing.CertSV

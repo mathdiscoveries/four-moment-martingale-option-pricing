@@ -61,7 +61,7 @@ sources:
     location: "Pacific Journal of Mathematics 6 (1956), no. 3, 405-439"
     relationship: adapts
     author_endorsement: n/a
-    note: "Classical hyperconvex metric-space ball-intersection criterion (§2, Definition 1, p. 410) and pointwise lower-envelope construction for C(K) (§5, Theorem 1, p. 431); MomentBands.common_surface_iff (C14) adapts this criterion and anchored lower envelope MomentBands.surface to the cone of static-arbitrage-free call surfaces (preserving monotonicity, convexity, positive homogeneity, and payoff bounds), while the cross-family overlap estimates earning the uniform 3/4 relative factor (C19-C21) are separate original contributions."
+    note: "Classical hyperconvex metric-space ball-intersection criterion (§2, Definition 1, p. 410) and pointwise lower-envelope construction for C(K) (§5, Theorem 1, p. 431); MomentBands.common_surface_iff (C14) adapts this criterion and anchored lower envelope MomentBands.surface to call surfaces satisfying the four weak one-maturity call-surface axioms IsArbitrageFreeCall (preserving monotonicity, convexity, positive homogeneity, and payoff bounds; without asserting high-strike decay or a representing measure), while the cross-family overlap estimates earning the uniform 3/4 relative factor (C19-C21) are separate original contributions."
   - title: "The Pricing of Options and Corporate Liabilities"
     authors:
       - "Fischer Black"
@@ -565,7 +565,7 @@ alignment:
       lean: "FourMomentOptionPricing.depressedCubicRoot_eq_cardano"
       module: "Challenge"
       status: proved
-    - source: "C24: General 2-component martingale Gaussian mixture mix2Martingale p mu1 mu2 v1 v2 satisfies IsMartingaleLaw for all 0 <= p <= 1 and real mu1, mu2, v1, v2."
+    - source: "C24: General 2-component martingale Gaussian mixture mix2Martingale p mu1 mu2 v1 v2 satisfies IsMartingaleLaw for all 0 <= p <= 1 and arbitrary real shifts mu1, mu2 and raw real variance parameters v1, v2 (negative v1 or v2 clipped to 0 via Real.toNNReal in both components and drift)."
       lean: "FourMomentOptionPricing.mix2Martingale_isMartingaleLaw"
       module: "Challenge"
       status: proved
@@ -597,7 +597,7 @@ alignment:
       lean: "FourMomentOptionPricing.m2gmCall_gaussian"
       module: "Challenge"
       status: proved
-    - source: "C32: On symmetric leptokurtic states 0 < k4 <= 3*v^2, m2gmMeasure v 0 (3*v^2 + k4) equals the equal-weight variance mixture mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3))."
+    - source: "C32: For all real v and 0 < k4 <= 3*v^2, m2gmMeasure v 0 (3*v^2 + k4) equals mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3)) (positive-variance symmetric leptokurtic mixture for v > 0; extended algebraic identity with identical Real.toNNReal clipping for v < 0)."
       lean: "FourMomentOptionPricing.m2gmMeasure_symSV"
       module: "Challenge"
       status: proved
@@ -673,7 +673,7 @@ alignment:
       lean: "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound"
       module: "Challenge"
       status: proved
-    - source: "C51: Strict-interior positive component variances: for all v > 0 and m3^2/v + v^2 < m4, m2gmRegMeasure v m3 m4 equals mix2Martingale p mu1 mu2 v1 v2 with p in (0, 1) and v1, v2 > 0."
+    - source: "C51: Strict-interior positive weights and component variances: for all v > 0 and m3^2/v + v^2 < m4, m2gmRegMeasure v m3 m4 equals mix2Martingale p mu1 mu2 v1 v2 with 0 < p < 1 and v1, v2 > 0 (components coincide at Gaussian moments m3 = 0, m4 = 3*v^2)."
       lean: "FourMomentOptionPricing.m2gmRegMeasure_strictInterior_pos"
       module: "Challenge"
       status: proved

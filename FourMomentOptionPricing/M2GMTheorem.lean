@@ -79,7 +79,10 @@ theorem m2gmCall_gaussian (S K : ℝ) {v : ℝ} (hv : 0 < v) :
   unfold m2gmCall bsCall
   rw [m2gmMeasure_gaussian hv]
 
-/-- Exact symmetric SV formula for `m2gmMeasure` when `m3 = 0` and `0 < k4 ≤ 3 * v^2`. -/
+/-- Exact equal-weight symmetric mixture identity for `m2gmMeasure` when `m3 = 0` and
+`0 < k4 ≤ 3 * v^2`: on the positive-variance financial domain `v > 0` both component variances
+`v ± √(k4 / 3)` are nonnegative, while the theorem omits `v > 0` and also holds algebraically
+for negative `v` because both sides apply identical `Real.toNNReal` variance clipping. -/
 theorem m2gmMeasure_symSV {v k4 : ℝ} (hk4_pos : 0 < k4) (hk4_le : k4 ≤ 3 * v ^ 2) :
     m2gmMeasure v 0 (3 * v ^ 2 + k4) =
       mix2Martingale (1 / 2) 0 0 (v - Real.sqrt (k4 / 3)) (v + Real.sqrt (k4 / 3)) := by
@@ -601,11 +604,12 @@ theorem m2gmReg_posSkew_shift_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : 0 < m3)
   have hrhs_eq : 3 * m3 / v + m3 / Real.sqrt k4 = m3 * (3 / v + 1 / Real.sqrt k4) := by ring
   linarith
 
-/-- Supporting regularity theorem (strict-interior nondegeneracy): at every strict-interior
-Hamburger-cone point `v > 0`, `m3^2 / v + v^2 < m4`, the regularized two-Gaussian mixture
-`m2gmRegMeasure v m3 m4` equals a nondegenerate two-component martingale Gaussian mixture
-`mix2Martingale p μ₁ μ₂ v₁ v₂` with strictly positive weights (`0 < p < 1`) and strictly
-positive component variances (`0 < v₁ ∧ 0 < v₂`). -/
+/-- Supporting regularity theorem (strict-interior positive weights and variances): at every
+strict-interior Hamburger-cone point `v > 0`, `m3^2 / v + v^2 < m4`, the regularized
+two-Gaussian mixture `m2gmRegMeasure v m3 m4` equals `mix2Martingale p μ₁ μ₂ v₁ v₂` with
+strictly positive weights (`0 < p < 1`) and strictly positive component variances
+(`0 < v₁ ∧ 0 < v₂`) across all four branches (at Gaussian moments `m3 = 0, m4 = 3 * v^2`,
+the two components coincide with `p = 1/2, μ₁ = μ₂ = 0, v₁ = v₂ = v`). -/
 theorem m2gmRegMeasure_strictInterior_pos {v m3 m4 : ℝ} (hv : 0 < v)
     (hH : m3 ^ 2 / v + v ^ 2 < m4) :
     ∃ p μ₁ μ₂ v₁ v₂ : ℝ,
