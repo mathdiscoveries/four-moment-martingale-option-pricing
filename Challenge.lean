@@ -22,13 +22,21 @@ propositions, and corollaries across two complementary pure-kernel Lean 4 pillar
    (`CertSV.sv_ms_compatible`, `CertJump.jump_ms_compatible`), and the verbatim 3-family
    `<= 3/4` worst-case pricing-error dominance existence theorem
    `better_than_black_scholes_first_principles`.
-2. **Pillar 2 — Universal Closed-Form 2-Gaussian Martingale Mixtures (30 Lean-verified
+2. **Pillar 2 — Universal Algebraic 2-Gaussian Martingale Mixtures (30 Lean-verified
    declarations: 7 main theorems and 23 supporting):**
-   Depressed-cubic positive-root existence (`depressedCubic_exists_pos`) and Cardano characterization, general 2-component martingale Gaussian mixture
-   moments (`mix2Martingale`), global Hamburger-cone realizability and static no-arbitrage for
-   `M2GM-Jump`, `M2GM-SVShift`, and coupled-cubic `M2GM-Reg` (exact SV/Jump zero-error recovery,
+   Depressed-cubic positive-root existence (`depressedCubic_exists_pos`, selecting the unique
+   positive root algebraically across the full cone via `Classical.choose`) and Cardano radical
+   characterization (`depressedCubicRoot_eq_cardano`, formally proved in Lean where the cubic
+   discriminant is nonnegative; on the negative-discriminant three-real-root region the radical
+   formula is not formalized), general 2-component martingale Gaussian mixture
+   moments (`mix2Martingale`, requiring `0 ≤ p ≤ 1` for `IsMartingaleLaw` and additionally
+   `v₁, v₂ ≥ 0` and `(1 - p) * μ₁ + p * μ₂ = 0` for the central-moment formulas), global
+   Hamburger-cone realizability and static no-arbitrage for
+   `M2GM-Jump`, `M2GM-SVShift`, and coupled-cubic `M2GM-Reg` (exact zero-error recovery on
+   `svMeasure` for `v > 0, 0 < η < 1` and on `jumpMeasure` for `v₀ > 0, 0 < p < 1/2, J < 0`,
    negative-skew exponent bound `mu_2 + v_2 / 2 <= v / 2`, positive-skew linear-shift bound
-   `0 < mu_2 <= m_3 * (3 / v + 1 / sqrt k_4)`, and strict-interior positive component variances
+   `0 < mu_2 <= m_3 * (3 / v + 1 / sqrt k_4)` at fixed `v > 0, k_4 > 0`, and strict-interior
+   positive component variances
    `m2gmRegMeasure_strictInterior_pos`), and separately martingale normalization,
    call-price identity, static no-arbitrage, and Gaussian collapse for `M2GM-Blend`.
 
@@ -176,7 +184,7 @@ noncomputable def radius (μ : Measure ℝ) : ℝ :=
 def compatible (μ ν : Measure ℝ) : Prop :=
   ∀ K : ℝ, 0 < K → |callPrice μ 1 K - callPrice ν 1 K| ≤ radius μ + radius ν
 
-/-! ## Section 3. Universal Closed-Form 2-Gaussian Martingale Mixture (M2GM) Definitions -/
+/-! ## Section 3. Universal Algebraic 2-Gaussian Martingale Mixture (M2GM) Definitions -/
 
 def depressedCubic (a b c u : ℝ) : ℝ :=
   a * u ^ 3 + b * u - c

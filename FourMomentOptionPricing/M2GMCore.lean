@@ -27,8 +27,11 @@ This module provides:
    `a * u ^ 3 + b * u - c = 0` (`a > 0, c > 0`), used by both the equal-variance
    jump-skew M2GM operator (`a = 2, b = k4, c = m3^2`) and the equal-weight
    SV+shift M2GM operator (`a = 6, b = 3 * k4, c = m3^2`).
-2. The general 2-component martingale Gaussian mixture `mix2Martingale`, with
-   unconditional `IsMartingaleLaw` and closed-form first four central moments.
+2. The general 2-component martingale Gaussian mixture `mix2Martingale`, proving
+   `IsMartingaleLaw` for all weights `0 ≤ p ≤ 1` (and arbitrary real shifts and
+   variances; C24) and closed-form first four central moments in the supplied
+   parameters under `0 ≤ p ≤ 1`, nonnegative component variances `v₁, v₂ ≥ 0`,
+   and centered component shifts `(1 - p) * μ₁ + p * μ₂ = 0` (C25).
 3. Definitions of the universal Hamburger-cone operators `m2gmJumpMeasure` /
    `m2gmJumpCall`, `m2gmMeasure` / `m2gmCall`, and their convex blend
    `m2gmBlendMeasure` / `m2gmBlendCall`.
@@ -214,7 +217,9 @@ theorem mix2Martingale_isMartingaleLaw {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
       simp only [Z]; ring
     rw [hfact, inv_mul_cancel₀ hZ.ne']
 
-/-- Exact first four central moments of a centered 2-component martingale Gaussian mixture. -/
+/-- Exact first four central moments of `mix2Martingale` in the supplied parameters under
+`0 ≤ p ≤ 1`, nonnegative component variances `v₁, v₂ ≥ 0`, and centered component shifts
+`(1 - p) * μ₁ + p * μ₂ = 0`. -/
 theorem mix2Martingale_moments {p μ₁ μ₂ v₁ v₂ : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) (hcenter : (1 - p) * μ₁ + p * μ₂ = 0) :
     logMean (mix2Martingale p μ₁ μ₂ v₁ v₂) = mix2Drift p μ₁ μ₂ v₁ v₂ ∧

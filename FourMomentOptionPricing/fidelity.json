@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FourMomentOptionPricing",
   "spec_module": "Challenge",
-  "sources_sha256": "0174adc12eebd0792bae0fd3d9f98692027310e5f13e8d4784dc7e239e790b8e",
+  "sources_sha256": "6dc767cbb3a1966f29a5b112f7512fe693ae071ee265383cd4c973572cf7f2bf",
   "discipline": "econ-finance",
   "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],
@@ -501,7 +501,7 @@
     },
     {
       "id": "C50",
-      "informal_statement": "For every positive-skew leptokurtic point in the Hamburger cone (`v > 0, m3 > 0, k4 = m4 - 3*v^2 > 0, m3^2/v + v^2 <= m4`), the coupled-cubic upward shift satisfies `0 < regMu2 v k4 m3 <= m3 * (3/v + 1/sqrt k4)`, proving linear decay `mu2 = O(m3) -> 0+` as `m3 -> 0+` and eliminating the classical equal-variance `1/m3` positive-skew martingale-shift singularity.",
+      "informal_statement": "For every positive-skew leptokurtic point in the Hamburger cone (`v > 0, m3 > 0, k4 = m4 - 3*v^2 > 0, m3^2/v + v^2 <= m4`), the coupled-cubic upward shift satisfies `0 < regMu2 v k4 m3 <= m3 * (3/v + 1/sqrt k4)`, proving linear decay `mu2 = O(m3) -> 0+` as `m3 -> 0+` at fixed `v > 0, k4 > 0` and eliminating the classical equal-variance `1/m3` positive-skew martingale-shift singularity.",
       "lean_theorem": "FourMomentOptionPricing.m2gmReg_posSkew_shift_bound",
       "fidelity": "exact",
       "counts_as_lean": true,

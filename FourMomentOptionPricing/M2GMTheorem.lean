@@ -21,8 +21,11 @@ namespace FourMomentOptionPricing
 /-! # Universal M2GM Hamburger-Cone Main Theorems
 
 This module establishes all core mathematical guarantees for the universal,
-model-blind, closed-form Moment-Matched 2-Component Martingale Gaussian Mixture
-operators `m2gmJumpCall` and `m2gmCall` across the ENTIRE Hamburger moment cone
+model-blind, algebraic Moment-Matched 2-Component Martingale Gaussian Mixture
+operators `m2gmJumpCall` and `m2gmCall` (selecting the unique positive depressed-cubic
+root via `Classical.choose` across the full cone, with the Cardano radical formula
+formally proved in Lean where the cubic discriminant is nonnegative) across the ENTIRE
+Hamburger moment cone
 `{(v, m3, m4) : 0 < v ∧ m3 ^ 2 / v + v ^ 2 ≤ m4}`:
 
 1. Exact Black-Scholes correspondence at Gaussian moments `(m3 = 0, m4 = 3 v^2)`:
@@ -34,11 +37,11 @@ operators `m2gmJumpCall` and `m2gmCall` across the ENTIRE Hamburger moment cone
 4. Universal exact 4-moment realizability (`logVar = v ∧ logM3 = m3 ∧ logM4 = m4`)
    with zero fallback to Black-Scholes:
    `m2gmJumpMeasure_moments`, `m2gmMeasure_moments` (from `M2GMRealizability`).
-5. Exact recovery (0 pricing error identically) of the entire stochastic-volatility
-   family `svMeasure v η` (`v > 0, η ∈ (0, 1)`) by `m2gmCall`:
+5. Exact recovery (0 pricing error identically) on the compared stochastic-volatility
+   domain `svMeasure v η` (`v > 0, 0 < η < 1`) by `m2gmCall`:
    `m2gmMeasure_exact_svMeasure`, `m2gmCall_exact_svMeasure`, `m2gmCall_supPricingError_svMeasure`.
-6. Exact recovery (0 pricing error identically) of the entire crash-jump family
-   `jumpMeasure v0 p J` (`v0 > 0, p ∈ (0, 1/2), J < 0`) by `m2gmJumpCall`:
+6. Exact recovery (0 pricing error identically) on the compared crash-jump domain
+   `jumpMeasure v0 p J` (`v0 > 0, 0 < p < 1/2, J < 0`) by `m2gmJumpCall`:
    `m2gmJumpMeasure_exact_jumpMeasure`, `m2gmJumpCall_exact_jumpMeasure`,
    `m2gmJumpCall_supPricingError_jumpMeasure`.
 7. Global no-arbitrage, martingale law, and Gaussian correspondence for any convex
@@ -114,7 +117,7 @@ lemma supPricingError_eq_zero_of_eq {C : ℝ → ℝ → ℝ} {μ : Measure ℝ}
       exact ⟨1, zero_lt_one, by rw [h 1 zero_lt_one, sub_self, abs_zero]⟩
   rw [hset, csSup_singleton]
 
-/-! ## 5. Exact Recovery of the Entire Stochastic-Volatility Family (`svMeasure`) -/
+/-! ## 5. Exact Recovery on the Compared Stochastic-Volatility Domain (`svMeasure`, `v > 0, 0 < η < 1`) -/
 
 /-- `m2gmMeasure` recovers `svMeasure v η` identically for every `v > 0, η ∈ (0, 1)`. -/
 theorem m2gmMeasure_exact_svMeasure {v η : ℝ} (hv : 0 < v) (hη0 : 0 < η) (hη1 : η < 1) :
@@ -196,7 +199,8 @@ theorem m2gmCall_exact_svMeasure (S K : ℝ) {v η : ℝ} (hv : 0 < v) (hη0 : 0
   unfold m2gmCall
   rw [m2gmMeasure_exact_svMeasure hv hη0 hη1]
 
-/-- Identically zero worst-case pricing error of `m2gmCall` across the entire SV family. -/
+/-- Identically zero worst-case pricing error of `m2gmCall` across the compared SV domain
+(`v > 0, 0 < η < 1`). -/
 theorem m2gmCall_supPricingError_svMeasure {v η : ℝ} (hv : 0 < v) (hη0 : 0 < η) (hη1 : η < 1) :
     supPricingError
       (fun S K => m2gmCall S K (logVar (svMeasure v η))
@@ -204,7 +208,7 @@ theorem m2gmCall_supPricingError_svMeasure {v η : ℝ} (hv : 0 < v) (hη0 : 0 <
       (svMeasure v η) = 0 :=
   supPricingError_eq_zero_of_eq fun K _ => m2gmCall_exact_svMeasure 1 K hv hη0 hη1
 
-/-! ## 6. Exact Recovery of the Entire Crash-Jump Family (`jumpMeasure`) -/
+/-! ## 6. Exact Recovery on the Compared Crash-Jump Domain (`jumpMeasure`, `v0 > 0, 0 < p < 1/2, J < 0`) -/
 
 /-- `m2gmJumpMeasure` recovers `jumpMeasure v0 p J` identically for every
 `v0 > 0, p ∈ (0, 1/2), J < 0`. -/
@@ -289,7 +293,8 @@ theorem m2gmJumpCall_exact_jumpMeasure (S K : ℝ) {v0 p J : ℝ}
   unfold m2gmJumpCall
   rw [m2gmJumpMeasure_exact_jumpMeasure hv0 hp0 hp1 hJ]
 
-/-- Identically zero worst-case pricing error of `m2gmJumpCall` across the entire crash-jump family. -/
+/-- Identically zero worst-case pricing error of `m2gmJumpCall` across the compared crash-jump
+domain (`v0 > 0, 0 < p < 1/2, J < 0`). -/
 theorem m2gmJumpCall_supPricingError_jumpMeasure {v0 p J : ℝ}
     (hv0 : 0 < v0) (hp0 : 0 < p) (hp1 : p < 1 / 2) (hJ : J < 0) :
     supPricingError
@@ -522,9 +527,10 @@ theorem m2gmReg_negSkew_exp_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : m3 < 0)
     mul_nonpos_of_nonneg_of_nonpos hs2_pos.le (by linarith)
   linarith
 
-/-- Linear-in-`m3` upward shift bound as `m3 → 0+` for every leptokurtic state (`k4 > 0`):
-`0 < μ₂ ≤ m3 * (3 / v + 1 / √k4)`, formally resolving the classical EQMOM `m3 → 0+`
-singularity (`d ≈ k4 / m3 → +∞`). -/
+/-- Linear-in-`m3` upward shift bound (`0 < μ₂ ≤ m3 * (3 / v + 1 / √k4)`) for every
+positive-skew leptokurtic state (`v > 0, m3 > 0, k4 > 0`), yielding linear decay
+`μ₂ = O(m3) → 0+` as `m3 → 0+` at fixed `v > 0, k4 > 0` and formally resolving the
+classical EQMOM `m3 → 0+` singularity (`d ≈ k4 / m3 → +∞`) at fixed `v > 0, k4 > 0`. -/
 theorem m2gmReg_posSkew_shift_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : 0 < m3)
     (hk4 : 0 < m4 - 3 * v ^ 2) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :
     let k4 := m4 - 3 * v ^ 2

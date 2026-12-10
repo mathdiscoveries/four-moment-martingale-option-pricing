@@ -157,7 +157,7 @@ noncomputable def radius (μ : Measure ℝ) : ℝ :=
 def compatible (μ ν : Measure ℝ) : Prop :=
   ∀ K : ℝ, 0 < K → |callPrice μ 1 K - callPrice ν 1 K| ≤ radius μ + radius ν
 
-/-! ## Section 3. Universal Closed-Form 2-Gaussian Martingale Mixture (M2GM) Definitions -/
+/-! ## Section 3. Universal Algebraic 2-Gaussian Martingale Mixture (M2GM) Definitions -/
 
 def depressedCubic (a b c u : ℝ) : ℝ :=
   a * u ^ 3 + b * u - c
