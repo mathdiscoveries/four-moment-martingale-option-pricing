@@ -22,10 +22,12 @@ namespace FourMomentOptionPricing
 
 This module establishes all core mathematical guarantees for the universal,
 model-blind, algebraic Moment-Matched 2-Component Martingale Gaussian Mixture
-operators `m2gmJumpCall` and `m2gmCall` (selecting the unique positive depressed-cubic
-root via `Classical.choose` across the full cone, with the Cardano radical formula
-formally proved in Lean where the cubic discriminant is nonnegative) across the ENTIRE
-Hamburger moment cone
+operators `m2gmJumpCall` and `m2gmCall` (invoking `depressedCubicRoot` on nonzero-skew
+inputs `m3 ≠ 0`, where `a > 0, c > 0`, positive-root existence is proved via the
+intermediate value theorem, `Classical.choose` selects the unique positive witness, and
+the Cardano radical formula is formally proved in Lean where the cubic discriminant is
+nonnegative, while zero-skew inputs `m3 = 0` are handled by separate branches) across
+the ENTIRE Hamburger moment cone
 `{(v, m3, m4) : 0 < v ∧ m3 ^ 2 / v + v ^ 2 ≤ m4}`:
 
 1. Exact Black-Scholes correspondence at Gaussian moments `(m3 = 0, m4 = 3 v^2)`:

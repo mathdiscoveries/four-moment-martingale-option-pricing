@@ -24,11 +24,13 @@ propositions, and corollaries across two complementary pure-kernel Lean 4 pillar
    `better_than_black_scholes_first_principles`.
 2. **Pillar 2 — Universal Algebraic 2-Gaussian Martingale Mixtures (30 Lean-verified
    declarations: 7 main theorems and 23 supporting):**
-   Depressed-cubic positive-root existence (`depressedCubic_exists_pos`, selecting the unique
-   positive root algebraically across the full cone via `Classical.choose`) and Cardano radical
-   characterization (`depressedCubicRoot_eq_cardano`, formally proved in Lean where the cubic
-   discriminant is nonnegative; on the negative-discriminant three-real-root region the radical
-   formula is not formalized), general 2-component martingale Gaussian mixture
+   Depressed-cubic positive-root existence (`depressedCubic_exists_pos`, proved for `a > 0, c > 0`
+   via the intermediate value theorem, with `depressedCubicRoot` selecting the unique positive
+   witness via `Classical.choose` on nonzero-skew inputs `m_3 ≠ 0`, while zero-skew inputs
+   `m_3 = 0` are handled by separate branches without invoking the cubic selector) and Cardano
+   radical characterization (`depressedCubicRoot_eq_cardano`, formally proved in Lean for
+   `a > 0, c > 0` where the cubic discriminant is nonnegative; on the negative-discriminant
+   three-real-root region the radical formula is not formalized), general 2-component martingale Gaussian mixture
    moments (`mix2Martingale`, requiring `0 ≤ p ≤ 1` for `IsMartingaleLaw` and additionally
    `v₁, v₂ ≥ 0` and `(1 - p) * μ₁ + p * μ₂ = 0` for the central-moment formulas), global
    Hamburger-cone realizability and static no-arbitrage for

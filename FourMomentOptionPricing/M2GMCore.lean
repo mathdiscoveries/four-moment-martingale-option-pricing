@@ -137,8 +137,9 @@ lemma realCbrt_strictMono : StrictMono realCbrt := by
   rw [realCbrt_pow_three, realCbrt_pow_three] at h3
   linarith
 
-/-- Explicit Cardano radical formula for `depressedCubicRoot a b c` whenever the cubic
-discriminant `(c / (2 * a))^2 + (b / (3 * a))^3` is nonnegative (including all `b ≥ 0`). -/
+/-- Explicit Cardano radical formula for `depressedCubicRoot a b c` for `a > 0, c > 0`
+whenever the cubic discriminant `(c / (2 * a))^2 + (b / (3 * a))^3` is nonnegative
+(including all `b ≥ 0`). -/
 theorem depressedCubicRoot_eq_cardano {a b c : ℝ} (ha : 0 < a) (hc : 0 < c)
     (hΔ : 0 ≤ (c / (2 * a)) ^ 2 + (b / (3 * a)) ^ 3) :
     let A := c / (2 * a)
