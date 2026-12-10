@@ -23,9 +23,9 @@ for the four-moment uniform dominance problem in 100% pure-kernel Lean 4 (`0 sor
 2. `CertSV.lean` proves `sv_ms_compatible` via a kernel-verified fixed-point (`2^52`) Hermite
    weighted-Sobolev upper bound + Gaussian-bump Carr-Madan lower bound + 2nd-order Jet curvature
    tree (`36` Accept leaves, `60` Exclude leaves, worst-case corner ratio `0.642114 < 0.75`).
-3. `CertJump.lean` proves `jump_ms_compatible` by combining `32` separately kernel-checked
-   `t`-shards covering `[7/25, 7/10] × [1/10, 1/2] × [1/25, 1]` (`8,189` Accept leaves, `4,444`
-   Exclude leaves, worst-case corner ratio `0.736065 < 0.75`).
+3. `CertJump.lean` proves `jump_ms_compatible` by combining `16` separately kernel-checked
+   `t`-shards covering `[7/25, 7/10] × [1/10, 1/2] × [1/25, 1]` (`1,112` Accept leaves, `862`
+   Exclude leaves, worst-case corner ratio `0.725559 < 0.75`).
 -/
 
 open MeasureTheory ProbabilityTheory

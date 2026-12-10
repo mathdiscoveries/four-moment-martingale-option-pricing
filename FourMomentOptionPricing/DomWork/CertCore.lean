@@ -38,54 +38,57 @@ open FourMomentOptionPricing.HermiteBound
 
 /-! ### 1. Exact Constants and Option-Safe `Ival` & `Jet2` Combinators -/
 
-def I_HALF : Ival := Ival.ofRat 1 2
-def I_QUARTER : Ival := Ival.ofRat 1 4
-def I_FIFTH : Ival := Ival.ofRat 1 5
-def I_FOUR_FIFTHS : Ival := Ival.ofRat 4 5
-def I_THREE_QUARTERS : Ival := Ival.ofRat 3 4
-def I_TWENTIETH : Ival := Ival.ofRat 1 20
-def I_TENTH : Ival := Ival.ofRat 1 10
-def I_TWENTY_FIFTH : Ival := Ival.ofRat 1 25
-def I_TWO_FIFTHS : Ival := Ival.ofRat 2 5
-def I_THREE_TENTHS : Ival := Ival.ofRat 3 10
+def I_HALF : Ival := ⟨Int.ofNat 2251799813685248, Int.ofNat 2251799813685248⟩
+def I_QUARTER : Ival := ⟨Int.ofNat 1125899906842624, Int.ofNat 1125899906842624⟩
+def I_FIFTH : Ival := ⟨Int.ofNat 900719925474099, Int.ofNat 900719925474100⟩
+def I_FOUR_FIFTHS : Ival := ⟨Int.ofNat 3602879701896396, Int.ofNat 3602879701896397⟩
+def I_THREE_QUARTERS : Ival := ⟨Int.ofNat 3377699720527872, Int.ofNat 3377699720527872⟩
+def I_TWENTIETH : Ival := ⟨Int.ofNat 225179981368524, Int.ofNat 225179981368525⟩
+def I_TENTH : Ival := ⟨Int.ofNat 450359962737049, Int.ofNat 450359962737050⟩
+def I_TWENTY_FIFTH : Ival := ⟨Int.ofNat 180143985094819, Int.ofNat 180143985094820⟩
+def I_TWO_FIFTHS : Ival := ⟨Int.ofNat 1801439850948198, Int.ofNat 1801439850948199⟩
+def I_THREE_TENTHS : Ival := ⟨Int.ofNat 1351079888211148, Int.ofNat 1351079888211149⟩
 
-lemma I_HALF_mem : I_HALF.mem (1 / 2 : ℝ) := by simpa [I_HALF] using Ival.ofRat_mem (p := 1) (q := 2) (by decide)
-lemma I_QUARTER_mem : I_QUARTER.mem (1 / 4 : ℝ) := by simpa [I_QUARTER] using Ival.ofRat_mem (p := 1) (q := 4) (by decide)
-lemma I_FIFTH_mem : I_FIFTH.mem (1 / 5 : ℝ) := by simpa [I_FIFTH] using Ival.ofRat_mem (p := 1) (q := 5) (by decide)
-lemma I_FOUR_FIFTHS_mem : I_FOUR_FIFTHS.mem (4 / 5 : ℝ) := by simpa [I_FOUR_FIFTHS] using Ival.ofRat_mem (p := 4) (q := 5) (by decide)
-lemma I_THREE_QUARTERS_mem : I_THREE_QUARTERS.mem (3 / 4 : ℝ) := by simpa [I_THREE_QUARTERS] using Ival.ofRat_mem (p := 3) (q := 4) (by decide)
-lemma I_TWENTIETH_mem : I_TWENTIETH.mem (1 / 20 : ℝ) := by simpa [I_TWENTIETH] using Ival.ofRat_mem (p := 1) (q := 20) (by decide)
-lemma I_TENTH_mem : I_TENTH.mem (1 / 10 : ℝ) := by simpa [I_TENTH] using Ival.ofRat_mem (p := 1) (q := 10) (by decide)
-lemma I_TWENTY_FIFTH_mem : I_TWENTY_FIFTH.mem (1 / 25 : ℝ) := by simpa [I_TWENTY_FIFTH] using Ival.ofRat_mem (p := 1) (q := 25) (by decide)
-lemma I_TWO_FIFTHS_mem : I_TWO_FIFTHS.mem (2 / 5 : ℝ) := by simpa [I_TWO_FIFTHS] using Ival.ofRat_mem (p := 2) (q := 5) (by decide)
-lemma I_THREE_TENTHS_mem : I_THREE_TENTHS.mem (3 / 10 : ℝ) := by simpa [I_THREE_TENTHS] using Ival.ofRat_mem (p := 3) (q := 10) (by decide)
+lemma I_HALF_mem : I_HALF.mem (1 / 2 : ℝ) := by rw [show I_HALF = Ival.ofRat 1 2 by decide]; simpa using Ival.ofRat_mem (p := 1) (q := 2) (by decide)
+lemma I_QUARTER_mem : I_QUARTER.mem (1 / 4 : ℝ) := by rw [show I_QUARTER = Ival.ofRat 1 4 by decide]; simpa using Ival.ofRat_mem (p := 1) (q := 4) (by decide)
+lemma I_FIFTH_mem : I_FIFTH.mem (1 / 5 : ℝ) := by rw [show I_FIFTH = Ival.ofRat 1 5 by decide]; simpa using Ival.ofRat_mem (p := 1) (q := 5) (by decide)
+lemma I_FOUR_FIFTHS_mem : I_FOUR_FIFTHS.mem (4 / 5 : ℝ) := by rw [show I_FOUR_FIFTHS = Ival.ofRat 4 5 by decide]; simpa using Ival.ofRat_mem (p := 4) (q := 5) (by decide)
+lemma I_THREE_QUARTERS_mem : I_THREE_QUARTERS.mem (3 / 4 : ℝ) := by rw [show I_THREE_QUARTERS = Ival.ofRat 3 4 by decide]; simpa using Ival.ofRat_mem (p := 3) (q := 4) (by decide)
+lemma I_TWENTIETH_mem : I_TWENTIETH.mem (1 / 20 : ℝ) := by rw [show I_TWENTIETH = Ival.ofRat 1 20 by decide]; simpa using Ival.ofRat_mem (p := 1) (q := 20) (by decide)
+lemma I_TENTH_mem : I_TENTH.mem (1 / 10 : ℝ) := by rw [show I_TENTH = Ival.ofRat 1 10 by decide]; simpa using Ival.ofRat_mem (p := 1) (q := 10) (by decide)
+lemma I_TWENTY_FIFTH_mem : I_TWENTY_FIFTH.mem (1 / 25 : ℝ) := by rw [show I_TWENTY_FIFTH = Ival.ofRat 1 25 by decide]; simpa using Ival.ofRat_mem (p := 1) (q := 25) (by decide)
+lemma I_TWO_FIFTHS_mem : I_TWO_FIFTHS.mem (2 / 5 : ℝ) := by rw [show I_TWO_FIFTHS = Ival.ofRat 2 5 by decide]; simpa using Ival.ofRat_mem (p := 2) (q := 5) (by decide)
+lemma I_THREE_TENTHS_mem : I_THREE_TENTHS.mem (3 / 10 : ℝ) := by rw [show I_THREE_TENTHS = Ival.ofRat 3 10 by decide]; simpa using Ival.ofRat_mem (p := 3) (q := 10) (by decide)
 
 def sinv (I : Ival) : Option Ival :=
-  if (0 < I.lo ∧ I.lo ≤ I.hi) ∨ (I.lo ≤ I.hi ∧ I.hi < 0) then some I.inv else none
+  if (fastBle 1 I.lo && fastBle I.lo I.hi) || (fastBle I.lo I.hi && fastBle I.hi (-1)) then
+    some I.inv
+  else none
 
-def sdiv (I J : Ival) : Option Ival := do
-  let jv ← sinv J
-  return I.mul jv
+def sdiv (I J : Ival) : Option Ival :=
+  match sinv J with
+  | some jv => some (I.mul jv)
+  | none => none
 
 def ssqrtPos (I : Ival) : Option Ival :=
-  if 0 < I.lo ∧ I.lo ≤ I.hi then
+  if fastBle 1 I.lo && fastBle I.lo I.hi then
     let s := I.isqrt
-    if 0 < s.lo ∧ s.lo ≤ s.hi then some s else none
+    if fastBle 1 s.lo && fastBle s.lo s.hi then some s else none
   else none
 
 def ssqrtNN (I : Ival) : Option Ival :=
-  if 0 ≤ I.lo ∧ I.lo ≤ I.hi then
+  if fastBle 0 I.lo && fastBle I.lo I.hi then
     let s := I.isqrt
-    if s.lo ≤ s.hi then some s else none
+    if fastBle s.lo s.hi then some s else none
   else none
 
 def sexp (I : Ival) : Option Ival :=
-  if I.lo ≤ I.hi ∧ I.hi ≤ 64 * SCALE then some I.iexp else none
+  if fastBle I.lo I.hi && fastBle I.hi POS64_SCALE then some I.iexp else none
 
 def slog (I : Ival) : Option Ival :=
-  if 0 < I.lo ∧ I.lo ≤ I.hi then
+  if fastBle 1 I.lo && fastBle I.lo I.hi then
     let l := I.ilog
-    if l.lo ≤ l.hi then some l else none
+    if fastBle l.lo l.hi then some l else none
   else none
 
 lemma sinv_sound {I R : Ival} {x : ℝ} (h : sinv I = some R) (hx : I.mem x) :
@@ -93,7 +96,8 @@ lemma sinv_sound {I R : Ival} {x : ℝ} (h : sinv I = some R) (hx : I.mem x) :
   simp only [sinv] at h
   split_ifs at h with hd
   cases h
-  have hpos : 0 < I.lo ∨ I.hi < 0 := hd.imp And.left And.right
+  simp only [Bool.or_eq_true, Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at hd
+  have hpos : 0 < I.lo ∨ I.hi < 0 := hd.imp (fun a => by omega) (fun a => by omega)
   exact ⟨Ival.inv_mem hx hpos, hpos⟩
 
 lemma sdiv_sound {I J R : Ival} {x y : ℝ} (h : sdiv I J = some R) (hx : I.mem x) (hy : J.mem y) :
@@ -111,13 +115,15 @@ lemma ssqrtPos_sound {I R : Ival} {x : ℝ} (h : ssqrtPos I = some R) (hx : I.me
   simp only [ssqrtPos] at h
   split_ifs at h with h1 h2
   cases h
-  exact ⟨Ival.isqrt_mem hx h2.2, h1.1, h2.1, h2.2⟩
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at h1 h2
+  exact ⟨Ival.isqrt_mem hx h2.2, by omega, by omega, h2.2⟩
 
 lemma ssqrtNN_sound {I R : Ival} {x : ℝ} (h : ssqrtNN I = some R) (hx : I.mem x) :
     R.mem (Real.sqrt x) := by
   simp only [ssqrtNN] at h
   split_ifs at h with h1 h2
   cases h
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at h1 h2
   exact Ival.isqrt_mem hx h2
 
 lemma sexp_sound {I R : Ival} {x : ℝ} (h : sexp I = some R) (hx : I.mem x) :
@@ -125,6 +131,8 @@ lemma sexp_sound {I R : Ival} {x : ℝ} (h : sexp I = some R) (hx : I.mem x) :
   simp only [sexp] at h
   split_ifs at h with h1
   cases h
+  have hp64 : POS64_SCALE = 64 * SCALE := rfl
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq, hp64] at h1
   exact ⟨Ival.iexp_mem hx h1.2, h1.2⟩
 
 lemma slog_sound {I R : Ival} {x : ℝ} (h : slog I = some R) (hx : I.mem x) :
@@ -132,7 +140,8 @@ lemma slog_sound {I R : Ival} {x : ℝ} (h : slog I = some R) (hx : I.mem x) :
   simp only [slog] at h
   split_ifs at h with h1 h2
   cases h
-  exact ⟨Ival.ilog_mem hx h2, h1.1⟩
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at h1 h2
+  exact ⟨Ival.ilog_mem hx h2, by omega⟩
 
 lemma mem_pos_of_lo_pos {I : Ival} {x : ℝ} (hx : I.mem x) (h : 0 < I.lo) : 0 < x :=
   lt_of_lt_of_le (by rw [← toReal_zero]; exact toReal_lt h) hx.1
@@ -154,25 +163,28 @@ def jdivInt (A : Jet2) (d : Int) : Jet2 :=
   ⟨Ival.divInt A.v d, Ival.divInt A.d1 d, Ival.divInt A.d2 d⟩
 
 def jinv (A : Jet2) : Option Jet2 :=
-  if (0 < A.v.lo ∧ A.v.lo ≤ A.v.hi) ∨ (A.v.lo ≤ A.v.hi ∧ A.v.hi < 0) then some A.inv else none
+  if (fastBle 1 A.v.lo && fastBle A.v.lo A.v.hi) || (fastBle A.v.lo A.v.hi && fastBle A.v.hi (-1)) then
+    some A.inv
+  else none
 
-def jdiv (A B : Jet2) : Option Jet2 := do
-  let bi ← jinv B
-  return A.mul bi
+def jdiv (A B : Jet2) : Option Jet2 :=
+  match jinv B with
+  | some bi => some (A.mul bi)
+  | none => none
 
 def jsqrt (A : Jet2) : Option Jet2 :=
-  if 0 < A.v.lo ∧ A.v.lo ≤ A.v.hi then
+  if fastBle 1 A.v.lo && fastBle A.v.lo A.v.hi then
     let s := A.v.isqrt
-    if 0 < s.lo ∧ s.lo ≤ s.hi then some A.sqrt else none
+    if fastBle 1 s.lo && fastBle s.lo s.hi then some (Jet2.sqrtWith A s) else none
   else none
 
 def jexp (A : Jet2) : Option Jet2 :=
-  if A.v.lo ≤ A.v.hi ∧ A.v.hi ≤ 64 * SCALE then some A.exp else none
+  if fastBle A.v.lo A.v.hi && fastBle A.v.hi POS64_SCALE then some A.exp else none
 
 def jlog (A : Jet2) : Option Jet2 :=
-  if 0 < A.v.lo ∧ A.v.lo ≤ A.v.hi then
+  if fastBle 1 A.v.lo && fastBle A.v.lo A.v.hi then
     let l := A.v.ilog
-    if l.lo ≤ l.hi then some A.log else none
+    if fastBle l.lo l.hi then some (Jet2.logWith A l) else none
   else none
 
 lemma SoundEx.const {I : Ival} {c : ℝ} {S : Set ℝ} (hc : I.mem c) :
@@ -235,8 +247,9 @@ lemma SoundEx.jinv {A R : Jet2} {f : ℝ → ℝ} {S : Set ℝ}
   simp only [CertCore.jinv] at h
   split_ifs at h with hd
   cases h
+  simp only [Bool.or_eq_true, Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at hd
   obtain ⟨f', f'', h1⟩ := hA
-  exact ⟨_, _, Jet2.inv_sound h1 (hd.imp And.left And.right)⟩
+  exact ⟨_, _, Jet2.inv_sound h1 (hd.imp (fun a => by omega) (fun a => by omega))⟩
 
 lemma SoundEx.jdiv {A B R : Jet2} {f g : ℝ → ℝ} {S : Set ℝ}
     (h : CertCore.jdiv A B = some R) (hA : SoundEx A f S) (hB : SoundEx B g S) :
@@ -255,8 +268,9 @@ lemma SoundEx.jsqrt {A R : Jet2} {f : ℝ → ℝ} {S : Set ℝ}
   simp only [CertCore.jsqrt] at h
   split_ifs at h with h1 h2
   cases h
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at h1 h2
   obtain ⟨f', f'', hA'⟩ := hA
-  exact ⟨Jet2.sqrt_sound hA' h1.1 h2.2 h2.1, h2.1⟩
+  exact ⟨Jet2.sqrt_sound hA' (by omega) h2.2 (by omega), by dsimp [Jet2.sqrtWith]; omega⟩
 
 lemma SoundEx.jexp {A R : Jet2} {f : ℝ → ℝ} {S : Set ℝ}
     (h : CertCore.jexp A = some R) (hA : SoundEx A f S) :
@@ -264,6 +278,8 @@ lemma SoundEx.jexp {A R : Jet2} {f : ℝ → ℝ} {S : Set ℝ}
   simp only [CertCore.jexp] at h
   split_ifs at h with h1
   cases h
+  have hp64 : POS64_SCALE = 64 * SCALE := rfl
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq, hp64] at h1
   obtain ⟨f', f'', hA'⟩ := hA
   exact Jet2.exp_sound hA' h1.2
 
@@ -273,8 +289,9 @@ lemma SoundEx.jlog {A R : Jet2} {f : ℝ → ℝ} {S : Set ℝ}
   simp only [CertCore.jlog] at h
   split_ifs at h with h1 h2
   cases h
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at h1 h2
   obtain ⟨f', f'', hA'⟩ := hA
-  exact Jet2.log_sound hA' h1.1 h2
+  exact Jet2.log_sound hA' (by omega) h2
 
 /-- Extract a 2nd-derivative bound ready for `lerp_error_1d` / `lerp_error_2d` directly from `SoundEx`. -/
 lemma SoundEx.deriv2_bound {J : Jet2} {f : ℝ → ℝ} {S : Set ℝ} (hJ : SoundEx J f S) :
@@ -347,9 +364,9 @@ lemma chiSym_eq_double_sum : ∀ L : List (ℝ × ℝ × ℝ),
 def shareAtomIval (cI sI s2I : Ival) (atom : Ival × Ival × Ival) :
     Option (Ival × Ival × Ival) :=
   let (wI, mI, vI) := atom
-  if 0 < vI.lo ∧ vI.lo ≤ vI.hi ∧ wI.lo ≤ wI.hi ∧ mI.lo ≤ mI.hi then do
+  if fastBle 1 vI.lo && fastBle vI.lo vI.hi && fastBle wI.lo wI.hi && fastBle mI.lo mI.hi then do
     let tI ← sdiv vI s2I
-    if 0 < tI.lo ∧ tI.hi < 2 * SCALE then do
+    if fastBle 1 tI.lo && !(fastBle (Int.ofNat 9007199254740992) tI.hi) then do
       let ev ← sexp (mI.add (vI.divInt 2))
       let twI := wI.mul ev
       let dI ← sdiv ((mI.add vI).sub cI) sI
@@ -419,7 +436,7 @@ def hermiteLoopIval (sa : List (Ival × Ival × Ival)) (n : Nat) :
 
 /-- Exact bit-for-bit computable Hermite upper bound in `Ival` (`n ≥ 1`). -/
 def ivalHermiteUB (atomsI : List (Ival × Ival × Ival)) (cInt sInt : Int) (n : Nat) : Option Ival :=
-  if 0 < sInt ∧ 1 ≤ n then do
+  if fastBle 1 sInt && Nat.ble 1 n then do
     let cI : Ival := ⟨cInt, cInt⟩
     let sI : Ival := ⟨sInt, sInt⟩
     let s2I := sI.sq
@@ -431,9 +448,9 @@ def ivalHermiteUB (atomsI : List (Ival × Ival × Ival)) (cInt sInt : Int) (n : 
     let err0 := (chi.divInt (n + 1 : Int)).add ((Ival.smulInt (n : Int) c1.sq).divInt (n + 1 : Int))
     let err := hermiteLoopIval sa n (n - 1) 2 1 h0 h1 err0
     let f2 ← sdiv sI (Ival.smulInt 2 Ival.isqrt2pi)
-    let fac : Ival := ⟨min s2I.lo f2.lo, min s2I.hi f2.hi⟩
+    let fac : Ival := ⟨fastMin s2I.lo f2.lo, fastMin s2I.hi f2.hi⟩
     let prod0 := fac.mul err
-    let prod : Ival := ⟨max 0 prod0.lo, prod0.hi⟩
+    let prod : Ival := ⟨fastMax 0 prod0.lo, prod0.hi⟩
     ssqrtNN prod
   else none
 
@@ -473,11 +490,14 @@ lemma shareAtomsIval_sound {cI sI s2I : Ival} {c s : ℝ} (hc : cI.mem c) (hs : 
         simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def,
           Option.some.injEq] at ha
         rcases ha with ⟨ev, he, dI, hd, rfl⟩
-        have hv_pos : 0 < g.v := mem_pos_of_lo_pos hv hok1.1
+        simp only [Bool.and_eq_true, and_assoc, fastBle_eq, decide_eq_true_eq] at hok1
+        simp only [Bool.and_eq_true, Bool.not_eq_true', fastBle_eq, decide_eq_true_eq,
+          decide_eq_false_iff_not, not_le] at hok2
+        have hv_pos : 0 < g.v := mem_pos_of_lo_pos hv (by omega)
         have ht_mem : tI.mem (g.v / s ^ 2) := sdiv_sound ht hv hs2
-        have ht_pos : 0 < g.v / s ^ 2 := mem_pos_of_lo_pos ht_mem hok2.1
+        have ht_pos : 0 < g.v / s ^ 2 := mem_pos_of_lo_pos ht_mem (by omega)
         have ht_lt2 : g.v / s ^ 2 < 2 := by
-          have h2 : toReal (2 * SCALE) = 2 := by
+          have h2 : toReal (Int.ofNat 9007199254740992) = 2 := by
             unfold toReal SCALE_R SCALE; norm_num
           exact lt_of_le_of_lt ht_mem.2 (h2 ▸ toReal_lt hok2.2)
         have hev_mem : ev.mem (Real.exp (g.m + g.v / 2)) :=
@@ -681,13 +701,14 @@ theorem ivalHermiteUB_sound {atomsI : List (Ival × Ival × Ival)} {atoms : List
     {K : ℝ} (hK : 0 < K) :
     |(atoms.map fun g => g.w * callPrice (gaussianReal g.m g.v.toNNReal) 1 K).sum| ≤
       toReal ubI.hi := by
-  simp only [ivalHermiteUB] at h
+  simp only [ivalHermiteUB, fastMin_eq, fastMax_eq] at h
   split_ifs at h with hok
+  simp only [Bool.and_eq_true, fastBle_eq, Nat.ble_eq, decide_eq_true_eq] at hok
   simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at h
   rcases h with ⟨sa, hsa, chiI, hchi, f2, hf2, h⟩
   set c := toReal cInt
   set s := toReal sInt
-  have hs_pos : 0 < s := by rw [← toReal_zero]; exact toReal_lt hok.1
+  have hs_pos : 0 < s := by rw [← toReal_zero]; exact toReal_lt (by omega)
   obtain ⟨hsm, hvalid⟩ := shareAtomsIval_sound (mem_pt cInt) (mem_pt sInt)
     (Ival.sq_mem (mem_pt sInt)) hsa hatoms
   have hchi_mem : chiI.mem (hermiteChi atoms c s) := by
@@ -800,7 +821,7 @@ theorem ivalHermiteUB_sound {atomsI : List (Ival × Ival × Ival)} {atoms : List
 /-! ### 4. Computable Gaussian Bump Evaluators (`Ival` and `Jet2`) + Soundness -/
 
 def ivalBumpTV (zInt tInt : Int) : Option Ival :=
-  if 0 < tInt then do
+  if fastBle 1 tInt then do
     let zI : Ival := ⟨zInt, zInt⟩
     let tI : Ival := ⟨tInt, tInt⟩
     let rt ← ssqrtPos (tI.sq.add (Ival.ofInt 4))
@@ -811,18 +832,20 @@ def ivalBumpTV (zInt tInt : Int) : Option Ival :=
     let q1 ← sdiv d1.neg tI
     let q2 ← sdiv d2 tI
     let tv := Ival.smulInt 2 ((q1.mul e1).add (q2.mul e2))
-    if 0 < tv.lo ∧ tv.lo ≤ tv.hi then some tv else none
+    if fastBle 1 tv.lo && fastBle tv.lo tv.hi then some tv else none
   else none
 
 lemma ivalBumpTV_sound {zInt tInt : Int} {tvI : Ival} (h : ivalBumpTV zInt tInt = some tvI) :
     tvI.mem (bumpTV (toReal zInt) (toReal tInt)) ∧ 0 < tvI.lo ∧ 0 < toReal tInt := by
   simp only [ivalBumpTV] at h
   split_ifs at h with ht0
+  simp only [fastBle_eq, decide_eq_true_eq] at ht0
   simp only [Option.bind_eq_bind, Option.bind_eq_some_iff] at h
   rcases h with ⟨rt, hrt, e1, he1, e2, he2, q1, hq1, q2, hq2, h⟩
   split_ifs at h with htv
   cases h
-  have ht_pos : 0 < toReal tInt := by rw [← toReal_zero]; exact toReal_lt ht0
+  simp only [Bool.and_eq_true, fastBle_eq, decide_eq_true_eq] at htv
+  have ht_pos : 0 < toReal tInt := by rw [← toReal_zero]; exact toReal_lt (by omega)
   set z := toReal zInt; set t := toReal tInt
   have hrt_m : rt.mem (Real.sqrt (t ^ 2 + 4)) :=
     (ssqrtPos_sound hrt (Ival.add_mem (Ival.sq_mem (mem_pt tInt)) (by simpa using Ival.ofInt_mem 4))).1
@@ -840,7 +863,7 @@ lemma ivalBumpTV_sound {zInt tInt : Int} {tvI : Ival} (h : ivalBumpTV zInt tInt 
       (by simpa using Ival.divInt_mem (d := 2) (by decide) (Ival.sq_mem hd2_m)))).1
   have hq1_m : q1.mem (-d1 t / t) := sdiv_sound hq1 (Ival.neg_mem hd1_m) (mem_pt tInt)
   have hq2_m : q2.mem (d2 t / t) := sdiv_sound hq2 hd2_m (mem_pt tInt)
-  refine ⟨?_, htv.1, ht_pos⟩
+  refine ⟨?_, by omega, ht_pos⟩
   unfold bumpTV
   simpa using Ival.smulInt_mem 2 (Ival.add_mem (Ival.mul_mem hq1_m he1_m) (Ival.mul_mem hq2_m he2_m))
 
@@ -1041,7 +1064,7 @@ def jetCallCurvComp (wJ FJ sJ : Jet2) : Option Ival :=
   let W := wJ.v; let dW := wJ.d1.iabs; let ddW := wJ.d2.iabs
   let F := FJ.v; let dF := FJ.d1.iabs; let ddF := FJ.d2.iabs
   let S := sJ.v; let dS := sJ.d1.iabs; let ddS := sJ.d2.iabs
-  if 0 ≤ W.lo ∧ 0 < F.lo ∧ 0 < S.lo then do
+  if fastBle 0 W.lo && fastBle 1 F.lo && fastBle 1 S.lo then do
     let t1 := ddW.mul F
     let t2 := Ival.smulInt 2 (dW.mul (dF.add ((I_TWO_FIFTHS.mul F).mul dS)))
     let c1 := ddF
@@ -1065,6 +1088,7 @@ lemma jetCallCurvComp_sound {wJ FJ sJ : Jet2} {M : Ival} {w F s : ℝ → ℝ} {
       HasDerivAt d1 (d2 x) x ∧ |d2 x| ≤ toReal M.hi := by
   simp only [jetCallCurvComp] at h
   split_ifs at h with hok
+  simp only [Bool.and_eq_true, and_assoc, fastBle_eq, decide_eq_true_eq] at hok
   simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def, Option.some.injEq] at h
   rcases h with ⟨qFS, hqFS, q4S, hq4S, q3S, hq3S, rfl⟩
   obtain ⟨w', w'', hwS⟩ := hw
@@ -1072,8 +1096,8 @@ lemma jetCallCurvComp_sound {wJ FJ sJ : Jet2} {M : Ival} {w F s : ℝ → ℝ} {
   obtain ⟨s', s'', hsS⟩ := hs
   obtain ⟨d1, d2, hcd⟩ := gCall_comp_deriv2 hK
     (fun x hx => ⟨mem_nonneg_of_lo_nonneg (hwS x hx).1 hok.1, (hwS x hx).2.2.2.1, (hwS x hx).2.2.2.2⟩)
-    (fun x hx => ⟨mem_pos_of_lo_pos (hFS x hx).1 hok.2.1, (hFS x hx).2.2.2.1, (hFS x hx).2.2.2.2⟩)
-    (fun x hx => ⟨mem_pos_of_lo_pos (hsS x hx).1 hok.2.2, (hsS x hx).2.2.2.1, (hsS x hx).2.2.2.2⟩)
+    (fun x hx => ⟨mem_pos_of_lo_pos (hFS x hx).1 (by omega), (hFS x hx).2.2.2.1, (hFS x hx).2.2.2.2⟩)
+    (fun x hx => ⟨mem_pos_of_lo_pos (hsS x hx).1 (by omega), (hsS x hx).2.2.2.1, (hsS x hx).2.2.2.2⟩)
   refine ⟨d1, d2, fun x hx => ?_⟩
   obtain ⟨h1, h2, hcurv⟩ := hcd x hx
   refine ⟨h1, h2, hcurv.trans ?_⟩
@@ -1569,6 +1593,254 @@ lemma msLawJetAtoms_sound {xJ vJ uJ : Jet2}
           SoundEx.const I_QUARTER_mem, ?_, hv3S, trivial⟩
   · simpa [sub_eq_add_neg] using hdS.sub hx
   · have := hdS.add (by simpa using hx.divInt (d := 2) (by decide))
+    convert this using 1; ext z; ring
+
+
+/-! ### 8. Precomputed-TV Bump Evaluators and Shared-Drift MS Law Helpers -/
+
+def ivalBumpSignedTV (lawI : List (Ival × Ival × Ival)) (VI tv : Ival) (zInt tInt sgn : Int) : Option Ival := do
+  let zI : Ival := ⟨zInt, zInt⟩
+  let tI : Ival := ⟨tInt, tInt⟩
+  let t2I := tI.sq
+  let el ← ivalBumpExpect zI tI t2I lawI
+  let eb ← ivalGaussBump zI tI t2I (VI.divInt 2).neg VI
+  let diff := el.sub eb
+  let sdiff := if fastBle sgn (-1) then diff.neg else diff
+  sdiv sdiff tv
+
+lemma ivalBumpSignedTV_sound {lawI : List (Ival × Ival × Ival)} {law : List GaussComp}
+    {VI tv R : Ival} {V : ℝ} {zInt tInt sgn : Int}
+    (htv : tv.mem (bumpTV (toReal zInt) (toReal tInt)))
+    (h : ivalBumpSignedTV lawI VI tv zInt tInt sgn = some R)
+    (hlaw : AtomsMem lawI law) (hV : VI.mem V) :
+    let s : ℝ := if sgn < 0 then -1 else 1
+    R.mem (s * ((law.map fun g => g.w * gaussBump (toReal zInt) (toReal tInt) g.m g.v).sum -
+                gaussBump (toReal zInt) (toReal tInt) (-V / 2) V) / bumpTV (toReal zInt) (toReal tInt)) := by
+  intro s
+  simp only [ivalBumpSignedTV, Option.bind_eq_bind, Option.bind_eq_some_iff] at h
+  rcases h with ⟨el, hel, eb, heb, h⟩
+  have hel_m := ivalBumpExpect_sound (mem_pt zInt) (mem_pt tInt) (Ival.sq_mem (mem_pt tInt)) hel hlaw
+  have hmV : (VI.divInt 2).neg.mem (-V / 2) := by
+    have := Ival.neg_mem (Ival.divInt_mem (d := 2) (by decide) hV)
+    simpa [neg_div] using this
+  have heb_m := ivalGaussBump_sound heb (mem_pt zInt) (mem_pt tInt) (Ival.sq_mem (mem_pt tInt)) hmV hV
+  have hdiff_m := Ival.sub_mem hel_m heb_m
+  have hsdiff_m : (if fastBle sgn (-1) then (el.sub eb).neg else el.sub eb).mem
+      (s * ((law.map fun g => g.w * gaussBump (toReal zInt) (toReal tInt) g.m g.v).sum -
+            gaussBump (toReal zInt) (toReal tInt) (-V / 2) V)) := by
+    dsimp [s]; rw [fastBle_eq]
+    by_cases hneg : sgn < 0
+    · have hle : sgn ≤ -1 := by omega
+      simp only [decide_eq_true hle, ↓reduceIte, if_pos hneg]
+      simpa using Ival.neg_mem hdiff_m
+    · have hge : ¬ (sgn ≤ -1) := by omega
+      simp only [decide_eq_false hge, Bool.false_eq_true, ↓reduceIte, if_neg hneg]
+      simpa using hdiff_m
+  exact sdiv_sound h hsdiff_m htv
+
+def jetBumpSignedTV (lawJ : List (Jet2 × Jet2 × Jet2)) (VJ : Jet2) (tv : Ival) (zInt tInt sgn : Int) : Option Jet2 := do
+  let zJ := Jet2.const ⟨zInt, zInt⟩
+  let tJ := Jet2.const ⟨tInt, tInt⟩
+  let t2J := tJ.sq
+  let el ← jetBumpExpect zJ tJ t2J lawJ
+  let eb ← jetGaussBump zJ tJ t2J (jdivInt VJ 2).neg VJ
+  let diff := el.sub eb
+  let sdiff := if fastBle sgn (-1) then diff.neg else diff
+  jdiv sdiff (Jet2.const tv)
+
+lemma jetBumpSignedTV_sound {lawJ : List (Jet2 × Jet2 × Jet2)}
+    {law : List ((ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ))} {VJ R : Jet2} {tv : Ival} {V : ℝ → ℝ} {S : Set ℝ}
+    {zInt tInt sgn : Int}
+    (htv : tv.mem (bumpTV (toReal zInt) (toReal tInt)))
+    (h : jetBumpSignedTV lawJ VJ tv zInt tInt sgn = some R)
+    (hlaw : JetAtomsSound lawJ law S) (hV : SoundEx VJ V S) :
+    let s : ℝ := if sgn < 0 then -1 else 1
+    SoundEx R (fun x =>
+      s * ((law.map fun g => g.1 x * gaussBump (toReal zInt) (toReal tInt) (g.2.1 x) (g.2.2 x)).sum -
+           gaussBump (toReal zInt) (toReal tInt) (-V x / 2) (V x)) / bumpTV (toReal zInt) (toReal tInt)) S := by
+  intro s
+  simp only [jetBumpSignedTV, Option.bind_eq_bind, Option.bind_eq_some_iff] at h
+  rcases h with ⟨el, hel, eb, heb, h⟩
+  have hzS : SoundEx (Jet2.const ⟨zInt, zInt⟩) (fun _ => toReal zInt) S := SoundEx.const (mem_pt zInt)
+  have htS : SoundEx (Jet2.const ⟨tInt, tInt⟩) (fun _ => toReal tInt) S := SoundEx.const (mem_pt tInt)
+  have ht2S : SoundEx (Jet2.const ⟨tInt, tInt⟩).sq (fun _ => (toReal tInt) ^ 2) S := htS.sq
+  have helS := jetBumpExpect_sound hzS htS ht2S hel hlaw
+  have hmV : SoundEx (jdivInt VJ 2).neg (fun x => -V x / 2) S := by
+    simpa [neg_div] using (hV.divInt (d := 2) (by decide)).neg
+  have hebS := jetGaussBump_sound heb hzS htS ht2S hmV hV
+  have hdiffS := helS.sub hebS
+  have hsdiffS : SoundEx (if fastBle sgn (-1) then (el.sub eb).neg else el.sub eb)
+      (fun x => s * ((law.map fun g => g.1 x * gaussBump (toReal zInt) (toReal tInt) (g.2.1 x) (g.2.2 x)).sum -
+        gaussBump (toReal zInt) (toReal tInt) (-V x / 2) (V x))) S := by
+    dsimp [s]; rw [fastBle_eq]
+    by_cases hneg : sgn < 0
+    · have hle : sgn ≤ -1 := by omega
+      simp only [decide_eq_true hle, ↓reduceIte, if_pos hneg]
+      simpa using hdiffS.neg
+    · have hge : ¬ (sgn ≤ -1) := by omega
+      simp only [decide_eq_false hge, Bool.false_eq_true, ↓reduceIte, if_neg hneg]
+      simpa using hdiffS
+  exact SoundEx.jdiv h hsdiffS (SoundEx.const htv)
+
+/-- Exact variance-shift identity for `multiScaleDrift`: eliminates all `exp`/`log` at `v1`! -/
+lemma multiScaleDrift_shift {v0 v1 u x : ℝ} (hv0 : 0 < v0) (hv1 : 0 < v1) :
+    multiScaleDrift v1 (u / v1) (-x) = multiScaleDrift v0 (u / v0) (-x) - (v1 - v0) / 2 := by
+  unfold multiScaleDrift
+  have h1 : v1 * (1 + u / v1) = v1 + u := by field_simp [hv1.ne']
+  have h2 : v1 * (1 - u / v1 / 2) = v1 - u / 2 := by field_simp [hv1.ne']
+  have h3 : v0 * (1 + u / v0) = v0 + u := by field_simp [hv0.ne']
+  have h4 : v0 * (1 - u / v0 / 2) = v0 - u / 2 := by field_simp [hv0.ne']
+  rw [h1, h2, h3, h4]
+  set S0 := (1 / 2 : ℝ) * Real.exp (v0 / 2) + (1 / 4 : ℝ) * Real.exp (-x + (v0 + u) / 2) +
+      (1 / 4 : ℝ) * Real.exp (-(-x / 2) + (v0 - u / 2) / 2)
+  have hS0 : 0 < S0 := by dsimp [S0]; positivity
+  have hfac : (1 / 2 : ℝ) * Real.exp (v1 / 2) + (1 / 4 : ℝ) * Real.exp (-x + (v1 + u) / 2) +
+      (1 / 4 : ℝ) * Real.exp (-(-x / 2) + (v1 - u / 2) / 2) =
+      Real.exp ((v1 - v0) / 2) * S0 := by
+    dsimp [S0]
+    have e1 : Real.exp (v1 / 2) = Real.exp ((v1 - v0) / 2) * Real.exp (v0 / 2) := by
+      rw [← Real.exp_add]; congr 1; ring
+    have e2 : Real.exp (-x + (v1 + u) / 2) = Real.exp ((v1 - v0) / 2) * Real.exp (-x + (v0 + u) / 2) := by
+      rw [← Real.exp_add]; congr 1; ring
+    have e3 : Real.exp (-(-x / 2) + (v1 - u / 2) / 2) = Real.exp ((v1 - v0) / 2) * Real.exp (-(-x / 2) + (v0 - u / 2) / 2) := by
+      rw [← Real.exp_add]; congr 1; ring
+    rw [e1, e2, e3]; ring
+  rw [hfac, Real.log_mul (Real.exp_pos _).ne' hS0.ne', Real.log_exp]; ring
+
+/-- Single-pass `msLawIval` for both `v0` and `v1` (ZERO `exp`/`log` at `v1`!). -/
+def msLawIvalPair (xI v0I v1I uI : Ival) :
+    Option (List (Ival × Ival × Ival) × List (Ival × Ival × Ival)) := do
+  let v2_0 := v0I.add uI
+  let v3_0 := v0I.sub (uI.divInt 2)
+  let e1 ← sexp (v0I.divInt 2)
+  let e2 ← sexp (xI.neg.add (v2_0.divInt 2))
+  let e3 ← sexp ((xI.divInt 2).add (v3_0.divInt 2))
+  let S := ((e1.divInt 2).add (e2.divInt 4)).add (e3.divInt 4)
+  let lS ← slog S
+  let d0 := lS.neg
+  let d1 := d0.sub ((v1I.sub v0I).divInt 2)
+  let x2 := xI.divInt 2
+  return (
+    [(I_HALF, d0, v0I), (I_QUARTER, d0.sub xI, v2_0), (I_QUARTER, d0.add x2, v3_0)],
+    [(I_HALF, d1, v1I), (I_QUARTER, d1.sub xI, v1I.add uI), (I_QUARTER, d1.add x2, v1I.sub (uI.divInt 2))]
+  )
+
+lemma msLawIvalPair_sound {xI v0I v1I uI : Ival}
+    {law0 law1 : List (Ival × Ival × Ival)} {x v0 v1 u : ℝ}
+    (hv0 : 0 < v0) (hv1 : 0 < v1)
+    (h : msLawIvalPair xI v0I v1I uI = some (law0, law1))
+    (hx : xI.mem x) (hv0I : v0I.mem v0) (hv1I : v1I.mem v1) (hu : uI.mem u) :
+    AtomsMem law0
+      [⟨1 / 2, multiScaleDrift v0 (u / v0) (-x), v0⟩,
+       ⟨1 / 4, multiScaleDrift v0 (u / v0) (-x) + (-x), v0 + u⟩,
+       ⟨1 / 4, multiScaleDrift v0 (u / v0) (-x) - (-x) / 2, v0 - u / 2⟩] ∧
+    AtomsMem law1
+      [⟨1 / 2, multiScaleDrift v1 (u / v1) (-x), v1⟩,
+       ⟨1 / 4, multiScaleDrift v1 (u / v1) (-x) + (-x), v1 + u⟩,
+       ⟨1 / 4, multiScaleDrift v1 (u / v1) (-x) - (-x) / 2, v1 - u / 2⟩] := by
+  simp only [msLawIvalPair, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def,
+    Option.some.injEq, Prod.mk.injEq] at h
+  rcases h with ⟨e1, he1, e2, he2, e3, he3, lS, hlS, rfl, rfl⟩
+  have hms0 : msLawIval xI v0I uI = some
+      [(I_HALF, lS.neg, v0I), (I_QUARTER, lS.neg.sub xI, v0I.add uI),
+       (I_QUARTER, lS.neg.add (xI.divInt 2), v0I.sub (uI.divInt 2))] := by
+    simp [msLawIval, he1, he2, he3, hlS]
+  have h0 := msLawIval_sound hv0 hms0 hx hv0I hu
+  refine ⟨h0, ?_⟩
+  have hd0 : lS.neg.mem (multiScaleDrift v0 (u / v0) (-x)) := h0.2.1
+  have hd1 : (lS.neg.sub ((v1I.sub v0I).divInt 2)).mem (multiScaleDrift v1 (u / v1) (-x)) := by
+    rw [multiScaleDrift_shift hv0 hv1]
+    exact Ival.sub_mem hd0 (by simpa using Ival.divInt_mem (d := 2) (by decide) (Ival.sub_mem hv1I hv0I))
+  refine ⟨I_HALF_mem, hd1, hv1I, I_QUARTER_mem, ?_, Ival.add_mem hv1I hu,
+          I_QUARTER_mem, ?_, Ival.sub_mem hv1I (by simpa using Ival.divInt_mem (d := 2) (by decide) hu), trivial⟩
+  · simpa [sub_eq_add_neg] using Ival.sub_mem hd1 hx
+  · have := Ival.add_mem hd1 (by simpa using Ival.divInt_mem (d := 2) (by decide) hx)
+    convert this using 1; ring
+
+/-- Single-pass `msLawJet` computing BOTH `wfs0` (at `v0`) AND `atoms1` (at `v1`) with ONLY 3 `jexp` + 1 `jlog` + 1 `jinv`! -/
+def msLawJetPair (xJ v0J v1J uJ : Jet2) :
+    Option (List (Jet2 × Jet2 × Jet2) × List (Jet2 × Jet2 × Jet2)) := do
+  let v2_0 := v0J.add uJ
+  let v3_0 := v0J.sub (jdivInt uJ 2)
+  let e1 ← jexp (jdivInt v0J 2)
+  let e2 ← jexp (xJ.neg.add (jdivInt v2_0 2))
+  let e3 ← jexp ((jdivInt xJ 2).add (jdivInt v3_0 2))
+  let S := ((jdivInt e1 2).add (jdivInt e2 4)).add (jdivInt e3 4)
+  let lS ← jlog S
+  let d1 := lS.neg.sub (jdivInt (v1J.sub v0J) 2)
+  let invS ← jinv S
+  let F1 := e1.mul invS; let F2 := e2.mul invS; let F3 := e3.mul invS
+  let s1 ← jsqrt v0J; let s2 ← jsqrt v2_0; let s3 ← jsqrt v3_0
+  let x2 := jdivInt xJ 2
+  return (
+    [(Jet2.const I_HALF, F1, s1), (Jet2.const I_QUARTER, F2, s2), (Jet2.const I_QUARTER, F3, s3)],
+    [(Jet2.const I_HALF, d1, v1J), (Jet2.const I_QUARTER, d1.sub xJ, v1J.add uJ),
+     (Jet2.const I_QUARTER, d1.add x2, v1J.sub (jdivInt uJ 2))]
+  )
+
+lemma msLawJetPair_sound {xJ v0J v1J uJ : Jet2}
+    {wfs0J law1J : List (Jet2 × Jet2 × Jet2)} {x v0 v1 u : ℝ → ℝ} {Dom : Set ℝ}
+    (hv0_pos : ∀ z ∈ Dom, 0 < v0 z) (hv1_pos : ∀ z ∈ Dom, 0 < v1 z)
+    (h : msLawJetPair xJ v0J v1J uJ = some (wfs0J, law1J))
+    (hx : SoundEx xJ x Dom) (hv0 : SoundEx v0J v0 Dom) (hv1 : SoundEx v1J v1 Dom) (hu : SoundEx uJ u Dom) :
+    let e1 := fun z => Real.exp (v0 z / 2)
+    let e2 := fun z => Real.exp (-x z + (v0 z + u z) / 2)
+    let e3 := fun z => Real.exp (x z / 2 + (v0 z - u z / 2) / 2)
+    let S := fun z => (1 / 2 : ℝ) * e1 z + (1 / 4 : ℝ) * e2 z + (1 / 4 : ℝ) * e3 z
+    List.Forall₂ (fun (a : Jet2 × Jet2 × Jet2) (b : ℝ × (ℝ → ℝ) × (ℝ → ℝ) × (ℝ → ℝ)) =>
+        |b.1| ≤ 1 ∧ SoundEx a.1 b.2.1 Dom ∧ SoundEx a.2.1 b.2.2.1 Dom ∧ SoundEx a.2.2 b.2.2.2 Dom)
+      wfs0J
+      [(-1, fun _ => 1 / 2, fun z => e1 z / S z, fun z => Real.sqrt (v0 z)),
+       (-1, fun _ => 1 / 4, fun z => e2 z / S z, fun z => Real.sqrt (v0 z + u z)),
+       (-1, fun _ => 1 / 4, fun z => e3 z / S z, fun z => Real.sqrt (v0 z - u z / 2))] ∧
+    JetAtomsSound law1J
+      [(fun _ => 1 / 2, fun z => multiScaleDrift (v1 z) (u z / v1 z) (-x z), v1),
+       (fun _ => 1 / 4, fun z => multiScaleDrift (v1 z) (u z / v1 z) (-x z) + (-x z), fun z => v1 z + u z),
+       (fun _ => 1 / 4, fun z => multiScaleDrift (v1 z) (u z / v1 z) (-x z) - (-x z) / 2, fun z => v1 z - u z / 2)] Dom := by
+  intro e1 e2 e3 S
+  simp only [msLawJetPair, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.pure_def,
+    Option.some.injEq, Prod.mk.injEq] at h
+  rcases h with ⟨e1J, he1, e2J, he2, e3J, he3, lS, hlS, invS, hinvS,
+    s1, hs1, s2, hs2, s3, hs3, rfl, rfl⟩
+  have hF1 : jdiv e1J (((jdivInt e1J 2).add (jdivInt e2J 4)).add (jdivInt e3J 4)) = some (e1J.mul invS) := by
+    simp [jdiv, hinvS]
+  have hF2 : jdiv e2J (((jdivInt e1J 2).add (jdivInt e2J 4)).add (jdivInt e3J 4)) = some (e2J.mul invS) := by
+    simp [jdiv, hinvS]
+  have hF3 : jdiv e3J (((jdivInt e1J 2).add (jdivInt e2J 4)).add (jdivInt e3J 4)) = some (e3J.mul invS) := by
+    simp [jdiv, hinvS]
+  have hbase : msLawJet xJ v0J uJ = some
+      ([(Jet2.const I_HALF, lS.neg, v0J), (Jet2.const I_QUARTER, lS.neg.sub xJ, v0J.add uJ),
+        (Jet2.const I_QUARTER, lS.neg.add (jdivInt xJ 2), v0J.sub (jdivInt uJ 2))],
+       [(Jet2.const I_HALF, e1J.mul invS, s1), (Jet2.const I_QUARTER, e2J.mul invS, s2),
+        (Jet2.const I_QUARTER, e3J.mul invS, s3)]) := by
+    simp [msLawJet, he1, he2, he3, hlS, hF1, hF2, hF3, hs1, hs2, hs3]
+  obtain ⟨hat0, hwfs0⟩ := msLawJet_sound hv0_pos hbase hx hv0 hu
+  refine ⟨hwfs0, ?_⟩
+  have hd0S : SoundEx lS.neg (fun z => multiScaleDrift (v0 z) (u z / v0 z) (-x z)) Dom := hat0.2.1
+  have hshiftS : SoundEx (lS.neg.sub (jdivInt (v1J.sub v0J) 2))
+      (fun z => multiScaleDrift (v0 z) (u z / v0 z) (-x z) - (v1 z - v0 z) / 2) Dom := by
+    simpa using hd0S.sub ((hv1.sub hv0).divInt (d := 2) (by decide))
+  have hd1S : SoundEx (lS.neg.sub (jdivInt (v1J.sub v0J) 2))
+      (fun z => multiScaleDrift (v1 z) (u z / v1 z) (-x z)) Dom := by
+    obtain ⟨f', f'', hs⟩ := hshiftS
+    refine ⟨f', f'', fun z hz => ?_⟩
+    obtain ⟨m1, m2, m3, hd1, hd2⟩ := hs z hz
+    have hveq : (fun y => multiScaleDrift (v1 y) (u y / v1 y) (-x y)) =ᶠ[nhds z]
+        fun y => multiScaleDrift (v0 y) (u y / v0 y) (-x y) - (v1 y - v0 y) / 2 := by
+      obtain ⟨_, _, hv0s⟩ := hv0
+      obtain ⟨_, _, hv1s⟩ := hv1
+      have hc0 : ContinuousAt v0 z := (hv0s z hz).2.2.2.1.continuousAt
+      have hc1 : ContinuousAt v1 z := (hv1s z hz).2.2.2.1.continuousAt
+      filter_upwards [hc0.eventually (lt_mem_nhds (hv0_pos z hz)),
+                      hc1.eventually (lt_mem_nhds (hv1_pos z hz))] with y hy0 hy1
+      exact multiScaleDrift_shift hy0 hy1
+    have hzeq := hveq.self_of_nhds
+    exact ⟨by dsimp only at hzeq m1 ⊢; rw [hzeq]; exact m1, m2, m3, hd1.congr_of_eventuallyEq hveq, hd2⟩
+  refine ⟨SoundEx.const I_HALF_mem, hd1S, hv1,
+          SoundEx.const I_QUARTER_mem, ?_, hv1.add hu,
+          SoundEx.const I_QUARTER_mem, ?_, hv1.sub (hu.divInt (d := 2) (by decide)), trivial⟩
+  · simpa [sub_eq_add_neg] using hd1S.sub hx
+  · have := hd1S.add (by simpa using hx.divInt (d := 2) (by decide))
     convert this using 1; ext z; ring
 
 end FourMomentOptionPricing.CertCore

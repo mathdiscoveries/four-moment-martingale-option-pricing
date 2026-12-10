@@ -20,25 +20,30 @@ every leaf (reducing peak RAM from >25 GB to <1 GB and avoiding single-theorem
 
 namespace FourMomentOptionPricing.JumpCore
 
+open FourMomentOptionPricing.IntervalJet
+
 lemma chk_splitT {tm t0 t1 x0 x1 v0 v1 : Int} {lo hi : JumpTree}
-    (hm : decide (t0 ≤ tm ∧ tm ≤ t1) = true)
+    (hm : (fastBle t0 tm && fastBle tm t1) = true)
     (hlo : checkJumpTree lo t0 tm x0 x1 v0 v1 = true)
     (hhi : checkJumpTree hi tm t1 x0 x1 v0 v1 = true) :
     checkJumpTree (.splitT tm lo hi) t0 t1 x0 x1 v0 v1 = true := by
-  simp only [checkJumpTree, hm, hlo, hhi, Bool.and_self]
+  simp only [checkJumpTree, Bool.and_eq_true, and_assoc] at hm ⊢
+  exact ⟨hm.1, hm.2, hlo, hhi⟩
 
 lemma chk_splitX {xm t0 t1 x0 x1 v0 v1 : Int} {lo hi : JumpTree}
-    (hm : decide (x0 ≤ xm ∧ xm ≤ x1) = true)
+    (hm : (fastBle x0 xm && fastBle xm x1) = true)
     (hlo : checkJumpTree lo t0 t1 x0 xm v0 v1 = true)
     (hhi : checkJumpTree hi t0 t1 xm x1 v0 v1 = true) :
     checkJumpTree (.splitX xm lo hi) t0 t1 x0 x1 v0 v1 = true := by
-  simp only [checkJumpTree, hm, hlo, hhi, Bool.and_self]
+  simp only [checkJumpTree, Bool.and_eq_true, and_assoc] at hm ⊢
+  exact ⟨hm.1, hm.2, hlo, hhi⟩
 
 lemma chk_splitV {vm t0 t1 x0 x1 v0 v1 : Int} {lo hi : JumpTree}
-    (hm : decide (v0 ≤ vm ∧ vm ≤ v1) = true)
+    (hm : (fastBle v0 vm && fastBle vm v1) = true)
     (hlo : checkJumpTree lo t0 t1 x0 x1 v0 vm = true)
     (hhi : checkJumpTree hi t0 t1 x0 x1 vm v1 = true) :
     checkJumpTree (.splitV vm lo hi) t0 t1 x0 x1 v0 v1 = true := by
-  simp only [checkJumpTree, hm, hlo, hhi, Bool.and_self]
+  simp only [checkJumpTree, Bool.and_eq_true, and_assoc] at hm ⊢
+  exact ⟨hm.1, hm.2, hlo, hhi⟩
 
 end FourMomentOptionPricing.JumpCore

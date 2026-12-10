@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FourMomentOptionPricing",
   "spec_module": "Challenge",
-  "sources_sha256": "2957bf1b1c8f3213fffa208499fbb94289f5219417925808e0e487fc28e1359c",
+  "sources_sha256": "0174adc12eebd0792bae0fd3d9f98692027310e5f13e8d4784dc7e239e790b8e",
   "discipline": "econ-finance",
   "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, static no-arbitrage on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],
@@ -201,7 +201,7 @@
     },
     {
       "id": "C20",
-      "informal_statement": "For every `a : JumpParams` and `b : MultiParams` sharing the same four-moment signature, `compatible a.law b.law` holds (certified via 32 contiguous pure-kernel `t`-shards across `[7/25, 7/10] x [1/10, 1/2] x [1/25, 1]` totaling 8,189 Accept and 4,444 Exclude `decide +kernel` leaves).",
+      "informal_statement": "For every `a : JumpParams` and `b : MultiParams` sharing the same four-moment signature, `compatible a.law b.law` holds (certified via 16 contiguous pure-kernel `t`-shards across `[7/25, 7/10] x [1/10, 1/2] x [1/25, 1]` totaling 1,112 Accept and 862 Exclude `decide +kernel` leaves).",
       "lean_theorem": "FourMomentOptionPricing.CertJump.jump_ms_compatible",
       "fidelity": "exact",
       "counts_as_lean": true,
@@ -1980,6 +1980,5 @@
       ],
       "fidelity": "qualified"
     }
-  ],
-  "shipped_source_files": 351
+  ]
 }
