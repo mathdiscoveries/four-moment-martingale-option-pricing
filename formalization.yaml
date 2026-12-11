@@ -597,7 +597,7 @@ alignment:
       lean: "FourMomentOptionPricing.m2gmCall_gaussian"
       module: "Challenge"
       status: proved
-    - source: "C32: For all real v and 0 < k4 <= 3*v^2, m2gmMeasure v 0 (3*v^2 + k4) equals mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3)) (positive-variance symmetric leptokurtic mixture for v > 0; extended algebraic identity with identical Real.toNNReal clipping for v < 0)."
+    - source: "C32: For all real v and 0 < k4 <= 3*v^2, m2gmMeasure v 0 (3*v^2 + k4) equals mix2Martingale (1/2) 0 0 (v - sqrt(k4/3)) (v + sqrt(k4/3)) (both component variances are strictly positive for v > 0 and 0 < k4 < 3*v^2; at the endpoint k4 = 3*v^2 the component variances are 0 and 2*v, with the zero-variance component contributing a point mass of weight 1/2; extended algebraic identity with identical Real.toNNReal clipping for v < 0)."
       lean: "FourMomentOptionPricing.m2gmMeasure_symSV"
       module: "Challenge"
       status: proved

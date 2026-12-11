@@ -37,7 +37,7 @@ Lean's Bochner integral and real supremum are total functions. The integral of a
 
   None of these is the target law. With `v > 0` no caller passes such a weight. For `v > 0` the callers choose feasible weights:
   - `m2gmJumpMeasure` uses `p = 3 v^2 / (3 v^2 + 2 k_4)`, which gives `p Delta = v / sqrt 2`.
-  - `m2gmMeasure` uses `p = 1/2` with `k_4 <= 3 v^2`, which gives `p Delta = sqrt(k_4 / 3) <= v`.
+  - `m2gmMeasure` uses `p = 1/2` with `k_4 <= 3 v^2`, which gives `p Delta = sqrt(k_4 / 3) <= v` (both component variances are strictly positive for `v > 0` and `0 < k_4 < 3 v^2`; at equality `k_4 = 3 v^2` the component variances are `0` and `2 v`, with the zero-variance component contributing a point mass of weight `1/2`).
   - The symmetric branch of `m2gmRegMeasure` uses the quadratic-root weight `p = 1 / (1 + s^2)`, where `r = sqrt(3 k_4) / v` and `s = (sqrt(r^2 + 4) + r) / 2`. This gives `p Delta = v (1 - 1/s^2) / 3 < v`.
 
   The moment-matching theorems for these operators assume `v > 0`. `m2gmMeasure_symSV` has no sign hypothesis on `v`. It equates two constructions that apply the same clipping, so it also holds for negative `v`.
@@ -158,4 +158,4 @@ Together, `lake build` (50 files) and `lake env lean FourMomentOptionPricing/Ver
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after submission.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts are reissued on each recertification, so their digests can differ from the printed ones.
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
