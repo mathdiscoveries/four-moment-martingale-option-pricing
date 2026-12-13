@@ -102,7 +102,7 @@ lake build
 # 2. Replay the 608-declaration #print axioms audit (checks the 51st file; standard 3 axioms only, 0 sorryAx)
 lake env lean FourMomentOptionPricing/Verify.lean
 
-# 3. Replay all 163 constructive non-vacuity and behavioral witnesses
+# 3. Replay all 163 constructive hypothesis-satisfiability and behavioral witnesses
 lake env lean FourMomentOptionPricing/Sanity.lean
 ```
 
