@@ -533,9 +533,10 @@ theorem m2gmReg_negSkew_exp_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : m3 < 0)
   linarith
 
 /-- Linear-in-`m3` upward shift bound (`0 < μ₂ ≤ m3 * (3 / v + 1 / √k4)`) for every
-positive-skew leptokurtic state (`v > 0, m3 > 0, k4 > 0`), yielding linear decay
-`μ₂ = O(m3) → 0+` as `m3 → 0+` at fixed `v > 0, k4 > 0` and formally resolving the
-classical EQMOM `m3 → 0+` singularity (`d ≈ k4 / m3 → +∞`) at fixed `v > 0, k4 > 0`. -/
+positive-skew leptokurtic Hamburger-cone state (`v > 0, m3 > 0, k4 = m4 - 3 * v^2 > 0,
+m3^2 / v + v^2 ≤ m4`), yielding linear decay `μ₂ = O(m3) → 0+` as `m3 → 0+` at fixed
+`v > 0, k4 > 0` and formally resolving the classical EQMOM `m3 → 0+` singularity
+(`d ≈ k4 / m3 → +∞`) at fixed `v > 0, k4 > 0`. -/
 theorem m2gmReg_posSkew_shift_bound {v m3 m4 : ℝ} (hv : 0 < v) (hm3 : 0 < m3)
     (hk4 : 0 < m4 - 3 * v ^ 2) (hH : m3 ^ 2 / v + v ^ 2 ≤ m4) :
     let k4 := m4 - 3 * v ^ 2

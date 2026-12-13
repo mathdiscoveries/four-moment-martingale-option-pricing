@@ -26,7 +26,7 @@ import Mathlib.Tactic
 /-!
 # Sanity Witnesses and Definition Tests for `FourMomentOptionPricing`
 
-Kernel-checked non-vacuity witnesses for every compared theorem with hypotheses and
+Kernel-checked hypothesis-satisfiability witnesses for every compared theorem with hypotheses and
 affirmative/negative behavioral tests for every definition on the Trusted Definition Surface
 of `Challenge.lean`. Zero `sorry`, zero `native_decide`, standard axioms only.
 Generated and checked by AI systems.
@@ -56,7 +56,7 @@ def multiParamWitness : MultiParams := ⟨vWitness, etaWitness, jWitness⟩
 /-! ## 2. Constructive Overlap Witnesses (`SV-MS` and `Jump-MS`) -/
 
 /-- Constructive witness `(a : VolatilityParams, b : MultiParams)` with identical 4-moment
-signature (`x = 1/5`, `b.v = 1/2`), proving `CertSV.sv_ms_compatible` is non-vacuous. -/
+signature (`x = 1/5`, `b.v = 1/2`), giving a hypothesis-satisfiability witness for `CertSV.sv_ms_compatible`. -/
 theorem sv_ms_compatible_nonvacuous :
     ∃ (a : VolatilityParams) (b : MultiParams) (_ : signature a.law = signature b.law)
       (K : ℝ) (_ : 0 < K), True := by
@@ -138,8 +138,8 @@ theorem sv_ms_compatible_nonvacuous :
   exact ⟨a, b, hsig, 1, zero_lt_one, trivial⟩
 
 /-- Constructive witness `(a : JumpParams, b : MultiParams)` with identical 4-moment
-signature (`t = 1/2`, `x = 1/5`, `b.v = 1/10`), proving `CertJump.jump_ms_compatible`
-is non-vacuous. -/
+signature (`t = 1/2`, `x = 1/5`, `b.v = 1/10`), giving a hypothesis-satisfiability witness
+for `CertJump.jump_ms_compatible`. -/
 theorem jump_ms_compatible_nonvacuous :
     ∃ (a : JumpParams) (b : MultiParams) (_ : signature a.law = signature b.law)
       (K : ℝ) (_ : 0 < K), True := by
@@ -262,7 +262,7 @@ theorem jump_ms_compatible_nonvacuous :
       rw [hsub, hsub, h4_lhs, hp_prod, hp_diff, h4_scaled]
   exact ⟨a, b, hsig, 1, zero_lt_one, trivial⟩
 
-/-! ## 3. Non-Vacuity Witnesses for All Remaining Compared Theorems -/
+/-! ## 3. Hypothesis-Satisfiability Witnesses for All Remaining Compared Theorems -/
 
 theorem bsMeasure_mgf_one_nonvacuous :
     ∃ (_ : NNReal), True := ⟨1, trivial⟩

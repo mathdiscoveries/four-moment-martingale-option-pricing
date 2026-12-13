@@ -34,12 +34,15 @@ propositions, and corollaries across two complementary pure-kernel Lean 4 pillar
    moments (`mix2Martingale`, requiring `0 ≤ p ≤ 1` for `IsMartingaleLaw` and additionally
    `v₁, v₂ ≥ 0` and `(1 - p) * μ₁ + p * μ₂ = 0` for the central-moment formulas), global
    Hamburger-cone realizability and static no-arbitrage for
-   `M2GM-Jump`, `M2GM-SVShift`, and coupled-cubic `M2GM-Reg` (exact zero-error recovery on
-   `svMeasure` for `v > 0, 0 < η < 1` and on `jumpMeasure` for `v₀ > 0, 0 < p < 1/2, J < 0`,
-   negative-skew exponent bound `mu_2 + v_2 / 2 <= v / 2`, positive-skew linear-shift bound
-   `0 < mu_2 <= m_3 * (3 / v + 1 / sqrt k_4)` at fixed `v > 0, k_4 > 0`, and strict-interior
-   positive component variances
-   `m2gmRegMeasure_strictInterior_pos`), and separately martingale normalization,
+   `M2GM-Jump`, `M2GM-SVShift`, and coupled-cubic `M2GM-Reg`, together with exact zero-error
+   recovery on `svMeasure` (`v > 0, 0 < η < 1`) by `M2GM-SVShift` (`m2gmMeasure`/`m2gmCall`,
+   C35–C37) and on `jumpMeasure` (`v₀ > 0, 0 < p < 1/2, J < 0`) by `M2GM-Jump`
+   (`m2gmJumpMeasure`/`m2gmJumpCall`, C38–C40), and for `M2GM-Reg` the negative-skew exponent
+   bound `mu_2 + v_2 / 2 <= v / 2` (C49, on the negative-skew Hamburger cone), positive-skew
+   linear-shift bound `0 < mu_2 <= m_3 * (3 / v + 1 / sqrt k_4)` (C50, on the positive-skew
+   leptokurtic Hamburger cone `m_3^2 / v + v^2 <= m_4`, at fixed `v > 0, k_4 > 0`), and
+   strict-interior positive component variances `m2gmRegMeasure_strictInterior_pos` (C51), and
+   separately martingale normalization,
    call-price identity, static no-arbitrage, and Gaussian collapse for `M2GM-Blend`.
 
 Generated and checked by AI systems.
