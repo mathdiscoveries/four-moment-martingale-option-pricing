@@ -467,7 +467,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Beyond mechanical Lean and axiom checking (FourMomentOptionPricing/Verify.lean: 608 declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), an automated statement-fidelity review examined all 51 theorem statements in Challenge.lean, all shared definitions in Defs.lean, all 163 Sanity.lean hypothesis-satisfiability/behavioral witnesses, and all 87 division/sqrt/log domain-guard footgun sign-offs via comparison against the informal mathematical statements (recorded in FourMomentOptionPricing/fidelity.json). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
+  notes: "Beyond mechanical Lean and axiom checking (FourMomentOptionPricing/Verify.lean: 608 declarations, zero sorry outside Challenge.lean, zero native_decide, standard axioms only), an automated statement-fidelity review examined all 51 theorem statements in Challenge.lean, all shared definitions in Defs.lean, all 163 Sanity.lean hypothesis-satisfiability/behavioral witnesses, and all 87 fidelity sign-offs (49 division checks, 33 checks of totalized operations, and 5 static-scanner false positives from a natural-number subtraction scan, all five verified as real subtraction) via comparison against the informal mathematical statements (recorded in FourMomentOptionPricing/fidelity.json). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "FourMomentOptionPricing"
