@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FourMomentOptionPricing",
   "spec_module": "Challenge",
-  "sources_sha256": "323c259f0fc0e332394d54df57acb220684b3b0c38ad94cf1f867420336f1620",
+  "sources_sha256": "df38cf17011ba39684caf342d31d208940dfd08f6546df826c5b3df330480a81",
   "discipline": "econ-finance",
   "scope": "11 of 13 main results are exact Lean theorems. E1 and E2 are outside-Lean empirical benchmarks. Together with 40 supporting Lean declarations, 51/53 = 96.2% of all claims are exact in Lean 4 with Mathlib. C21 gives one pricing operator via a noncomputable envelope, with Gaussian reduction, the four weak one-maturity call-surface axioms (IsArbitrageFreeCall) on the Hamburger moment cone, and a worst-case error at most 3/4 of the matched-variance Black-Scholes error on the three boxed market families. On the cone with v > 0, M2GM-Jump, M2GM-SVShift, and M2GM-Reg each match (v, m_3, m_4) alongside E[e^X] = 1. All three have static no-arbitrage and Gaussian reduction. M2GM-Jump and M2GM-SVShift recover their respective jump and SV families on the stated domains. M2GM-Reg has signed-skew component bounds and, in the strict interior, a two-Gaussian representation with positive weights and strictly positive component variances (C51; components coincide at Gaussian moments). The M2GM-Blend results cover martingale normalization, the call-price identity, static no-arbitrage and Gaussian reduction. Exact matching of all three central moments is outside the blend claims.",
   "external_hypotheses": [],

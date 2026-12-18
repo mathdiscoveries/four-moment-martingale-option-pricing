@@ -28,8 +28,8 @@ public import FourMomentOptionPricing.DomWork.lemmas_10
 /-!
 # Axiom Verification Manifest for `FourMomentOptionPricing` (608 Axiom Queries)
 
-Audits `#print axioms` on every public theorem and lemma across `FourMomentOptionPricing`
-(including all Pillar 1 dominance certificate modules, all Pillar 2 M2GM modules, and `Sanity`).
+Audits `#print axioms` on the 608 explicitly listed declarations across `FourMomentOptionPricing`
+(spanning the Pillar 1 dominance certificate modules, Pillar 2 M2GM modules, and `Sanity`).
 Generated and checked by AI systems.
 -/
 
