@@ -1316,7 +1316,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "FourMomentOptionPricing/Sanity.lean",
   "source_files": 49,
-  "sources_sha256": "df38cf17011ba39684caf342d31d208940dfd08f6546df826c5b3df330480a81",
+  "sources_sha256": "96694aa6312f9a516b6af9b17f2c1c8179a1f3d0b757f3b86d72f13ee120be3f",
   "per_file_sha256": {
     "FourMomentOptionPricing.lean": "98b8ac99ca033f4051691ce28354144e1172cd18931f0733f5b7156df5fc944f",
     "FourMomentOptionPricing/CallAxioms.lean": "31bcb800635200747bc2395e6d8dcf3960251c11098eeb18fc4eea1275d52cfb",
@@ -1365,7 +1365,7 @@
     "FourMomentOptionPricing/MarketMoments.lean": "5eaae015b8a93823fe391c581a029676d011f6329abfb084ca42d7d29c327501",
     "FourMomentOptionPricing/MomentBands.lean": "2a6d10048e3681f315ba33116a49a134789adde065bbf23f7c0fcb18710b7f11",
     "FourMomentOptionPricing/OverlapAlgebra.lean": "c422ad3b67db6a1ede081af5705bc53ec992b3aae6c995c0c3e3805846d774b5",
-    "FourMomentOptionPricing/Sanity.lean": "2a17b32759830aae45df5032000393f51c33f06a4c6dfaab8457e049a1eae419",
+    "FourMomentOptionPricing/Sanity.lean": "4beb403360d1a4ae3da949b8422b1a67d4a0d8e627aeaa6f203c5e5bd4f14a9f",
     "FourMomentOptionPricing/Verify.lean": "d896568fc63e8ec84cd7448192ce56844ee926a85a2b7117e7e1842828486c3a"
   },
   "inputs_sha256": {
@@ -1417,7 +1417,7 @@
     "FourMomentOptionPricing/MarketMoments.lean": "5eaae015b8a93823fe391c581a029676d011f6329abfb084ca42d7d29c327501",
     "FourMomentOptionPricing/MomentBands.lean": "2a6d10048e3681f315ba33116a49a134789adde065bbf23f7c0fcb18710b7f11",
     "FourMomentOptionPricing/OverlapAlgebra.lean": "c422ad3b67db6a1ede081af5705bc53ec992b3aae6c995c0c3e3805846d774b5",
-    "FourMomentOptionPricing/Sanity.lean": "2a17b32759830aae45df5032000393f51c33f06a4c6dfaab8457e049a1eae419",
+    "FourMomentOptionPricing/Sanity.lean": "4beb403360d1a4ae3da949b8422b1a67d4a0d8e627aeaa6f203c5e5bd4f14a9f",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "a3e149c6b28c0015a0c1dd1b166859017199d7f189eaec1f48b0acfc8f588eb3"
   },

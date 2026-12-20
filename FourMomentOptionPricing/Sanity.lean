@@ -27,8 +27,12 @@ import Mathlib.Tactic
 # Sanity Witnesses and Definition Tests for `FourMomentOptionPricing`
 
 Kernel-checked hypothesis-satisfiability witnesses for every compared theorem with hypotheses and
-affirmative/negative behavioral tests for every definition on the Trusted Definition Surface
-of `Challenge.lean`. Zero `sorry`, zero `native_decide`, standard axioms only.
+behavioral tests for the definitions on the Trusted Definition Surface of `Challenge.lean`
+(affirmative and negative tests across the surface, noting that `compatible_neg` proves
+`¬ compatible (bsMeasure 1) (bsMeasure 1) → False`, a double-negated affirmative witness on
+`(bsMeasure 1, bsMeasure 1)` classified syntactically under negative tests by the kernel audit's
+`→ False` rule rather than a proved incompatible pair). Zero `sorry`, zero `native_decide`,
+standard axioms only.
 Generated and checked by AI systems.
 -/
 
@@ -679,6 +683,9 @@ theorem radius_neg : radius volParamWitness.law ≠ -1 := by
 
 theorem compatible_aff : compatible volParamWitness.law volParamWitness.law :=
   compatible_self volatilityParams_law_aff
+-- Note: double-negated affirmative witness on `(bsMeasure 1, bsMeasure 1)` rather than a proved
+-- incompatible pair (classified syntactically under negative tests by the kernel audit's `→ False`
+-- rule; no incompatible pair is proved in `Sanity.lean`).
 theorem compatible_neg : ¬ compatible (bsMeasure 1) (bsMeasure 1) → False := fun h => by
   apply h
   intro K _
