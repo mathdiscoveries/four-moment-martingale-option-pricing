@@ -1,0 +1,248 @@
+{
+  "metadata": {
+    "dataset": "options_sample_2022H2.zip",
+    "raw_zip_sha256": "8517b069f4d41e44f950dc79a3cdab694359b0fae91664190011e39dd8e48b76",
+    "n_trading_days": 127,
+    "date_range": [
+      "2022-07-01",
+      "2022-12-30"
+    ],
+    "real_market_results_sha256": "6aba09e1153fa0ca6e616589a16beabcb8e3177dca0df0462d3748e149d29d98",
+    "audit_script": "fallback audit script (not shipped)",
+    "upstream_benchmark": "upstream benchmark script (not shipped)"
+  },
+  "full_chains": {
+    "rule": "real_market_benchmark.py lines 581-589: nearest-strike inv_bs_var_scalar fallback to full-chain spline variance mom_clean_full[0] when nonfinite",
+    "total_chains": 11051,
+    "total_fallbacks": 0,
+    "by_symbol": {
+      "SPX": {
+        "n_chains": 1839,
+        "n_fallbacks": 0
+      },
+      "SPXW": {
+        "n_chains": 3511,
+        "n_fallbacks": 0
+      },
+      "SPY": {
+        "n_chains": 3090,
+        "n_fallbacks": 0
+      },
+      "TSLA": {
+        "n_chains": 1780,
+        "n_fallbacks": 0
+      },
+      "KO": {
+        "n_chains": 831,
+        "n_fallbacks": 0
+      }
+    }
+  },
+  "protocol1_cross_strike": {
+    "rule": "real_market_benchmark.py lines 686-688: nearest-strike inv_bs_var_scalar fallback to training-fold BKM variance v when nonfinite",
+    "total_folds": 19469,
+    "total_fallbacks": 0,
+    "by_symbol": {
+      "SPX": {
+        "n_folds": 3677,
+        "n_fallbacks": 0
+      },
+      "SPXW": {
+        "n_folds": 6779,
+        "n_fallbacks": 0
+      },
+      "SPY": {
+        "n_folds": 6115,
+        "n_fallbacks": 0
+      },
+      "TSLA": {
+        "n_folds": 2463,
+        "n_fallbacks": 0
+      },
+      "KO": {
+        "n_folds": 435,
+        "n_fallbacks": 0
+      }
+    },
+    "clean_excluding_fallbacks": {
+      "ALL": {
+        "n_calls": 1499877,
+        "rmse_bs_atm": 0.005236940607886087,
+        "rmse_m2gm_reg": 0.003363308388836945,
+        "cut_pct": 35.777228716852704
+      },
+      "European Index": {
+        "n_calls": 954589,
+        "rmse_bs_atm": 0.005091133007364768,
+        "rmse_m2gm_reg": 0.0031693720247122216,
+        "cut_pct": 37.7472161868989
+      }
+    }
+  },
+  "protocol2a_wing_extrapolation": {
+    "rule": "real_market_benchmark.py lines 931-933: nearest-strike inv_bs_var_scalar fallback to interior spline variance vi when nonfinite",
+    "total_chains": 10888,
+    "total_fallbacks": 0,
+    "by_symbol": {
+      "SPX": {
+        "n_chains": 1844,
+        "n_fallbacks": 0
+      },
+      "SPXW": {
+        "n_chains": 3722,
+        "n_fallbacks": 0
+      },
+      "SPY": {
+        "n_chains": 3158,
+        "n_fallbacks": 0
+      },
+      "TSLA": {
+        "n_chains": 1669,
+        "n_fallbacks": 0
+      },
+      "KO": {
+        "n_chains": 495,
+        "n_fallbacks": 0
+      }
+    }
+  },
+  "protocol3_next_day_oot": {
+    "rule": "real_market_benchmark.py lines 581-589 and 1011-1025: day-(t+1) and day-t scalar v_atm inversion fallback counts across consecutive-day transitions",
+    "total_chain_transitions": 10402,
+    "cur_day_fallbacks": 0,
+    "prev_day_fallbacks": 0,
+    "either_day_fallbacks": 0,
+    "by_symbol": {
+      "SPX": {
+        "n_chains": 1816,
+        "cur_fallbacks": 0,
+        "prev_fallbacks": 0,
+        "either_fallbacks": 0
+      },
+      "SPXW": {
+        "n_chains": 3332,
+        "cur_fallbacks": 0,
+        "prev_fallbacks": 0,
+        "either_fallbacks": 0
+      },
+      "SPY": {
+        "n_chains": 2972,
+        "cur_fallbacks": 0,
+        "prev_fallbacks": 0,
+        "either_fallbacks": 0
+      },
+      "TSLA": {
+        "n_chains": 1693,
+        "cur_fallbacks": 0,
+        "prev_fallbacks": 0,
+        "either_fallbacks": 0
+      },
+      "KO": {
+        "n_chains": 589,
+        "cur_fallbacks": 0,
+        "prev_fallbacks": 0,
+        "either_fallbacks": 0
+      }
+    },
+    "clean_excluding_either_day_fallbacks": {
+      "ALL": {
+        "n_calls": 1530436,
+        "rmse_bs_atm": 0.005288160585318293,
+        "rmse_m2gm_reg": 0.0031009257416480403,
+        "cut_m2gm_reg_pct": 41.3609762483906,
+        "rmse_m2gm_reg_ratio": 0.0030736296002195234,
+        "cut_m2gm_reg_ratio_pct": 41.877150842337315,
+        "rmse_m2gm_reg_naive_vatm": 0.008867731408915882,
+        "cut_m2gm_reg_naive_vatm_pct": -67.69028220390429
+      },
+      "European Index": {
+        "n_calls": 946830,
+        "rmse_bs_atm": 0.0050644290592667335,
+        "rmse_m2gm_reg": 0.002352789733464022,
+        "cut_m2gm_reg_pct": 53.54284350851039,
+        "rmse_m2gm_reg_ratio": 0.0025149494132724044,
+        "cut_m2gm_reg_ratio_pct": 50.34090943241413,
+        "rmse_m2gm_reg_naive_vatm": 0.007922800733481433,
+        "cut_m2gm_reg_naive_vatm_pct": -56.440156249884474
+      }
+    }
+  },
+  "atm_calibration_brackets": {
+    "rule": "m2gm.py calibrate_v_to_atm (pricer='reg'): fail-closed bracket containment f(lo) <= C_BS(1,1;v_atm) <= f(hi) and final residual |f(v_sol) - C_BS(1,1;v_atm)| <= 1e-7",
+    "evidence_log": "bracket audit log (not shipped)",
+    "protocol3_next_day_oot": {
+      "total_transitions": 10402,
+      "bracket_failures": 0,
+      "upper_bracket_failures": 0,
+      "lower_bracket_failures": 0,
+      "max_abs_atm_price_residual_all": 2.9248053978747635e-10,
+      "max_abs_atm_price_residual_eur": 2.2410959199525848e-10,
+      "by_symbol": {
+        "SPX": {
+          "n_chains": 1816,
+          "bracket_failures": 0
+        },
+        "SPXW": {
+          "n_chains": 3332,
+          "bracket_failures": 0
+        },
+        "SPY": {
+          "n_chains": 2972,
+          "bracket_failures": 0
+        },
+        "TSLA": {
+          "n_chains": 1693,
+          "bracket_failures": 0
+        },
+        "KO": {
+          "n_chains": 589,
+          "bracket_failures": 0
+        }
+      }
+    },
+    "protocol1_atmcal": {
+      "total_folds": 19469,
+      "bracket_failures": 0,
+      "max_abs_atm_price_residual_all": 3.263324055424732e-10,
+      "max_abs_atm_price_residual_eur": 2.402718302096929e-10,
+      "by_symbol": {
+        "SPX": {
+          "n_folds": 3677,
+          "bracket_failures": 0
+        },
+        "SPXW": {
+          "n_folds": 6779,
+          "bracket_failures": 0
+        },
+        "SPY": {
+          "n_folds": 6115,
+          "bracket_failures": 0
+        },
+        "TSLA": {
+          "n_folds": 2463,
+          "bracket_failures": 0
+        },
+        "KO": {
+          "n_folds": 435,
+          "bracket_failures": 0
+        }
+      }
+    }
+  },
+  "opra_stub_filter": {
+    "rule": "real_market_benchmark.py lines 385-389: call mid >= 1.02 * spot or put mid >= 1.02 * strike",
+    "total_removed": 252,
+    "ask_eq_99999": 252,
+    "ask_gt_99999": 0,
+    "ask_lt_99999": 0
+  },
+  "example_smile_selection": {
+    "rule": "real_market_benchmark.py lines 629-641: first SPX/SPXW chain on or after 2022-10-12 with 25 <= dte <= 50, len(strikes) >= 50, v_bkm > 0.005, and raw Corrado-Su convexity violations >= 5",
+    "date": "2022-10-12",
+    "symbol": "SPX",
+    "expiry": "2022-11-18",
+    "dte": 37,
+    "n_strikes": 333,
+    "raw_corrado_su_convexity_violations": 141
+  }
+}
