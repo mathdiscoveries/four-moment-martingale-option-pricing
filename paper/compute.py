@@ -131,8 +131,8 @@ _MP_DPS = 60
 # Every nonzero binary64 float input and every nonzero non-comp_vv real input
 # has magnitude >= 2^-1022 (no binary64 subnormals) and < 2^1024; exact/
 # multiprecision comp_vv (non-float) accepts nonnegative values down to
-# comp_vv_min = 2^-2400 so strict-interior Gaussian smoothing passes through
-# pricing cleanly.  The exact rational value of every input has numerator and
+# comp_vv_min = 2^-2400, below the cutoff 2^-2300 that the constructors apply
+# to a computed one.  The exact rational value of every input has numerator and
 # denominator of at most 65536 bits (a Decimal also at most 20000 digits and
 # adjusted exponent within +-400, zero included) to bound validation work.
 #
@@ -153,16 +153,16 @@ _MP_DPS = 60
 #     a formal interval-arithmetic proof over mpmath's elementary-function
 #     internals).
 #   * Strike-oblivious operator constructors (m2gm_*, mp_m2gm_reg_components,
-#     m2gm_reg_components_std) and solve_depressed_cubic_pos preserve their
+#     m2gm_reg_components_std) preserve their
 #     exact validated inputs through exact rational branch selection (Hamburger
 #     cone vs strict interior, symmetric/skewed SV+Shift vs Jump, sign of m3
-#     and k4), promoting non-binary64 inputs and near-boundary binary64 inputs
-#     (relative margin < 2^-4 or component variance < 0.05 v) to dynamic-
-#     precision mpmath.  Strict-interior component variances down to 2^-2300
-#     are preserved through pricing without snapping; only strictly positive
-#     component variances below 2^-2300 (standard deviation < 2^-1150, changing
-#     any forward-normalized call price by < 0.4 * 2^-1150 < 2^-1151 <
-#     2^-129 * normal_min) snap to exact 0 so outputs remain closed under the
+#     and k4), promoting to dynamic-precision mpmath non-binary64 inputs and
+#     inputs that rounded tests place near a boundary (relative margin < 2^-4,
+#     or the computed component variance against the rounded product 0.05 * v).
+#     A positive component variance whose computed value is below 2^-2300 is
+#     set to exact 0 (that computed value has standard deviation < 2^-1150 and
+#     moves any forward-normalized call price by < 0.4 * 2^-1150 < 2^-1151 =
+#     2^-129 * normal_min), so outputs remain closed under the
 #     component DOMAIN.  Their components reproduce the exact (v, m3, k4),
 #     projected onto the Hamburger cone, to tol_moment relative to the larger
 #     of each moment's magnitude and its natural scale.  Because constructors
@@ -171,7 +171,11 @@ _MP_DPS = 60
 #     mix_call_scalar(K, comps) targets an ABSOLUTE forward-normalized error of
 #     tol_price (10^-11 in spot-1 call units) across DOMAIN (not a uniform
 #     relative tolerance down to normal_min at arbitrary far-tail or sub-ULP
-#     near-atom strikes).  solve_depressed_cubic_pos matches the exact positive
+#     near-atom strikes).
+#   * The standalone solve_depressed_cubic_pos keeps its exact validated inputs
+#     too: inputs that are all binary64 take the binary64 route (80-digit
+#     mpmath at extreme scales), and all others are solved at 120 decimal
+#     digits.  solve_depressed_cubic_pos matches the exact positive
 #     root within tol_moment relative error.
 #   * count_arb_violations evaluates its tests in exact rational arithmetic.
 # Components denote the probability law sum_i (w_i / sum w) N(mu_i, vv_i);
