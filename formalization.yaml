@@ -426,6 +426,97 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Contemporary context cited in Section 1 for mixture-preserving arbitrage-free volatility-surface interpolation (not formalized in Lean)."
+  - title: "Inverse Gaussian Quadrature and Finite Normal-Mixture Approximation of the Generalized Hyperbolic Distribution"
+    authors:
+      - "Jaehyuk Choi"
+      - "Yeda Du"
+      - "Qingshuo Song"
+    id: "doi:10.1016/j.cam.2020.113302"
+    type: paper
+    location: "Journal of Computational and Applied Mathematics 388 (2021), 113302; arXiv:1810.01116"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Finite normal mixtures that approximate the generalized hyperbolic distribution, with European option prices. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
+  - title: "Pricing Basket Options with the First Three Moments of the Basket: Log-Normal Models and Beyond"
+    authors:
+      - "Dongdong Hu"
+      - "Hasanjan Sayit"
+      - "Frederi Viens"
+    id: "arXiv:2302.08041"
+    type: paper
+    location: "arXiv:2302.08041 (2023)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Three-moment basket pricing through a cubic equation in the skewness. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
+  - title: "A Separation Method for Quartic Positivity and the Valid Region of Gram-Charlier densities"
+    authors:
+      - "Taehun Kim"
+      - "Jung Chan Lee"
+      - "ByoungSeon Choi"
+    id: "arXiv:2603.00073"
+    type: paper
+    location: "https://arxiv.org/abs/2603.00073"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Semi-Nonparametric Estimation of the Call-Option Price Surface under Strike and Time-to-Expiry No-Arbitrage Constraints"
+    authors:
+      - "Matthias R. Fengler"
+      - "Lin-Yee Hin"
+    id: "doi:10.1016/j.jeconom.2014.09.003"
+    type: paper
+    location: "Journal of Econometrics 184 (2015), no. 2, 242-261"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Spline estimation of the call surface under no-arbitrage constraints. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
+  - title: "Option Pricing Where the Underlying Assets Follow a Gram/Charlier Density of Arbitrary Order"
+    authors:
+      - "Erik Schlögl"
+    id: "doi:10.1016/j.jedc.2012.10.001"
+    type: paper
+    location: "Journal of Economic Dynamics and Control 37 (2013), no. 3, 611-632"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Gram-Charlier pricing with a numerical fit that keeps the density positive. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
+  - title: "Finite Mixture Models for Option Pricing: An Application to Bitcoin Options"
+    authors:
+      - "Tak Kuen Siu"
+    id: "doi:10.1017/jpr.2025.10048"
+    type: paper
+    location: "Journal of Applied Probability 63 (2026), no. 2, 707-728"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Finite mixtures of shifted Gamma and inverse Gaussian laws estimated from characteristic functions. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
+  - title: "Accounting for Biases in Black-Scholes"
+    authors:
+      - "David K. Backus"
+      - "Silverio Foresi"
+      - "Liuren Wu"
+    id: "doi:10.2139/ssrn.585623"
+    type: paper
+    location: "https://doi.org/10.2139/ssrn.585623"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Recovering an Asset's Implied PDF from Option Prices: An Application to Crude Oil during the Gulf Crisis"
+    authors:
+      - "William R. Melick"
+      - "Charles P. Thomas"
+    id: "doi:10.2307/2331318"
+    type: paper
+    location: "Journal of Financial and Quantitative Analysis 32 (1997), no. 1, from p. 91"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Implied densities from American futures options, with a mixture of lognormals fitted numerically. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
+  - title: "Edgeworth Binomial Trees"
+    authors:
+      - "Mark Rubinstein"
+    id: "doi:10.3905/jod.1998.407994"
+    type: paper
+    location: "Journal of Derivatives 5 (1998), no. 3, 20-27"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Binomial trees with prescribed skewness and kurtosis. Found in the logged prior-work search and read there as an abstract or a metadata record; not cited in the paper and not formalized in Lean."
 
 related_formalizations:
   - id: "doi:10.5281/zenodo.24639235"
