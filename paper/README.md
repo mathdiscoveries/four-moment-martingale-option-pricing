@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic computation, verification, and figure generator for this preprint. | Sections 3, 4, 5 | 21 s |
+| `paper/compute.py` | Hermetic computation, verification, and figure generator for this preprint. | Sections 3, 4, 5 | 13 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -30,7 +30,7 @@ A folder that the paper names is here inside `paper/`: `data/` is `paper/data/`.
 
 The paper also names files that are not here. Not complete, or not here at all: `data/`.
 
-These files belong to the edition 2026-12-11-v7 of the paper.
+These files belong to the edition 2026-12-26-v8 of the paper.
 
 ## Checksums
 
