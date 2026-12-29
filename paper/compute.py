@@ -4,7 +4,8 @@ Independently implements and verifies the coupled-cubic globally regularized
 two-component martingale Gaussian mixture (M2GM-Reg), equal-weight SV+Shift
 (M2GM-SVShift), and equal-variance jump-skew (M2GM-Jump / M2GM-Eq) operators
 across edge cases of the Hamburger four-moment cone (matching Lean's exact
-zero test ``m3 == 0`` with 60-digit ``mpmath`` evaluation near ``m3 -> 0±``),
+zero test ``m3 == 0`` with ``mpmath`` evaluation near ``m3 -> 0±`` at a working
+precision that depends on the input),
 executes the full 68-case 60-digit ``mpmath`` high-precision parity audit live
 (separating exact binary64 boundary triples from near-boundary/projection
 triples and reporting internal ``mpmath`` dispatches), checks SHA-256 integrity
@@ -2980,11 +2981,13 @@ def _mp_m2gm_reg_components_std_q(
 
 # ---------------------------------------------------------------------------
 # Public numeric API: each function validates its exact inputs against
-# DOMAIN_Q (before any float cast).  Every public numeric function preserves
-# its exact validated inputs through branch selection and adaptive high-
-# precision evaluation, dispatching to the exact binary64 kernels only when
-# all inputs are already exact binary64 floats.  The edge-case suite calls
-# the kernels directly to exercise regimes beyond DOMAIN.
+# DOMAIN_Q (before any float cast) and dispatches to the exact binary64
+# kernels only when all inputs are already exact binary64 floats.  Validation
+# and this dispatch use the exact inputs.  Other inputs are evaluated in high
+# precision.  The working precision is not adaptive everywhere:
+# solve_depressed_cubic_pos uses fixed 120-digit arithmetic, also for the
+# choice of its branch.  The edge-case suite calls the kernels directly to
+# exercise regimes beyond DOMAIN.
 # ---------------------------------------------------------------------------
 def norm_cdf_scalar(x: object) -> float:
     """Standard normal CDF Phi(x) for x in DOMAIN['cdf_x'].
